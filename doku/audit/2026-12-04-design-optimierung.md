@@ -71,3 +71,5 @@ Bewusste Ausnahmen: Karteikarte 400 ms (Drehung ist eine Bewegung auf dem Schirm
 ## Prüfungen
 
 Tests am Endstand des Branches: siehe Übergabe in `doku/community/uebergabe.md`.
+
+Vorher/Nachher-Bilder: [`belege-2026-12-04-design/`](belege-2026-12-04-design/) (vorher `main` @ `512b525`, nachher `4a4d649`).
