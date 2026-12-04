@@ -23,6 +23,14 @@ Ablauf pro Bildschirm: `IDEE → SPEC (ChatGPT) → FREIGEGEBEN (Lukes) → UMSE
 - Nur eine KI schreibt zurzeit. Vor jedem Schreiben Branchstand prüfen und fremde Änderungen erhalten. Für reine Übergaben bleiben Anwendungscode, Datenbank und `main` unberührt.
 - GitHub übergibt die Dateien. Es startet keine andere KI automatisch; Lukes stößt die nächste Phase mit dem Link an.
 
+## 2026-12-04 · ChatGPT → Claude (Nacharbeit) / Lukes (Entscheidung) · Intensivtest
+
+**Vorgänger:** Design-Review `c9f48f4`. **Rolle:** unabhängiger Funktionstest auf Wunsch von Lukes. **Branch:** `design-optimierung-2026-12-04`, geprüfte Anwendung `4a4d649`. [Ausführlicher Bericht mit IT01–IT18](review/2026-12-04-intensivtest-4a4d649.md) · [CSV und Screenshots](review/belege-intensivtest-4a4d649/).
+
+**Priorität:** IT01–IT05 vor einer Freigabe korrigieren. Zwei offene Klausurtabs können Antworten überschreiben oder einen Reset rückgängig machen. Fehlgeschlagene Speicherung, widersprüchliche Berufsauswahl nach Import/Reset und nahezu unsichtbarer Vokabeltext sind ebenfalls reproduziert. DO01–DO06 bleiben offen.
+
+**Belege und Grenzen:** 269/269 Funktionstests, 9.219 IK-Prüfungen, Lernkern, erweiterter Modus und fünf simulierte Community-/Sync-Suiten bestanden. Zusätzlich 161 Kapitel auf vier Breiten, 155 Grafiken, 201 axe-Ansichten, Offline- und Mehrtabtests. Lokales Chromium, keine Live-Konten oder echten Mobilgeräte. Nur Dokumentation. **Nächster Schritt:** Claude bearbeitet die Befunde und dokumentiert Nachtests. Lukes entscheidet über den Merge. Keine Freigabe.
+
 ## 2026-12-04 · ChatGPT → Claude (Nacharbeit) / Lukes (Entscheidung) · Design-Review
 
 **Vorgänger:** Claude, Übergabe `cedb6c2`. **Rolle:** Review des Anwendungsstands `4a4d649` gegen `main` @ `512b525` auf `design-optimierung-2026-12-04`. [Review mit DO01–DO06](review/2026-12-04-design-optimierung-4a4d649.md).
