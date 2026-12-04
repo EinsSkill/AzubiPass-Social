@@ -475,8 +475,9 @@ def main():
                 pruefe(all(x[0] or x[1] is None for x in info), "Nicht scrollende Tabellen sind kein leerer Tab-Halt")
                 pb.goto(f"{w}/lf1.html")
                 pb.wait_for_timeout(500)
-                tab = pb.evaluate("getComputedStyle(document.querySelector('.tableiste .tab:not(.an)')).color")
-                pruefe(tab == "rgb(92, 97, 88)", "Tab-Leiste auf hellen Seiten mit dunklerer Schrift (#5C6158)", tab)
+                # Seit Design F1 (04.12.2026) ist die Tab-Leiste überall grün; geprüft wird der Kontrast statt einer festen Farbe.
+                k0 = pb.evaluate(kontrast_js, ".tableiste .tab:not(.an)")
+                pruefe(k0 and k0 >= 4.5, "Tab-Leiste auf Lernfeldseiten mindestens 4,5:1", k0)
                 pb.goto(f"{w}/landing.html")
                 pb.wait_for_timeout(500)
                 k1 = pb.evaluate(kontrast_js, ".nav a.kn-gold")

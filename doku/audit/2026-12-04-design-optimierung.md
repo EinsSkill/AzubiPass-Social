@@ -1,6 +1,6 @@
 # Design-Prüfung und -Optimierung · 04.12.2026
 
-**Rolle:** Claude, Umsetzung. **Auftrag:** Lukes am 04.12.2026 (Phasen 2–4 des Skill-Plans; Reihenfolge Lesbarkeit → Einheitlichkeit → Animationen, Umfang „alles“, F8 als Varianten). **Basis:** `main` @ `512b525`. **Branch:** `design-optimierung-2026-12-04`. Nicht gemergt, nicht live.
+**Rolle:** Claude, Umsetzung. **Auftrag:** Lukes am 04.12.2026 (Phasen 2–4 des Skill-Plans; Reihenfolge Lesbarkeit → Einheitlichkeit → Animationen, Umfang „alles“, F8 als Varianten, gewählt: „Stimme“). **Basis:** `main` @ `512b525`. **Branch:** `design-optimierung-2026-12-04`. Nicht gemergt, nicht live.
 
 Werkzeuge: Impeccable (Audit, Critique, Prüfer mit 62 Regeln, auf einer Kopie ausgeführt), Vercel Web Interface Guidelines, Design Critique und Design System Audit, Review Animations und Emil Design Eng, Prototype, axe-core 4.10.2 (WCAG 2.2 AA), eigene Messung der Tippziele und Überläufe mit Playwright.
 
@@ -9,9 +9,10 @@ Werkzeuge: Impeccable (Audit, Critique, Prüfer mit 62 Regeln, auf einer Kopie a
 | Messung | vorher (`512b525`) | nachher (Branch) |
 | --- | --- | --- |
 | axe-Verstöße auf 15 Ansichten (Handy 390 px, Desktop 1440 px) | 4 (Lernfeldseite Desktop) | 0 |
-| Impeccable-Prüfer, Treffer auf 31 Seiten | 2.579 | 778 |
+| Impeccable-Prüfer, Treffer auf 31 Seiten | 2.579 | 732 |
 | davon Schrift unter 11 px | 1.630 | 0 |
 | davon Farben außerhalb DESIGN.md | 206 | 43 |
+| davon typische KI-Muster (Kursiv-Kopf, Augenbrauen-Chip, Versalien-Text, Icon-Kacheln, Pulsieren, Federeffekt) | 54 | 2 (Kopf der Landingpage) |
 | Schriftgrößen in `azubipass.css` | 37 | 17 (davon 2 SVG-Einheiten) |
 | Schriftgrößen auf einer Kapitelseite (gerendert) | 27–29 | 17–20 |
 | Hover-Effekte ohne Touch-Absicherung | 69 | 0 |
@@ -43,6 +44,7 @@ Die verbliebenen 26 Kontrasttreffer des statischen Prüfers sind Fehlalarme: Er 
 | A5 | Breiten- und Höhenanimationen | Lesefortschritt ohne Übergang, Balken 300 ms, Aufklapper 250 ms | `670a520` |
 | – | Weitere Einblendungen (Trainerkarte, Grafikzeilen, Wochenbalken) | 240–300 ms statt 380–450 ms | siehe Übergabe |
 | A6 | Hover ohne Touch-Absicherung | alle in `@media (hover:hover) and (pointer:fine)` | `670a520` |
+| F8 | Kopf der 27 Lernfeldseiten: Kursiv-Überschrift, Augenbrauen-Chip, Versalien | Variante „Stimme“: Pfad „Lernen › Lernfeld N“ (Tippziel 44 × 44 px), aufrechte Überschrift mit Goldstrich unter dem Schlüsselwort, offizieller Lernfeldtitel als eigene Zeile | `67f4706`, Tippziel siehe Übergabe |
 
 Bewusste Ausnahmen: Karteikarte 400 ms (Drehung ist eine Bewegung auf dem Schirm), wachsende Bilanzblöcke 600 ms (erklärende Grafik, selten), Einblendungen auf der Landingpage (Werbefläche, einmal pro Besuch) und Balken mit Beschriftung im Inneren (Breite statt `transform`, sonst verzerrt die Schrift).
 
@@ -52,15 +54,17 @@ Bewusste Ausnahmen: Karteikarte 400 ms (Drehung ist eine Bewegung auf dem Schirm
 
 ## Offen, braucht Lukes
 
-- **F8** Kopf der 27 Lernfeldseiten: drei Varianten in [`prototyp/lernfeld-kopf/index.html`](../../prototyp/lernfeld-kopf/index.html) (`bc7b738`), Umschalten mit 1–3 oder Pfeiltasten. Nach der Wahl wird die Variante in `build.py`/`azubipass.css` übernommen und der Prototyp entfernt. Damit entfallen auch die Prüfer-Treffer `italic-serif-display`, `kicker-above-heading`, `hero-eyebrow-chip` und `all-caps-body` (zusammen 74).
+- **F8 bestätigen:** Lukes hat „Stimme“ am Prototyp gewählt. Der Prototyp [`prototyp/lernfeld-kopf/index.html`](../../prototyp/lernfeld-kopf/index.html) (`bc7b738`) bleibt, bis er die echten Lernfeldseiten gesehen hat, und wird danach entfernt.
+- **Kopf der Landingpage:** nutzt weiter Kursiv und Augenbraue (bewusst nicht Teil von F8). Soll er auch „Stimme“ bekommen?
 - **F6** Logo auf dunklem Grund: `doku/marke` erlaubt das Logo nur auf hellen Flächen, daher der Kasten. Eine Variante für dunklen Grund wäre eine Markenentscheidung.
 - **Prüfungstermin:** `inhalt.json` nennt noch die AP2 am 24./25.11.2026 als Prüfung; der Termin liegt in der Vergangenheit.
 
 ## Hinweise für die nächste Runde
 
 - 600 Treffer „enge Innenabstände“ betreffen vor allem die aufklappbaren Detailblöcke im erweiterten Modus (Kinder direkt an der oberen Linie). Nicht Teil dieses Auftrags, nicht geändert.
+- 26 Treffer „Überzeile über Überschrift“ sind die Trainer-Überzeile „Karteikarten“ auf den Kapitelseiten; bewusst so gelassen.
 - 30 Treffer „Glow“ sind dunkle Ringe in Grundfarbe zum Absetzen von Elementen, kein farbiger Leuchteffekt.
 
 ## Prüfungen
 
-Tests am Stand `670a520`: siehe Übergabe in `doku/community/uebergabe.md`.
+Tests am Endstand des Branches: siehe Übergabe in `doku/community/uebergabe.md`.
