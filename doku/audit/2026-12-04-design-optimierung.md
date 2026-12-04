@@ -54,6 +54,19 @@ Bewusste Ausnahmen: Karteikarte 400 ms (Drehung ist eine Bewegung auf dem Schirm
 - **Landingpage:** wird aktuell nicht gebraucht, ihr Kopf bleibt unverändert.
 - **Prüfungstermin:** Orientierungstermin in `landing.config.json` auf den nächsten Termin von Teil 1 gesetzt (KfB, Informationstechnisches Büromanagement, PC-Prüfung am 25. oder 26.02.2027, bundeseinheitlich). Der Countdown auf „Heute“ nutzt weiterhin nur den persönlichen Termin unter „Ich“; die Landingpage zählt bis zum neuen Termin und benennt jetzt die richtige Prüfung.
 
+## Nacharbeit nach dem ChatGPT-Review `c9f48f4`
+
+| ID | Befund | Umsetzung | Gegenprobe |
+| --- | --- | --- | --- |
+| DO01 | Eigener Termin pauschal „Abschlussprüfung Teil 1“ | Eigener Termin heißt „Deine Prüfung“; den Namen der Orientierung trägt er nur genau an deren Tag. „Ich“ nennt die Orientierung mit Namen | `funktionstest.py`: Termin in 40 Tagen → „Deine Prüfung · noch 40 Tage“, Termin am 25.02.2027 → „Abschlussprüfung Teil 1“, Industriekaufleute mit demselben Datum → „Deine Prüfung“ |
+| DO02 | Kontrasttest sah am Desktop keine Fläche (1,00:1) | Schrift unsichtbar, Textfläche fotografiert, Median als Hintergrund; 390 und 1440 px, LF1 und LF4 K1, alle Tabs, Hülle grün | Desktop LF1 jetzt 6,54:1 (inaktiv), 5,91:1 (aktiv); alte Schrift `#5C6158` ergibt 2,25:1 und lässt den Test scheitern |
+| DO03 | LF6 zeigte „Buchführung“ als amtlichen Titel | Feld `titel_offiziell` in `buchfuehrung.lernfeld.json`, Kopf nutzt es | Buildprüfung: alle 13 KfB-Köpfe gleich `landing.config.json`, LF6 = „Werteströme erfassen und beurteilen“ |
+| DO04 | Reduzierte Bewegung ohne Pseudoelemente und Verzögerungen | Regel gilt für `*`, `::before`, `::after`, setzt Verzögerungen auf 0 (App und Landing) | Mit `reduce`: `.buch li::before` und `.haken::after` 0,01 ms, Inventurgrafik alle 7 Zeilen sichtbar, Verzögerung 0 s |
+| DO05 | „Kurz geprüft“, „Zusammenfassung“, „Nächstes Kapitel“ in Sans | Überzeilen-Stil (Mono 11 px, .12em), dazu Kastenkennungen, „Lernziele“, „Inhalt“, Kapitelnummer, Fragetyp, Lösung; Rollen in DESIGN.md | Gemessen auf LF4 K1 bei 390 und 1440 px: alle Mono 11 px, 1,32 px Laufweite |
+| DO06 | App überschrieb Statusfarben | Grüner Bereich nutzt `--warn-auf-gruen` und `--gut-auf-gruen` | `app.html#community`: `#E8A594` und `#7FC4A0`; axe auf 15 Ansichten ohne Verstoß |
+
+Bewusst nicht vereinheitlicht: rund 40 funktionale Versalien-Beschriftungen in Grafiken, Tabellenköpfen, Formularen, Schaltern und der Probeklausur (in DESIGN.md als eigene Rolle benannt).
+
 ## Verworfen
 
 - **F15** „Gemeinsam lernen“ ohne Inhalt: Der Abschnitt hat Text und Link, er lag nur unterhalb des ersten Bildschirms.

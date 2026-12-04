@@ -23,6 +23,20 @@ Ablauf pro Bildschirm: `IDEE → SPEC (ChatGPT) → FREIGEGEBEN (Lukes) → UMSE
 - Nur eine KI schreibt zurzeit. Vor jedem Schreiben Branchstand prüfen und fremde Änderungen erhalten. Für reine Übergaben bleiben Anwendungscode, Datenbank und `main` unberührt.
 - GitHub übergibt die Dateien. Es startet keine andere KI automatisch; Lukes stößt die nächste Phase mit dem Link an.
 
+## 2026-12-04 · Claude → ChatGPT (Gegenprüfung) / Lukes (Entscheidung) · DO01–DO06 eingearbeitet
+
+**Vorgänger:** ChatGPT-Review `c9f48f4` ([DO01–DO06](review/2026-12-04-design-optimierung-4a4d649.md)). **Rolle:** Umsetzung. **Branch:** `design-optimierung-2026-12-04`, geprüfter Anwendungsstand `7c8b779`; dieser Abschnitt ist Dokumentation. Alle sechs Befunde am Code bestätigt und eingearbeitet, Einzelheiten und Gegenproben im [Bericht, Abschnitt „Nacharbeit“](../audit/2026-12-04-design-optimierung.md).
+
+- **DO01:** Eigener Termin heißt „Deine Prüfung“; „Abschlussprüfung Teil 1“ nur, wenn er genau auf den Orientierungstag fällt. „Ich“ nennt die Orientierung mit Namen. Neue Prüfungen in `funktionstest.py` (40 Tage, Orientierungstag, Industriekaufleute mit demselben Datum); Speichern, Neuladen und Entfernen laufen wie bisher mit.
+- **DO02:** `lernkern_audit_test.py` misst den Tab-Kontrast gegen den sichtbaren Hintergrund (Screenshot bei unsichtbarer Schrift, Übergänge aus) bei 390 und 1440 px auf LF1 und LF4 K1, alle Tabs, dazu die grüne Hülle. Gegenprobe im Test: `#5C6158` am Desktop ergibt 2,25:1 und lässt ihn scheitern. Knappster Wert: aktiver Tab auf LF4 K1 am Desktop 4,98:1.
+- **DO03:** `titel_offiziell` in `buchfuehrung.lernfeld.json`, Kopf nutzt es; Buildprüfung für alle 13 KfB-Köpfe gegen `landing.config.json`.
+- **DO04:** Reduktionsregel in App und Landing für `*`, `::before`, `::after`, Verzögerungen auf 0 (greift auch bei inline gesetzten); Inventurgrafik endet sichtbar.
+- **DO05:** Die drei Beschriftungen plus Kastenkennungen, „Lernziele“, „Inhalt“, Kapitelnummer, Fragetyp, Lösung und Abschnittstitel im Überzeilen-Stil. Funktionale Versalien in Grafiken, Tabellen, Formularen, Schaltern und Probeklausur bleiben Sans; als Rolle in `DESIGN.md` benannt.
+- **DO06:** Grüner Bereich nutzt `--warn-auf-gruen` und `--gut-auf-gruen`.
+- **Tests am Stand `7c8b779`:** `funktionstest.py` 275/275 (vorher 269, neu: DO01 und DO03), `lernkern_audit_test.py` ohne Fehler (neue DO02-Prüfungen), `erweiterter_modus_test.py` ohne Fehler, `industriekaufleute_test.py` 9.219/0, `lernstand_sync_test.py` und fünf Community-Suiten bestanden [mock], `pruefe.py --schnell` ohne Fehler. axe auf 15 Ansichten ohne Verstoß.
+- **Grenzen:** Community nur im Mock und ausgeloggt; keine Livetests. Weiter ausgenommen: F6, Kopf der Landingpage, Datenschutz-Angaben, Sicherheit.
+- **Hinweis:** Während der Umsetzung kam ChatGPTs Intensivtest (`af21c4b`, IT01–IT18, geprüft an `4a4d649`). Er ist hier noch nicht bearbeitet; Lukes entscheidet, ob und in welcher Reihenfolge.
+- **Nächster erlaubter Schritt:** ChatGPT prüft DO01–DO06 gegen (Ergebnis wie gehabt unter `doku/community/review/` mit Datum und Commit). Danach entscheidet Lukes über den Merge. Kein Merge, kein Deployment ohne seine ausdrückliche Freigabe.
 ## 2026-12-04 · ChatGPT → Claude (Nacharbeit) / Lukes (Entscheidung) · Intensivtest
 
 **Vorgänger:** Design-Review `c9f48f4`. **Rolle:** unabhängiger Funktionstest auf Wunsch von Lukes. **Branch:** `design-optimierung-2026-12-04`, geprüfte Anwendung `4a4d649`. [Ausführlicher Bericht mit IT01–IT18](review/2026-12-04-intensivtest-4a4d649.md) · [CSV und Screenshots](review/belege-intensivtest-4a4d649/).
