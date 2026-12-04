@@ -1,0 +1,66 @@
+# Design-Prüfung und -Optimierung · 04.12.2026
+
+**Rolle:** Claude, Umsetzung. **Auftrag:** Lukes am 04.12.2026 (Phasen 2–4 des Skill-Plans; Reihenfolge Lesbarkeit → Einheitlichkeit → Animationen, Umfang „alles“, F8 als Varianten). **Basis:** `main` @ `512b525`. **Branch:** `design-optimierung-2026-12-04`. Nicht gemergt, nicht live.
+
+Werkzeuge: Impeccable (Audit, Critique, Prüfer mit 62 Regeln, auf einer Kopie ausgeführt), Vercel Web Interface Guidelines, Design Critique und Design System Audit, Review Animations und Emil Design Eng, Prototype, axe-core 4.10.2 (WCAG 2.2 AA), eigene Messung der Tippziele und Überläufe mit Playwright.
+
+## Ergebnis in Zahlen
+
+| Messung | vorher (`512b525`) | nachher (Branch) |
+| --- | --- | --- |
+| axe-Verstöße auf 15 Ansichten (Handy 390 px, Desktop 1440 px) | 4 (Lernfeldseite Desktop) | 0 |
+| Impeccable-Prüfer, Treffer auf 31 Seiten | 2.579 | 778 |
+| davon Schrift unter 11 px | 1.630 | 0 |
+| davon Farben außerhalb DESIGN.md | 206 | 43 |
+| Schriftgrößen in `azubipass.css` | 37 | 17 (davon 2 SVG-Einheiten) |
+| Schriftgrößen auf einer Kapitelseite (gerendert) | 27–29 | 17–20 |
+| Hover-Effekte ohne Touch-Absicherung | 69 | 0 |
+| Übergänge und Animationen über 300 ms | 27 | 8: Karteikarte 400 ms, Bilanzblöcke 600 ms, 6 Einblendungen auf der Landingpage |
+| Tippziele unter 44 px | 2 (Landing) | 1 (Landing) |
+
+Die verbliebenen 26 Kontrasttreffer des statischen Prüfers sind Fehlalarme: Er liest die Tab-Leiste vor hellem Seitengrund, sieht aber deren eigenen grünen Hintergrund nicht. Gerendert (axe, Pixelprüfung) bestehen alle Stellen.
+
+## Umgesetzt
+
+| ID | Befund | Umsetzung | Commit |
+| --- | --- | --- | --- |
+| F1 | Navigation auf Lernfeldseiten am Desktop kaum lesbar | App-Hülle (Kopf, Tab-Leiste) auf allen Seiten grün, aktiver Punkt gold | `cf4ddbb` |
+| F2 | 28 Kontraststellen unter AA | Creme-Text auf Grün ≥ 62 % Deckkraft, Werte in Blöcken ohne Transparenz | `cf4ddbb` |
+| F3 | Funktionale Schrift 9,5–10,5 px | mindestens 11 px (39 Stellen) | `cf4ddbb` |
+| F4 | Leere Fläche auf Heute (Handy) | Mindesthöhe der Ankunftszone entfernt, erster Schritt direkt unter dem Kopf | `318c001` |
+| F5 | Helle Tab-Leiste auf Lernfeldseiten | mit F1 erledigt | `cf4ddbb` |
+| F7 | Drei Augenbrauen-Stile | ein Stil (Mono 11 px, Versalien, .12em); Ursache: Beitext-Regel überschrieb `.schirm-augenbraue` | `318c001` |
+| F9 | 37 Schriftgrößen | Skala 11–19 / 22–30 px, 165 Stellen | `318c001` |
+| F10 | Farben fehlen in DESIGN.md | DESIGN.md und `.impeccable/design.json` ergänzt; Statusfarben auf Grün auf je einen Ton | `318c001` |
+| F11 | Fokusrahmen um programmatisch fokussierte Überschrift | kein Rahmen bei `tabindex="-1"` (nicht in der Tab-Reihenfolge) | `318c001` |
+| F12 | Landing zeigt 75 statt 76 Kapitel | neu gebaut | `cf4ddbb` |
+| F13 | Doppelte Linien unter Lernfeldern | nur Goldanteil des Fortschritts | `318c001` |
+| F14 | Pulsierender Punkt, Icon-Kacheln | statisch, Marke neben der Überschrift | `318c001` |
+| A1 | Federeffekte, scale(0) | 200 ms Ausklingen, Start bei scale(.6) | `670a520` |
+| A2 | Einblenden 600–700 ms | 300 ms, 8 px (Landingpage unverändert) | `670a520` |
+| A3 | Karteikarte 650 ms | 400 ms, Ein-Aus-Kurve | `670a520` |
+| A4 | Kopfleiste 400 ms | 200 ms | `670a520` |
+| A5 | Breiten- und Höhenanimationen | Lesefortschritt ohne Übergang, Balken 300 ms, Aufklapper 250 ms | `670a520` |
+| – | Weitere Einblendungen (Trainerkarte, Grafikzeilen, Wochenbalken) | 240–300 ms statt 380–450 ms | siehe Übergabe |
+| A6 | Hover ohne Touch-Absicherung | alle in `@media (hover:hover) and (pointer:fine)` | `670a520` |
+
+Bewusste Ausnahmen: Karteikarte 400 ms (Drehung ist eine Bewegung auf dem Schirm), wachsende Bilanzblöcke 600 ms (erklärende Grafik, selten), Einblendungen auf der Landingpage (Werbefläche, einmal pro Besuch) und Balken mit Beschriftung im Inneren (Breite statt `transform`, sonst verzerrt die Schrift).
+
+## Verworfen
+
+- **F15** „Gemeinsam lernen“ ohne Inhalt: Der Abschnitt hat Text und Link, er lag nur unterhalb des ersten Bildschirms.
+
+## Offen, braucht Lukes
+
+- **F8** Kopf der 27 Lernfeldseiten: drei Varianten in [`prototyp/lernfeld-kopf/index.html`](../../prototyp/lernfeld-kopf/index.html) (`bc7b738`), Umschalten mit 1–3 oder Pfeiltasten. Nach der Wahl wird die Variante in `build.py`/`azubipass.css` übernommen und der Prototyp entfernt. Damit entfallen auch die Prüfer-Treffer `italic-serif-display`, `kicker-above-heading`, `hero-eyebrow-chip` und `all-caps-body` (zusammen 74).
+- **F6** Logo auf dunklem Grund: `doku/marke` erlaubt das Logo nur auf hellen Flächen, daher der Kasten. Eine Variante für dunklen Grund wäre eine Markenentscheidung.
+- **Prüfungstermin:** `inhalt.json` nennt noch die AP2 am 24./25.11.2026 als Prüfung; der Termin liegt in der Vergangenheit.
+
+## Hinweise für die nächste Runde
+
+- 600 Treffer „enge Innenabstände“ betreffen vor allem die aufklappbaren Detailblöcke im erweiterten Modus (Kinder direkt an der oberen Linie). Nicht Teil dieses Auftrags, nicht geändert.
+- 30 Treffer „Glow“ sind dunkle Ringe in Grundfarbe zum Absetzen von Elementen, kein farbiger Leuchteffekt.
+
+## Prüfungen
+
+Tests am Stand `670a520`: siehe Übergabe in `doku/community/uebergabe.md`.

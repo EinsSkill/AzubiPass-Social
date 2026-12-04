@@ -609,6 +609,18 @@ def berufsmarke(lf):
     return f'{b.get("kurzname", b["name"])} · LF {e["nr"]} · '
 
 
+def pfadname(lf):
+    """Zweites Glied im Pfad über dem Lernfeldkopf: „Lernfeld 4“; bei einem
+    weiteren Beruf mit dessen Kurzname davor, damit zwei „Lernfeld 1“
+    unterscheidbar bleiben."""
+    b, e = lernfeld_eintrag(lf["id"])
+    if not e:
+        return "Lernfeld"
+    if not b or b["kurz"] == registry().get("standard", "kfb"):
+        return f'Lernfeld {e["nr"]}'
+    return f'{b.get("kurzname", b["name"])} · Lernfeld {e["nr"]}'
+
+
 def start(lf, kapitel_daten, karten_zahl=0):
     zeilen = "".join(
         f'<li data-zu="{k["id"]}"><span class="kn">K{k["nummer"]}</span>'
@@ -617,12 +629,16 @@ def start(lf, kapitel_daten, karten_zahl=0):
         for k in kapitel_daten
     )
     h = lf["hero"]
-    ueberschrift = re.sub(r"\*(.+?)\*", r"<em>\1</em>", html.escape(h["ueberschrift"], quote=False))
+    # Kopf „Stimme“ (Lukes, 04.12.2026, F8): Pfad statt Augenbraue, der Satz
+    # bleibt aufrechte Überschrift, das betonte Wort trägt einen Goldstrich,
+    # der amtliche Titel steht klein darunter.
+    ueberschrift = re.sub(r"\*(.+?)\*", r'<span class="strich">\1</span>', html.escape(h["ueberschrift"], quote=False))
     fakten = "".join(f"<span>{html.escape(f)}</span>" for f in h["fakten"])
     return f'''<section class="hero kapitel" id="start">
   <div class="hero-links">
-    <div class="augenbraue">{html.escape(berufsmarke(lf))}Lernfeld · {html.escape(lf["titel"])}</div>
+    <nav class="pfad" aria-label="Pfad"><a href="app.html#lernen">Lernen</a><span aria-hidden="true">›</span><span>{html.escape(pfadname(lf))}</span></nav>
     <h1>{ueberschrift}</h1>
+    <p class="hero-offiziell">{html.escape(lf["titel"])}</p>
     <p class="hero-lead">{html.escape(h["lead"])}</p>
     <div class="hero-fakten">{fakten}</div>
     <button class="start" data-zu="{kapitel_daten[0]["id"]}">Mit Kapitel 1 starten{PFEIL}</button>

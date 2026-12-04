@@ -75,11 +75,14 @@ button{font:inherit;}
 .hero-links,.hero-rechts{position:relative;z-index:2;max-width:520px;width:100%;}
 .hero-links{justify-self:end;}
 .hero-rechts{justify-self:start;}
-.augenbraue{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:28px;}
-.augenbraue::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-matt),transparent);}
-.hero h1{font-size:clamp(44px,5.4vw,74px);line-height:1.02;font-weight:700;letter-spacing:-.025em;margin:0 0 24px;}
-.hero h1 em{font-style:italic;color:var(--gold);}
-.hero-lead{font-size:19px;line-height:1.55;color:rgba(245,245,240,.76);margin:0 0 40px;max-width:44ch;}
+.augenbraue{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.pfad{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--sans);font-size:13px;color:rgba(245,245,240,.66);margin:0 0 20px;}
+.pfad a{color:var(--creme);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;box-shadow:inset 0 -1px 0 rgba(245,245,240,.17);transition:box-shadow .2s var(--ease-out);}
+@media (hover:hover) and (pointer:fine){.pfad a:hover{box-shadow:inset 0 -1px 0 var(--gold);}}
+.hero h1{font-size:clamp(36px,5.2vw,62px);line-height:1.04;font-weight:600;letter-spacing:-.028em;margin:0;text-wrap:balance;}
+.hero h1 .strich,.hero h1 em{font-style:normal;color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:.14em;}
+.hero-offiziell{font-family:var(--sans);font-size:15px;line-height:1.5;color:var(--creme);margin:22px 0 14px;max-width:48ch;}
+.hero-lead{font-size:17px;line-height:1.6;color:rgba(245,245,240,.66);margin:0 0 30px;max-width:46ch;}
 .hero-fakten{display:flex;font-family:var(--mono);font-size:13px;color:rgba(245,245,240,.62);border-top:1px solid rgba(245,245,240,.16);padding-top:18px;margin-bottom:40px;flex-wrap:wrap;}
 .hero-fakten span{padding-right:22px;margin-right:22px;border-right:1px solid rgba(245,245,240,.16);}
 .hero-fakten span:last-child{border-right:0;margin-right:0;padding-right:0;}
@@ -438,14 +441,14 @@ tr.detail td strong{color:var(--gold);}
 .stufe-btn.an{color:var(--gold);border-bottom-color:var(--gold);}
 .szene-text{font-size:16px;color:rgba(245,245,240,.66);margin:0 0 20px;max-width:52ch;}
 .zaehl{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;}
-.posten{border:1px solid rgba(245,245,240,.18);padding:11px 12px;position:relative;font-family:var(--sans);font-size:13px;color:rgba(245,245,240,.62);opacity:0;animation:auftauchen .45s ease forwards;}
+.posten{border:1px solid rgba(245,245,240,.18);padding:11px 12px;position:relative;font-family:var(--sans);font-size:13px;color:rgba(245,245,240,.62);opacity:0;animation:auftauchen 300ms var(--ease-out) forwards;}
 .posten .tick{position:absolute;top:9px;right:10px;width:12px;height:12px;border:solid var(--gold);border-width:0 1.6px 1.6px 0;transform:rotate(45deg) scale(.6);opacity:0;animation:ticken .2s var(--ease-out) forwards;}
 .posten .wert{display:block;font-family:var(--mono);font-size:14px;color:var(--creme);margin-top:6px;font-variant-numeric:tabular-nums;}
 @keyframes auftauchen{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
 @keyframes ticken{to{transform:rotate(45deg) scale(1);opacity:1;}}
 @keyframes einlaufen{from{opacity:0;transform:translateX(-8px);}to{opacity:1;transform:none;}}
 .liste{font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums;}
-.zeile{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dotted rgba(245,245,240,.16);opacity:0;animation:einlaufen .4s ease forwards;}
+.zeile{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dotted rgba(245,245,240,.16);opacity:0;animation:einlaufen 300ms var(--ease-out) forwards;}
 .zeile.gruppe{color:var(--gold);border-bottom-color:rgba(201,162,39,.3);padding-top:14px;}
 .zeile.summe{border-bottom:0;border-top:1.5px solid var(--gold);margin-top:6px;padding-top:10px;color:var(--creme);font-weight:500;}
 
@@ -486,7 +489,7 @@ tr.detail td strong{color:var(--gold);}
 .tk-seite:first-child{border-right:1px solid rgba(245,245,240,.16);}
 .tk-kopf{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,245,240,.62);margin-bottom:5px;}
 .tk-pos{padding:2px 0;}
-.tk-pos.neu{color:var(--gold);animation:einlaufen .4s ease;}
+.tk-pos.neu{color:var(--gold);animation:einlaufen 300ms var(--ease-out);}
 .tk.beteiligt{border-color:var(--gold);}
 
 /* Kette */
@@ -922,7 +925,7 @@ tr.detail td strong{color:var(--gold);}
 
 .tr-buehne{max-width:var(--lese);margin:0 auto;width:100%;
   flex:1;display:flex;flex-direction:column;justify-content:center;}
-.tr-karte{animation:trRein .38s cubic-bezier(.2,.7,.3,1) both;}
+.tr-karte{animation:trRein 240ms var(--ease-out) both;}
 @keyframes trRein{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
 
 .tr-seite{background:var(--karte-grund);color:#1A1D1A;border-left:3px solid var(--gold);
@@ -1611,7 +1614,7 @@ a.hm-zaehler-handeln{display:inline-flex;align-items:center;min-height:44px;
 .hm-striche{display:flex;gap:4px;flex:1;min-width:0;}
 .hm-strich{flex:1;height:15px;background:rgba(245,245,240,.13);}
 .hm-strich.voll{background:var(--hm-gold);
-  animation:hmStrich 420ms cubic-bezier(.22,1,.36,1) both;
+  animation:hmStrich 300ms var(--ease-out) both;
   animation-delay:calc(var(--i) * 22ms);}
 /* Beginnt sichtbar und wächst nur auf — kein Zustand, in dem der Fortschritt
    erst gar nicht dasteht. */
