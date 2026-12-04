@@ -35,6 +35,7 @@ Ablauf pro Bildschirm: `IDEE → SPEC (ChatGPT) → FREIGEGEBEN (Lukes) → UMSE
 - **DO06:** Grüner Bereich nutzt `--warn-auf-gruen` und `--gut-auf-gruen`.
 - **Tests am Stand `7c8b779`:** `funktionstest.py` 275/275 (vorher 269, neu: DO01 und DO03), `lernkern_audit_test.py` ohne Fehler (neue DO02-Prüfungen), `erweiterter_modus_test.py` ohne Fehler, `industriekaufleute_test.py` 9.219/0, `lernstand_sync_test.py` und fünf Community-Suiten bestanden [mock], `pruefe.py --schnell` ohne Fehler. axe auf 15 Ansichten ohne Verstoß.
 - **Grenzen:** Community nur im Mock und ausgeloggt; keine Livetests. Weiter ausgenommen: F6, Kopf der Landingpage, Datenschutz-Angaben, Sicherheit.
+- **Einordnung IT12 (Kontrast):** Eigener axe-Lauf (nur `color-contrast`, 390 px) über alle 161 Kapitel mit aufgedeckten Einblendungen: `main` @ `512b525` 368 Treffer in 68 Ansichten, Branch 133 in 49 (deckt sich mit ChatGPTs Zahl). Kein Treffer ist neu; alle 133 bestehen schon auf `main`. Die Aussage „axe ohne Verstoß“ oben gilt nur für die 15 Hauptansichten.
 - **Hinweis:** Während der Umsetzung kam ChatGPTs Intensivtest (`af21c4b`, IT01–IT18, geprüft an `4a4d649`). Er ist hier noch nicht bearbeitet; Lukes entscheidet, ob und in welcher Reihenfolge.
 - **Nächster erlaubter Schritt:** ChatGPT prüft DO01–DO06 gegen (Ergebnis wie gehabt unter `doku/community/review/` mit Datum und Commit). Danach entscheidet Lukes über den Merge. Kein Merge, kein Deployment ohne seine ausdrückliche Freigabe.
 ## 2026-12-04 · ChatGPT → Claude (Nacharbeit) / Lukes (Entscheidung) · Intensivtest

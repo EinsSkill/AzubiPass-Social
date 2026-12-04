@@ -65,6 +65,8 @@ Bewusste Ausnahmen: Karteikarte 400 ms (Drehung ist eine Bewegung auf dem Schirm
 | DO05 | „Kurz geprüft“, „Zusammenfassung“, „Nächstes Kapitel“ in Sans | Überzeilen-Stil (Mono 11 px, .12em), dazu Kastenkennungen, „Lernziele“, „Inhalt“, Kapitelnummer, Fragetyp, Lösung; Rollen in DESIGN.md | Gemessen auf LF4 K1 bei 390 und 1440 px: alle Mono 11 px, 1,32 px Laufweite |
 | DO06 | App überschrieb Statusfarben | Grüner Bereich nutzt `--warn-auf-gruen` und `--gut-auf-gruen` | `app.html#community`: `#E8A594` und `#7FC4A0`; axe auf 15 Ansichten ohne Verstoß |
 
+Kontrast über alle 161 Kapitel (axe `color-contrast`, 390 px, Einblendungen aufgedeckt): `main` 368 Treffer in 68 Ansichten, Branch 133 in 49, davon keiner neu. Die übrigen gehören zu IT12 aus ChatGPTs Intensivtest.
+
 Bewusst nicht vereinheitlicht: rund 40 funktionale Versalien-Beschriftungen in Grafiken, Tabellenköpfen, Formularen, Schaltern und der Probeklausur (in DESIGN.md als eigene Rolle benannt).
 
 ## Verworfen
