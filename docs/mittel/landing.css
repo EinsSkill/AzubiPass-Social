@@ -261,7 +261,9 @@ h2{font-size:clamp(30px,3.4vw,42px);font-weight:700;line-height:1.12;}
   .hero-fakten{flex-wrap:wrap;gap:14px 0;}
 }
 @media (prefers-reduced-motion:reduce){
-  *{animation-duration:.01ms !important;transition-duration:.01ms !important;}
+  /* Auch Pseudoelemente und Verzögerungen, inline gesetzte eingeschlossen (Review DO04). */
+  *,*::before,*::after{animation-duration:.01ms !important;animation-delay:0s !important;
+    animation-iteration-count:1 !important;transition-duration:.01ms !important;transition-delay:0s !important;}
   html{scroll-behavior:auto;}
   .rein{opacity:1;transform:none;}
   .klabel{opacity:1;}

@@ -74,6 +74,61 @@ class Diener(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
 
+# --- Tab-Leiste: Kontrast gegen den sichtbaren Hintergrund (Review DO02) -----------------
+# Ab 900 px ist die Leiste transparent; ein Gang durch die Vorfahren findet dann keine
+# deckende Fläche. Deshalb wird die Schrift unsichtbar gemacht (Layout bleibt gleich),
+# die Textfläche fotografiert und deren Median als Hintergrund genommen.
+TAB_TEXTE_JS = """() => [...document.querySelectorAll('.tableiste .tab')].filter(t => t.offsetParent !== null).map(t => {
+  const w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT); let r = null, n;
+  while ((n = w.nextNode())) { if (!n.textContent.trim()) continue;
+    const g = document.createRange(); g.selectNodeContents(n); const b = g.getBoundingClientRect();
+    r = r ? {l: Math.min(r.l, b.left), t: Math.min(r.t, b.top), r: Math.max(r.r, b.right), b: Math.max(r.b, b.bottom)}
+          : {l: b.left, t: b.top, r: b.right, b: b.bottom}; }
+  let o = 1, e = t; while (e) { o *= Number(getComputedStyle(e).opacity); e = e.parentElement; }
+  const c = getComputedStyle(t).color.match(/[0-9.]+/g).map(Number);
+  return {name: t.textContent.trim(), an: t.classList.contains('an'), farbe: c, deckung: o, box: r}; })"""
+MEDIAN_JS = """async (bild) => { const i = new Image(); i.src = 'data:image/png;base64,' + bild; await i.decode();
+  const c = document.createElement('canvas'); c.width = i.width; c.height = i.height;
+  const x = c.getContext('2d'); x.drawImage(i, 0, 0); const d = x.getImageData(0, 0, c.width, c.height).data;
+  const k = [[], [], []]; for (let j = 0; j < d.length; j += 4) for (let m = 0; m < 3; m++) k[m].push(d[j + m]);
+  return k.map(a => { a.sort((p, q) => p - q); return a[a.length >> 1]; }); }"""
+
+
+def _leuchte(c):
+    def kanal(v):
+        v /= 255
+        return v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4
+    r, g, b = (kanal(v) for v in c[:3])
+    return .2126 * r + .7152 * g + .0722 * b
+
+
+def tab_kontraste(seite, extra_css=None):
+    """Liefert je sichtbarem Tab (Name, aktiv, Kontrast, Hintergrund)."""
+    # Ohne Übergänge: Die Tabs blenden ihre Farbe über 200 ms ein; gemessen wird der Endzustand.
+    seite.add_style_tag(content=".tableiste .tab, .tableiste .tab * { transition: none !important; }")
+    if extra_css:
+        seite.add_style_tag(content=extra_css)
+    seite.wait_for_timeout(50)
+    tabs = seite.evaluate(TAB_TEXTE_JS)
+    stil = seite.add_style_tag(content=".tableiste .tab, .tableiste .tab * { color: transparent !important; "
+                                       "text-shadow: none !important; } .tableiste .tab svg { visibility: hidden !important; }")
+    seite.wait_for_timeout(50)
+    ergebnis = []
+    import base64
+    for t in tabs:
+        bx = t["box"]
+        if not bx or bx["r"] - bx["l"] < 2:
+            continue
+        bild = seite.screenshot(clip={"x": bx["l"], "y": bx["t"], "width": bx["r"] - bx["l"], "height": bx["b"] - bx["t"]})
+        hg = seite.evaluate(MEDIAN_JS, base64.b64encode(bild).decode())
+        a = (t["farbe"][3] if len(t["farbe"]) > 3 else 1) * t["deckung"]
+        vorne = [t["farbe"][i] * a + hg[i] * (1 - a) for i in range(3)]
+        x, y = _leuchte(vorne), _leuchte(hg)
+        ergebnis.append((t["name"], t["an"], round((max(x, y) + .05) / (min(x, y) + .05), 2), hg))
+    seite.evaluate("s => s.remove()", stil)
+    return ergebnis
+
+
 def main():
     handler = functools.partial(Diener, directory=str(DOCS))
     socketserver.TCPServer.allow_reuse_address = True
@@ -475,9 +530,28 @@ def main():
                 pruefe(all(x[0] or x[1] is None for x in info), "Nicht scrollende Tabellen sind kein leerer Tab-Halt")
                 pb.goto(f"{w}/lf1.html")
                 pb.wait_for_timeout(500)
-                # Seit Design F1 (04.12.2026) ist die Tab-Leiste überall grün; geprüft wird der Kontrast statt einer festen Farbe.
-                k0 = pb.evaluate(kontrast_js, ".tableiste .tab:not(.an)")
-                pruefe(k0 and k0 >= 4.5, "Tab-Leiste auf Lernfeldseiten mindestens 4,5:1", k0)
+                # Seit Design F1 (04.12.2026) ist die Tab-Leiste überall grün. Geprüft wird der Kontrast
+                # aller Tabs gegen den sichtbaren Hintergrund, mobil und am Desktop (Review DO02).
+                for breite, hoehe in ((390, 844), (1440, 900)):
+                    kt = b.new_context(viewport={"width": breite, "height": hoehe}, service_workers="block", locale="de-DE")
+                    pt = kt.new_page()
+                    for ziel in ("lf1.html", "lf4.html#k1"):
+                        pt.goto(f"{w}/{ziel}")
+                        pt.wait_for_timeout(700)
+                        werte = tab_kontraste(pt)
+                        pruefe(len(werte) >= 4 and all(k >= 4.5 for _, _, k, _ in werte),
+                               f"Tab-Leiste {ziel} bei {breite} px: alle Tabs mindestens 4,5:1",
+                               [(n, k) for n, _, k, _ in werte])
+                        pruefe(all(hg[1] > hg[0] and hg[1] > hg[2] and _leuchte(hg) < .08 for *_, hg in werte),
+                               f"Tab-Leiste {ziel} bei {breite} px liegt auf der grünen Hülle", werte[0][3] if werte else None)
+                    if breite == 1440:
+                        # Gegenprobe: Die alte helle Desktop-Schrift muss hier scheitern.
+                        pt.goto(f"{w}/lf1.html")
+                        pt.wait_for_timeout(700)
+                        alt = tab_kontraste(pt, ".tableiste .tab:not(.an) { color: #5C6158 !important; }")
+                        pruefe(alt and min(k for n, an, k, _ in alt if not an) < 4.5,
+                               "Gegenprobe: alte Schrift #5C6158 fällt am Desktop durch", [(n, k) for n, _, k, _ in alt])
+                    kt.close()
                 pb.goto(f"{w}/landing.html")
                 pb.wait_for_timeout(500)
                 k1 = pb.evaluate(kontrast_js, ".nav a.kn-gold")

@@ -90,7 +90,7 @@ button{font:inherit;}
 @media (hover:hover) and (pointer:fine){.start:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.28);}}
 .start svg{transition:transform .2s;}
 @media (hover:hover) and (pointer:fine){.start:hover svg{transform:translateX(4px);}}
-.buch-titel{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,245,240,.62);margin-bottom:20px;}
+.buch-titel{line-height:1.4;font-weight:400;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,245,240,.62);margin-bottom:20px;}
 .buch{list-style:none;margin:0;padding:0;}
 .buch li{display:grid;grid-template-columns:44px 1fr auto;align-items:baseline;gap:16px;padding:15px 0 13px;min-height:48px;position:relative;cursor:pointer;}
 .buch li::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(201,162,39,.34);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease-out);}
@@ -105,7 +105,7 @@ button{font:inherit;}
 /* Kapitel-Auftakt */
 .kapitel-auftakt{max-width:var(--mass);margin:0 auto;padding:120px 48px 56px;display:grid;grid-template-columns:180px 1fr;gap:48px;align-items:start;}
 .kapitel-nr{font-family:var(--serif);font-size:118px;line-height:.8;font-weight:700;color:var(--gold-gross);letter-spacing:-.04em;}
-.kapitel-nr small{display:block;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--text-sek);margin-top:18px;}
+.kapitel-nr small{line-height:1.4;display:block;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--text-sek);margin-top:18px;}
 .kapitel-auftakt h2{font-size:42px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin:0 0 12px;
   overflow-wrap:break-word;hyphens:auto;}
 /* Gesamtaudit A09: Rasterspalten dürfen schmaler werden als ihr längstes Wort –
@@ -123,7 +123,7 @@ button{font:inherit;}
 /* Lernziele */
 .ziele{max-width:var(--mass);margin:0 auto 72px;padding:0 48px;display:grid;grid-template-columns:180px 1fr;gap:48px;}
 .ziele-box{background:var(--papier);border:1px solid var(--linie);border-left:3px solid var(--tinte);padding:26px 30px;}
-.ziele-kopf{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--tinte);display:flex;justify-content:space-between;align-items:center;}
+.ziele-kopf{line-height:1.4;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--tinte);display:flex;justify-content:space-between;align-items:center;}
 .ziele-zahl{font-family:var(--mono);font-size:11px;color:var(--text-sek);letter-spacing:0;}
 .ziele ul{list-style:none;margin:14px 0 0;padding:0;}
 .ziele li{display:flex;gap:14px;align-items:flex-start;padding:7px 0;font-size:17px;color:var(--text-sek);transition:color .2s var(--ease-out);}
@@ -139,10 +139,10 @@ button{font:inherit;}
    derselben Lesereihenfolge und behalten ihren gemeinsamen Lernstand. */
 .detail-zusatz{max-width:var(--lese);margin:22px 0 34px;padding:2px 0 2px 18px;
   border-left:3px solid var(--gold);}
-.detail-zusatz .detail-marke{font-family:var(--sans);font-size:11px;font-weight:600;
-  letter-spacing:.15em;text-transform:uppercase;color:var(--gold-text);margin-bottom:12px;}
-.detail-zusatz h4{font-family:var(--sans);font-size:11px;font-weight:600;
-  letter-spacing:.13em;text-transform:uppercase;color:var(--gold-text);margin:16px 0 6px;}
+.detail-zusatz .detail-marke{line-height:1.4;font-family:var(--mono);font-size:11px;font-weight:400;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text);margin-bottom:12px;}
+.detail-zusatz h4{line-height:1.4;font-family:var(--mono);font-size:11px;font-weight:400;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text);margin:16px 0 6px;}
 .detail-zusatz h4:first-of-type{margin-top:0;}
 .detail-zusatz p{font-size:17px;line-height:1.62;margin:0 0 15px;max-width:66ch;
   color:var(--text-sek);}
@@ -352,7 +352,7 @@ tr.detail td strong{color:var(--gold);}
 
 /* Boxen */
 .box{max-width:var(--lese);padding:20px 24px 20px 26px;margin:0 0 28px;font-size:17px;}
-.box .bk{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:9px;margin-bottom:8px;}
+.box .bk{font-family:var(--mono);font-size:11px;font-weight:400;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:9px;margin-bottom:8px;}
 .box p{margin:0;font-size:17px;line-height:1.55;}
 .achtung{background:var(--warn-grund);border-left:3px solid var(--warn-schrift);}
 .achtung .bk{color:var(--warn-schrift);}
@@ -369,7 +369,7 @@ tr.detail td strong{color:var(--gold);}
 .karte{position:relative;transition:transform .4s var(--ease-in-out);transform-style:preserve-3d;}
 .karte.gedreht{transform:rotateY(180deg);}
 .seite{background:var(--karte-grund);color:#1A1D1A;border-left:3px solid var(--gold);padding:20px 24px 18px 26px;backface-visibility:hidden;position:relative;display:flex;flex-direction:column;}
-.seite .bk{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);margin-bottom:8px;display:flex;align-items:center;gap:9px;}
+.seite .bk{font-family:var(--mono);font-size:11px;font-weight:400;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text);margin-bottom:8px;display:flex;align-items:center;gap:9px;}
 .seite p{margin:0;font-size:17px;line-height:1.55;}
 .rueck{position:absolute;inset:0;transform:rotateY(180deg);background:var(--tinte-tief);color:var(--creme);justify-content:center;}
 .rueck .bk{color:var(--gold);}
@@ -381,7 +381,7 @@ tr.detail td strong{color:var(--gold);}
 
 /* Check */
 .check{max-width:var(--lese);background:var(--papier);border:1px solid var(--linie);border-top:3px solid var(--gold);padding:24px 26px;margin:0 0 28px;}
-.check-kopf{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);margin-bottom:10px;}
+.check-kopf{font-family:var(--mono);font-size:11px;font-weight:400;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text);margin-bottom:10px;}
 .check-frage{font-size:19px;margin:0 0 16px;}
 .optionen{display:flex;flex-direction:column;gap:8px;}
 .opt{text-align:left;background:var(--feld);color:var(--text);border:1px solid var(--linie);padding:12px 15px;min-height:44px;font-family:var(--sans);font-size:15px;cursor:pointer;border-radius:2px;transition:border-color .2s,background .2s;}
@@ -535,7 +535,7 @@ tr.detail td strong{color:var(--gold);}
 
 /* Zusammenfassung */
 .zus{max-width:var(--lese);background:var(--insel-zus);color:var(--creme);padding:30px 32px;margin:56px 0 0;}
-.zus .bk{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.zus .bk{font-family:var(--mono);font-size:11px;font-weight:400;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
 .zus ul{list-style:none;margin:0;padding:0;}
 .zus li{padding:9px 0 9px 22px;position:relative;font-size:17px;border-bottom:1px solid rgba(245,245,240,.11);}
 .zus li:last-child{border-bottom:0;}
@@ -549,7 +549,7 @@ tr.detail td strong{color:var(--gold);}
 .test-zahl{font-family:var(--mono);font-size:12px;color:var(--text-sek);}
 .hinweis{font-family:var(--sans);font-size:13px;color:var(--text-sek);margin:10px 0 0;}
 .frage{border-bottom:1px solid var(--linie);padding:26px 0;}
-.frage-typ{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);margin-bottom:8px;}
+.frage-typ{line-height:1.4;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text);margin-bottom:8px;}
 .frage-text{font-size:19px;margin:0 0 16px;}
 .frage textarea{width:100%;min-height:82px;padding:13px 15px;border:1px solid var(--linie);background:var(--papier);font-family:var(--serif);font-size:17px;line-height:1.5;color:var(--text);resize:vertical;}
 .frage textarea:focus{border-color:var(--tinte);outline:none;box-shadow:0 0 0 3px rgba(27,67,50,.1);}
@@ -560,7 +560,7 @@ tr.detail td strong{color:var(--gold);}
 .kn-neben{background:transparent;color:var(--text-sek);border:1px solid var(--linie);}
 .loesung{display:none;margin-top:16px;padding:18px 22px;background:var(--papier);border-left:3px solid var(--tinte);font-size:17px;}
 .loesung.offen{display:block;}
-.loesung .lk{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--tinte);margin-bottom:7px;}
+.loesung .lk{line-height:1.4;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--tinte);margin-bottom:7px;}
 .loesung.luecke{border-left-color:var(--warn-schrift);}
 .loesung.luecke .lk{color:var(--warn-schrift);}
 .loesung p{margin:0;}
@@ -568,7 +568,7 @@ tr.detail td strong{color:var(--gold);}
 /* Abschluss */
 .abschluss{max-width:var(--mass);margin:0 auto;padding:0 48px 110px;display:grid;grid-template-columns:180px 1fr;gap:48px;}
 .weiter{max-width:var(--lese);display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid var(--linie);padding-top:26px;}
-.weiter-text{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-sek);}
+.weiter-text{font-family:var(--mono);font-size:11px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--text-sek);}
 .weiter-text b{display:block;font-family:var(--serif);font-size:22px;letter-spacing:-.01em;text-transform:none;color:var(--text);margin-top:5px;font-weight:600;}
 .abschluss-wege{min-width:0;}
 /* Der Weg in die eigene Probeklausur steht unter dem nächsten Kapitel, nicht
@@ -594,7 +594,9 @@ tr.detail td strong{color:var(--gold);}
   .sig{padding:26px 20px;}
 }
 @media (prefers-reduced-motion:reduce){
-  *{animation-duration:.01ms !important;transition-duration:.01ms !important;}
+  /* Auch Pseudoelemente und Verzögerungen, inline gesetzte eingeschlossen (Review DO04). */
+  *,*::before,*::after{animation-duration:.01ms !important;animation-delay:0s !important;
+    animation-iteration-count:1 !important;transition-duration:.01ms !important;transition-delay:0s !important;}
   .rein{opacity:1;transform:none;}
 }
 
@@ -942,7 +944,7 @@ tr.detail td strong{color:var(--gold);}
   padding:24px 34px 22px;margin-top:2px;opacity:0;transform:translateY(-6px);
   transition:opacity .3s ease,transform .3s ease;}
 .tr-antwort.da{opacity:1;transform:none;}
-.tr-antwort .bk{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;
+.tr-antwort .bk{font-family:var(--mono);font-size:11px;font-weight:400;line-height:1.4;letter-spacing:.12em;
   text-transform:uppercase;color:#6C5208;margin-bottom:10px;}
 .tr-antwort p{margin:0;font-size:17px;line-height:1.6;color:#1A1D1A;}
 .tr-antwort mark{background:rgba(201,162,39,.22);color:#1B4332;}
@@ -1272,8 +1274,8 @@ tr.detail td strong{color:var(--gold);}
 .reihe-quelle{font-family:var(--mono);font-size:11px;color:var(--text-sek);margin-top:6px;}
 .reihe mark{background:rgba(201,162,39,.3);color:inherit;}
 
-.abschnittstitel{font-family:var(--sans);font-size:11px;font-weight:600;
-  letter-spacing:.16em;text-transform:uppercase;color:var(--text-sek);
+.abschnittstitel{line-height:1.4;font-family:var(--mono);font-size:11px;font-weight:400;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--text-sek);
   margin:36px 0 4px;}
 
 /* Leere Zustände. „Keine fälligen Karten" heißt nicht „nichts zu tun" — es
@@ -1381,8 +1383,9 @@ tr.detail td strong{color:var(--gold);}
   --gold-text:#E3C558;
   --gold-gross:#E3C558;
   --gold-matt:rgba(201,162,39,.55);
-  --warn-schrift:#E0A18F; --warn-grund:rgba(224,161,143,.12);
-  --gut:#74BD93; --gut-grund:rgba(116,189,147,.12);
+  /* Statusfarben auf Grün: dieselben Töne wie in DESIGN.md (Review DO06). */
+  --warn-schrift:var(--warn-auf-gruen); --warn-grund:rgba(232,165,148,.12);
+  --gut:var(--gut-auf-gruen); --gut-grund:rgba(127,196,160,.12);
   --kopf-grund:rgba(18,48,31,.92);
   --schatten:rgba(0,0,0,.42);
 }

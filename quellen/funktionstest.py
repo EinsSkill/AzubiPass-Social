@@ -366,6 +366,24 @@ def probeklausur_build():
            lauf.stdout.strip().splitlines()[-1:] if lauf.returncode else "")
     pruefe("Build ist reproduzierbar", vorher == nachher)
 
+    # Kopf „Stimme“: Die Unterzeile trägt den amtlichen Lernfeldtitel, auch wo
+    # der Lernzettel einen Kurznamen hat (Buchführung = LF 6, Review DO03).
+    import html as _html
+    amtlich = {l["nr"]: l["titel"] for l in json.loads(
+        (Path(__file__).parent / "landing.config.json").read_text(encoding="utf-8"))["lernfelder"]}
+    abweichend = []
+    for lf in INHALT["lernfelder"]:
+        if lf.get("beruf", STANDARDBERUF) != STANDARDBERUF:
+            continue
+        m = re.search(r'<p class="hero-offiziell">(.*?)</p>', (SEITE / lf["seite"]).read_text(encoding="utf-8"))
+        ist = _html.unescape(m.group(1)) if m else None
+        if ist != amtlich.get(lf["nummer"]):
+            abweichend.append((lf["seite"], ist, amtlich.get(lf["nummer"])))
+    pruefe("Lernfeldköpfe KfB nennen den amtlichen Titel", not abweichend, abweichend[:3])
+    lf6 = re.search(r'<p class="hero-offiziell">(.*?)</p>', (SEITE / "buchfuehrung.html").read_text(encoding="utf-8"))
+    pruefe("Lernfeld 6 zeigt „Werteströme erfassen und beurteilen“",
+           bool(lf6) and lf6.group(1) == "Werteströme erfassen und beurteilen", lf6 and lf6.group(1))
+
 
 # ------------------------------------------------- Eigene Probeklausur · Logik
 #
@@ -1607,6 +1625,8 @@ def main():
         pgH.wait_for_timeout(500)
         pruefe("Eigener Termin wirkt ohne Neuladen",
                "noch 40 Tage" in heutetext(pgH), heutetext(pgH).split("\n")[:2])
+        pruefe("Eigener Termin heißt neutral „Deine Prüfung“ (DO01)",
+               "Deine Prüfung · noch 40 Tage" in heutetext(pgH), heutetext(pgH).split("\n")[:2])
 
         pgH.reload(wait_until="networkidle")
         pgH.wait_for_timeout(800)
@@ -1632,6 +1652,31 @@ def main():
         pruefe("Nach dem Entfernen bleibt der persönliche Countdown offen",
                "Prüfungstermin festlegen" in heutetext(pgH))
         ktxH.close()
+
+        # H2 · Den Namen der Orientierung trägt nur ein Termin genau an deren Tag (DO01)
+        orient = INHALT.get("pruefung")
+        if orient and orient > tag(0):
+            kurz = (INHALT.get("pruefungName") or "").split("·")[0].strip()
+            name = {"AP1": "Abschlussprüfung Teil 1", "AP2": "Abschlussprüfung Teil 2"}.get(kurz, kurz)
+            ktxH2, pgH2 = app_mit(b, w, konto(termin=orient))
+            pruefe("Termin am Orientierungstag trägt deren Namen",
+                   (name + " · noch") in heutetext(pgH2), heutetext(pgH2).split("\n")[:2])
+            ktxH2.close()
+            ktxH4, pgH4 = app_mit(b, w, konto())
+            pgH4.evaluate("location.hash = '#ich'")
+            pgH4.wait_for_timeout(600)
+            pruefe("„Ich“ nennt die Orientierung mit Namen",
+                   ("Orientierung die " + name + " am") in pgH4.locator("#ich").inner_text())
+            ktxH4.close()
+            k = konto()
+            k.update({"beruf": "ik", "berufe": {"ik": {"zuletzt": None, "pruefungstermin": orient}}})
+            ktxH3, pgH3 = app_mit(b, w, k)
+            pruefe("Nach Berufswechsel kein Prüfungsname eines anderen Berufs",
+                   "Deine Prüfung · noch" in heutetext(pgH3) and name not in heutetext(pgH3),
+                   heutetext(pgH3).split("\n")[:2])
+            ktxH3.close()
+        else:
+            print("  HINWEIS Orientierungstermin fehlt oder liegt in der Vergangenheit, H2 übersprungen")
 
         # I · Vergangener Termin
         ktxI, pgI = app_mit(b, w, konto(termin=tag(-12)))

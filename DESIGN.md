@@ -73,7 +73,7 @@ Die Rollen des Heute-Bildschirms bleiben erhalten. Keine dekorative neue Schrift
 
 Schriftgrößen-Skala: Fließ- und Bedientext nur in 11, 12, 13, 14, 15, 16, 17 oder 19 px, Überschriften in 22, 24, 26 oder 30 px, große Titel über `clamp()`. Funktionale Schrift ist nie kleiner als 11 px (SVG-Grafiken rechnen in eigenen Einheiten).
 
-Augenbraue über einem Titel und Abschnittsbeschriftung: IBM Plex Mono, 11 px, Versalien, Laufweite `.12em`. Gold über Schirm- und Kapitelköpfen, gedämpftes Creme für Abschnitte. Andere Augenbrauen-Stile gibt es nicht.
+Augenbraue über einem Titel und Abschnittsbeschriftung: IBM Plex Mono, 11 px, Versalien, Laufweite `.12em`. Gold über Schirm- und Kapitelköpfen, gedämpftes Creme für Abschnitte auf Grün. Auf hellen Flächen Gold-Text (`--gold-text`, „Kurz geprüft“) oder Sekundärtext („Nächstes Kapitel“; der Kapiteltitel darunter bleibt Serif). Andere Augenbrauen-Stile gibt es nicht. Dazu zählen auch die Kennungen der Kästen (Achtung, Praxistipp, Karteikarte), „Lernziele“, „Inhalt“, Kapitelnummer, Fragetyp und Lösung. Keine Augenbrauen sind funktionale Beschriftungen in Grafiken, Tabellenköpfen, Formularfeldern, Schaltern und der Probeklausur: Sie bleiben in Plex Sans, Versalien, 11–12 px.
 
 # 4. Elevation
 

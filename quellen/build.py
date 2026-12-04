@@ -631,14 +631,16 @@ def start(lf, kapitel_daten, karten_zahl=0):
     h = lf["hero"]
     # Kopf „Stimme“ (Lukes, 04.12.2026, F8): Pfad statt Augenbraue, der Satz
     # bleibt aufrechte Überschrift, das betonte Wort trägt einen Goldstrich,
-    # der amtliche Titel steht klein darunter.
+    # der amtliche Titel steht klein darunter. Wo „titel“ ein vertrauter
+    # Kurzname ist (Buchführung = LF 6), trägt „titel_offiziell“ den Titel
+    # aus dem Rahmenlehrplan (Review DO03).
     ueberschrift = re.sub(r"\*(.+?)\*", r'<span class="strich">\1</span>', html.escape(h["ueberschrift"], quote=False))
     fakten = "".join(f"<span>{html.escape(f)}</span>" for f in h["fakten"])
     return f'''<section class="hero kapitel" id="start">
   <div class="hero-links">
     <nav class="pfad" aria-label="Pfad"><a href="app.html#lernen">Lernen</a><span aria-hidden="true">›</span><span>{html.escape(pfadname(lf))}</span></nav>
     <h1>{ueberschrift}</h1>
-    <p class="hero-offiziell">{html.escape(lf["titel"])}</p>
+    <p class="hero-offiziell">{html.escape(lf.get("titel_offiziell") or lf["titel"])}</p>
     <p class="hero-lead">{html.escape(h["lead"])}</p>
     <div class="hero-fakten">{fakten}</div>
     <button class="start" data-zu="{kapitel_daten[0]["id"]}">Mit Kapitel 1 starten{PFEIL}</button>

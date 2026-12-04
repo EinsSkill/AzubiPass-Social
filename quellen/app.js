@@ -266,10 +266,20 @@
      ausgeschrieben — die Langform steht ohnehin unter „Ich". */
   var AUSGESCHRIEBEN = { AP1: "Abschlussprüfung Teil 1", AP2: "Abschlussprüfung Teil 2" };
 
-  function pruefungsname() {
+  function orientierungsname() {
     var name = inhalt.pruefungName || "Abschlussprüfung";
     var kurz = name.split("·")[0].trim();
     return AUSGESCHRIEBEN[kurz] || kurz || name;
+  }
+
+  /* Das Terminfeld kennt nur ein Datum, nicht den Prüfungsteil. Den Namen der
+     Orientierung („Abschlussprüfung Teil 1“) bekommt ein eigener Termin nur,
+     wenn er genau auf diesen Tag fällt; jeder andere eigene Termin heißt
+     neutral „Deine Prüfung“ — sonst würde ein Teil-2-Termin als Teil 1
+     angekündigt (Review DO01). */
+  function pruefungsname(datum) {
+    if (datum && AP.istDatum(inhalt.pruefung) && datum === inhalt.pruefung) return orientierungsname();
+    return "Deine Prüfung";
   }
 
   /* Countdown als fertiger Text. Eine negative Tageszahl darf hier nicht
@@ -283,7 +293,7 @@
     var tage = AP.tageBis(datum);
     if (tage < 0) return { text: "Prüfungstermin aktualisieren", kurz: "vorbei", handeln: true };
     var rest = tage === 0 ? "heute" : tage === 1 ? "morgen" : "noch " + tage + " Tage";
-    return { text: pruefungsname() + " · " + rest, kurz: rest, handeln: false };
+    return { text: pruefungsname(datum) + " · " + rest, kurz: rest, handeln: false };
   }
 
   /* Was saß nicht? Drei Quellen, die es längst gibt und die nie jemand
@@ -1678,7 +1688,8 @@
     if (!pruefungsdatum() && AP.istDatum(inhalt.pruefung)) {
       links.appendChild(el("small", null,
         "Es ist noch kein persönlicher Termin gesetzt. Der Inhalt nennt als "
-        + "Orientierung den " + AP.datumsformat.format(new Date(inhalt.pruefung + "T12:00:00"))
+        + "Orientierung die " + orientierungsname() + " am "
+        + AP.datumsformat.format(new Date(inhalt.pruefung + "T12:00:00"))
         + "; er wird nicht automatisch als dein Countdown verwendet."));
     }
 
