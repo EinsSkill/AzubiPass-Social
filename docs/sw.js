@@ -11,7 +11,7 @@
    Bewusst ohne skipWaiting: Eine neue Fassung übernimmt nicht mitten im Lesen,
    sondern meldet sich in der App und wartet, bis jemand sie anfordert. */
 
-var SPEICHER = "azubipass-c97981c97e6bbfe3";
+var SPEICHER = "azubipass-5174ddc8713365fa";
 var VORRAT = {
   "./": "4a6fb745b3dc7cdaa6104f6669d576cb6b92146262b0b8743424c7bf27b0dbd9",
   "app.html": "4a6fb745b3dc7cdaa6104f6669d576cb6b92146262b0b8743424c7bf27b0dbd9",
@@ -32,7 +32,7 @@ var VORRAT = {
   "ik2024-lf13.html": "83d180ae3fa40b2fee254260cf918d2bfd7f93ca1afc51fb19d3cdbcebb063fe",
   "impressum.html": "5c7dddb5aae1ce5ee624d064dd310364d8c59549bb94bf84e0cc551cb8cc0548",
   "index.html": "4a6fb745b3dc7cdaa6104f6669d576cb6b92146262b0b8743424c7bf27b0dbd9",
-  "landing.html": "ae2f8488c7c19fd7a482c984bdc3c72eabe8eb61c1329bb9b5adb72d357a1a93",
+  "landing.html": "583302e0c981fd46111feddf9d6ac090c4edef78a8b1f42811e2d77982bae9fe",
   "lf1.html": "26834c78c0737a423a7a38b1830e10c75998b9027e0ced2701103626edd7310b",
   "lf10.html": "b3fdc41240823da9cfb2f8b1a54a976d6fb779df914efdd348f5769426f2d9a1",
   "lf11.html": "674b110586f4bf0679c97f2e9ddf34938c3a4b1bda33b58f758321094fbe9ea3",
@@ -48,10 +48,10 @@ var VORRAT = {
   "manifest.webmanifest": "2494f22d045fc9647f6b1ae68a6b9cf0c029572ab26dc09f90778f9e42d7ca0a",
   "mittel/app.js": "49e2f946051d0f3e1dfb60f5f7ea5ee3ec1db923636b71f29f1a848c269cdfd5",
   "mittel/aufgaben.js": "3da2279f3048ff8233db6f053e2ac066cc5b31b8e17c21e6ed7f6c8c9b1022f3",
-  "mittel/aufgaben.json": "232b29a1d760bde3f13a860268157630baf611da6fbbeb21fac73bbe5faf019a",
+  "mittel/aufgaben.json": "d158db1ff5daf80e245af55c34d1a08911a2073931ea52e8a1e456a341b22aeb",
   "mittel/azubipass-logo.png": "6fbfaa65da67de20b628b6d5415a8a46c95ceeaa5c6638492e2860e7d6e98973",
   "mittel/azubipass-symbol.png": "82cddbb695cbba0a09d3b933eb4b178e221463e015b962d8013cdff580d4a692",
-  "mittel/azubipass.css": "dbdda5a25c8b09c501afcfaff31b2541ebe7ef77dc8344839e0f28fff09f1647",
+  "mittel/azubipass.css": "944068491c9de54fb785f4e646a47f0b09d925ab660e3820f15659c9e5e12c55",
   "mittel/azubipass.js": "d4920ffae84012955b621e8d52c06a88ce6d4ca72330f152c57a2af09b8a6b0a",
   "mittel/community-ansicht.js": "00e3cbae412cc79188537f71b3edbc4ff78741ea60c17e2358157f65ea98a781",
   "mittel/community-beitraege.js": "3b5e08ef5991386cc473798cb3d53c86d37a9e19375d87ec948924e7b06f15ab",
@@ -68,9 +68,9 @@ var VORRAT = {
   "mittel/ibm-plex-sans-500-latin.woff2": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
   "mittel/ibm-plex-sans-600-latin-ext.woff2": "d160e20920ae4d6556518d352d3af27a74e9b0de3d8fe17b1c1044fc75aa2f81",
   "mittel/ibm-plex-sans-600-latin.woff2": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
-  "mittel/inhalt.json": "e080fd79cd8e95d44ffb2bd7f779d1afa4db7d27855e4b050aeb894f68d831db",
+  "mittel/inhalt.json": "e7042549dbbd4b321251cd5045aafcd19e2a63a84fe693529fca38af880b5e35",
   "mittel/kern.js": "fe047655aad844758254282a3d4a0d3e8942970b8eafc0d606c6076aaef74bef",
-  "mittel/landing.css": "c1d299ad11bd6a3fd4b8515d08334b45741b6616da271a4899acf51353596f45",
+  "mittel/landing.css": "e1cd980c6260fb4c16c8754a3b4b3cd307b5243e89f165539e53a2f315956768",
   "mittel/landing.js": "d5a83cc74c9e6b6f398dca81c807891a96a1547bae6da083e01828081c0d724d",
   "mittel/lernstand-sync.js": "dd5ccafff9424a58f6a9d211b6f6950db3b1f1a1d87b485c5810accebf126fa9",
   "mittel/schriften.css": "751fec1c351de1ff2d2d9274f9d5fa1ef3578751b4ad664489fbed92144a69b1",
