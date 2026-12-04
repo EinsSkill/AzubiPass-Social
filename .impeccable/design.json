@@ -3,12 +3,89 @@
   "referenceSurface": "Heute",
   "direction": "Preserve the existing Today screen and extend its visual language",
   "tokens": {
-    "color": {"home":"#12301F","forest":"#1B4332","forestMid":"#2A5A44","gold":"#C9A227","goldLight":"#E3C558","light":"#F5F5F0","paper":"#FBFBF8"},
-    "type": {"content":"Source Serif 4","interface":"IBM Plex Sans","metadata":"IBM Plex Mono"},
-    "radius": {"control":"2px","sheet":"8px"},
-    "motion": {"fast":"180ms","normal":"220ms","reducedMotion":true},
-    "breakpoints": {"phone":390,"tablet":768,"desktop":900,"wide":1440}
+    "color": {
+      "home": "#12301F",
+      "forest": "#1B4332",
+      "forestMid": "#2A5A44",
+      "gold": "#C9A227",
+      "goldLight": "#E3C558",
+      "light": "#F5F5F0",
+      "paper": "#FBFBF8",
+      "text": "#1A1D1A",
+      "textSecondary": "#63685F",
+      "line": "#DDDCD2",
+      "goldText": "#7A5F0E",
+      "goldMatt": "#A88A2C",
+      "card": "#FAF6E7",
+      "good": "#2A6B4A",
+      "warn": "#8C3A2B",
+      "goodOnGreen": "#7FC4A0",
+      "warnOnGreen": "#E8A594",
+      "graphicStep1": "#3A6E55",
+      "graphicStep2": "#4A7D62",
+      "graphicGoldDark": "#7A6420"
+    },
+    "type": {
+      "content": "Source Serif 4",
+      "interface": "IBM Plex Sans",
+      "metadata": "IBM Plex Mono",
+      "scale": {
+        "text": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          19
+        ],
+        "headings": [
+          22,
+          24,
+          26,
+          30
+        ]
+      }
+    },
+    "radius": {
+      "control": "2px",
+      "sheet": "8px"
+    },
+    "motion": {
+      "fast": "180ms",
+      "normal": "220ms",
+      "reducedMotion": true
+    },
+    "breakpoints": {
+      "phone": 390,
+      "tablet": 768,
+      "desktop": 900,
+      "wide": 1440
+    }
   },
-  "components": ["app-header","four-tab-navigation","open-list-row","primary-action","chapter-reading-page","full-phrase-highlight","definition-term","law-reference","learning-graphic","bottom-sheet"],
-  "rules": ["Today is the visual source of truth","No fifth chapter tab","No dashboard card grids","Gold communicates state and action","Chapters retain a dedicated reading surface","No half-height marker gradients","No dotted definition underlines"]
+  "components": [
+    "app-header",
+    "four-tab-navigation",
+    "open-list-row",
+    "primary-action",
+    "chapter-reading-page",
+    "full-phrase-highlight",
+    "definition-term",
+    "law-reference",
+    "learning-graphic",
+    "bottom-sheet"
+  ],
+  "rules": [
+    "Today is the visual source of truth",
+    "No fifth chapter tab",
+    "No dashboard card grids",
+    "Gold communicates state and action",
+    "Chapters retain a dedicated reading surface",
+    "No half-height marker gradients",
+    "No dotted definition underlines",
+    "Functional text is at least 11px",
+    "One eyebrow style: IBM Plex Mono 11px uppercase .12em",
+    "App header and tab bar stay green on every page"
+  ]
 }
