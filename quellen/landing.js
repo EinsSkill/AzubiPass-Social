@@ -324,7 +324,7 @@
 
   /* ============================================ Countdown */
   var cd = document.getElementById("cdTage");
-  var termin = new Date((window.AZUBIPASS || {}).pruefung || "2026-11-24");
+  var termin = new Date((window.AZUBIPASS || {}).pruefung || "2027-02-25");
   var tage = Math.max(0, Math.ceil((termin - new Date()) / 86400000));
   var start = performance.now();
   function zaehle(t) {

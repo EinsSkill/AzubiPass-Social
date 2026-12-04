@@ -260,9 +260,9 @@
     return AP.istDatum(t) ? t : null;
   }
 
-  /* In landing.config.json steht „AP2 · schriftliche Prüfung am 24. und 25.
-     November 2026". Für die Kopfzeile ist das zu lang, die blanke Abkürzung
-     aber zu wenig: „AP2" allein weiß im ersten Ausbildungsjahr niemand. Also
+  /* In landing.config.json steht z. B. „AP1 · Informationstechnisches
+     Büromanagement …". Für die Kopfzeile ist das zu lang, die blanke Abkürzung
+     aber zu wenig: „AP1" allein weiß im ersten Ausbildungsjahr niemand. Also
      ausgeschrieben — die Langform steht ohnehin unter „Ich". */
   var AUSGESCHRIEBEN = { AP1: "Abschlussprüfung Teil 1", AP2: "Abschlussprüfung Teil 2" };
 

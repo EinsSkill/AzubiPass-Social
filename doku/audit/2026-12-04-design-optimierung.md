@@ -48,16 +48,19 @@ Die verbliebenen 26 Kontrasttreffer des statischen Prüfers sind Fehlalarme: Er 
 
 Bewusste Ausnahmen: Karteikarte 400 ms (Drehung ist eine Bewegung auf dem Schirm), wachsende Bilanzblöcke 600 ms (erklärende Grafik, selten), Einblendungen auf der Landingpage (Werbefläche, einmal pro Besuch) und Balken mit Beschriftung im Inneren (Breite statt `transform`, sonst verzerrt die Schrift).
 
+## Entschieden nach der Umsetzung (Lukes, 04.12.2026)
+
+- **F8:** „Stimme“ an den echten Seiten bestätigt; Prototyp `prototyp/lernfeld-kopf/` (`bc7b738`) entfernt.
+- **Landingpage:** wird aktuell nicht gebraucht, ihr Kopf bleibt unverändert.
+- **Prüfungstermin:** Orientierungstermin in `landing.config.json` auf den nächsten Termin von Teil 1 gesetzt (KfB, Informationstechnisches Büromanagement, PC-Prüfung am 25. oder 26.02.2027, bundeseinheitlich). Der Countdown auf „Heute“ nutzt weiterhin nur den persönlichen Termin unter „Ich“; die Landingpage zählt bis zum neuen Termin und benennt jetzt die richtige Prüfung.
+
 ## Verworfen
 
 - **F15** „Gemeinsam lernen“ ohne Inhalt: Der Abschnitt hat Text und Link, er lag nur unterhalb des ersten Bildschirms.
 
 ## Offen, braucht Lukes
 
-- **F8 bestätigen:** Lukes hat „Stimme“ am Prototyp gewählt. Der Prototyp [`prototyp/lernfeld-kopf/index.html`](../../prototyp/lernfeld-kopf/index.html) (`bc7b738`) bleibt, bis er die echten Lernfeldseiten gesehen hat, und wird danach entfernt.
-- **Kopf der Landingpage:** nutzt weiter Kursiv und Augenbraue (bewusst nicht Teil von F8). Soll er auch „Stimme“ bekommen?
 - **F6** Logo auf dunklem Grund: `doku/marke` erlaubt das Logo nur auf hellen Flächen, daher der Kasten. Eine Variante für dunklen Grund wäre eine Markenentscheidung.
-- **Prüfungstermin:** `inhalt.json` nennt noch die AP2 am 24./25.11.2026 als Prüfung; der Termin liegt in der Vergangenheit.
 
 ## Hinweise für die nächste Runde
 

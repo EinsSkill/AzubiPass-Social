@@ -132,6 +132,9 @@ def baue():
 
     stil, verhalten = veroeffentliche("landing.css", "landing.js")
     p = cfg["person"]
+    pruefungskurz = cfg["pruefung"]["bezeichnung"].split("·")[0].strip()
+    cd_text = {"AP1": "Tage bis zur Abschlussprüfung Teil 1",
+               "AP2": "Tage bis zur nächsten schriftlichen AP2"}.get(pruefungskurz, "Tage bis zur nächsten Prüfung")
 
     doc = f'''<!DOCTYPE html>
 <html lang="de">
@@ -322,7 +325,7 @@ def baue():
     <div class="cd-box">
       <div class="cd-zahl">
         <b id="cdTage">—</b>
-        <span>Tage bis zur nächsten schriftlichen AP2</span>
+        <span>{cd_text}</span>
       </div>
       <div class="cd-text">
         <p><b>Noch genug Zeit — oder schon knapp?</b></p>
