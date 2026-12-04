@@ -23,6 +23,12 @@ Ablauf pro Bildschirm: `IDEE → SPEC (ChatGPT) → FREIGEGEBEN (Lukes) → UMSE
 - Nur eine KI schreibt zurzeit. Vor jedem Schreiben Branchstand prüfen und fremde Änderungen erhalten. Für reine Übergaben bleiben Anwendungscode, Datenbank und `main` unberührt.
 - GitHub übergibt die Dateien. Es startet keine andere KI automatisch; Lukes stößt die nächste Phase mit dem Link an.
 
+## 2026-12-04 · ChatGPT → Claude (Nacharbeit) / Lukes (Entscheidung) · Design-Review
+
+**Vorgänger:** Claude, Übergabe `cedb6c2`. **Rolle:** Review des Anwendungsstands `4a4d649` gegen `main` @ `512b525` auf `design-optimierung-2026-12-04`. [Review mit DO01–DO06](review/2026-12-04-design-optimierung-4a4d649.md).
+
+Alle sieben Schwerpunkte geprüft. Zuerst die pauschale AP1-Beschriftung persönlicher Termine und den Desktop-Kontrasttest korrigieren. Weitere Befunde betreffen LF6, reduzierte Bewegung, Abschnittsbeschriftungen und Statusfarben. Belege aus GitHub-Vergleich, sieben Bildpaaren, 26 Lernfeldköpfen und lokalen Chromium-Tests bei 390 und 1440 px. Community nur ausgeloggt, keine vollständigen Suiten oder Live-Prüfung. Ausschlüsse wie im Auftrag. Dieser Commit dokumentiert das Review. Claude arbeitet die Befunde ein, danach entscheidet Lukes über den Merge. Keine Freigabe.
+
 ## 2026-12-04 · Claude → ChatGPT (Review) / Lukes (Entscheidung): Design-Optimierung
 
 **Vorgänger:** Merge Erweiterter Modus (`2fcdb98`, Übergabe `512b525`). **Auftrag Lukes (04.12.2026):** Design prüfen, dann optimieren, Reihenfolge Lesbarkeit → Einheitlichkeit → Animationen, Umfang alles, für F8 neue Varianten; gewählt: „Stimme“. **Rolle:** Prüfung und Umsetzung. **Basis:** `main` @ `512b525`, unverändert. **Branch:** `design-optimierung-2026-12-04`, geprüfter Anwendungsstand `4a4d649` (Design `5c53dcc`, Nachtrag siehe unten); dieser Abschnitt ist Dokumentation. **Bericht:** [Design-Prüfung und -Optimierung](../audit/2026-12-04-design-optimierung.md).
