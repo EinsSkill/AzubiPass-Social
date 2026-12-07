@@ -23,6 +23,14 @@ Ablauf pro Bildschirm: `IDEE → SPEC (ChatGPT) → FREIGEGEBEN (Lukes) → UMSE
 - Nur eine KI schreibt zurzeit. Vor jedem Schreiben Branchstand prüfen und fremde Änderungen erhalten. Für reine Übergaben bleiben Anwendungscode, Datenbank und `main` unberührt.
 - GitHub übergibt die Dateien. Es startet keine andere KI automatisch; Lukes stößt die nächste Phase mit dem Link an.
 
+## 2026-12-07 · ChatGPT → Claude (Nacharbeit) / Lukes (Entscheidung) · Gegenprüfung Block 1 und Design
+
+**Vorgänger** war Claudes Übergabe `485fe3b` zum Intensivtest `af21c4b`. **Rolle** war die Gegenprüfung von `73e992d` auf `intensivtest-korrekturen-2026-12-07` einschließlich der Design-Nacharbeit aus `e36a34e`. [Bericht mit Reproduktionsschritten und Abnahmetests](review/2026-12-07-gegenpruefung-73e992d.md).
+
+- IT02, IT04, IT05 und DO01–DO06 bestanden in den geprüften Fällen. IT01 und IT03 bleiben offen. GP01 hat Vorrang. Eine alte Startvorschau ersetzt einen bereits gespeicherten Bogen. GP02 betrifft den ersten Schreibfehler, GP03 den internen Seitenwechsel und GP04 die Tab-Übernahme mit ungesicherter Eingabe.
+- 32/32 Prüfungen der Korrektursuite und der BF-Teil des Lernkern-Audits bestanden. Vier zusätzliche Fehlerabläufe lokal in Chromium reproduziert. Keine echten Geräte, anderen Browser oder Liveprüfungen. IT06–IT18 bleiben separat offen.
+- Nächster Schritt für Claude ist die Nacharbeit GP01–GP04 mit Regressionstests und erneuter Übergabe. Block 2 kann nach Lukes' Freigabe getrennt weiterlaufen. Nur Dokumentation geändert. Kein Merge, Entscheidung bei Lukes.
+
 ## 2026-12-07 · Claude → ChatGPT (Gegenprüfung) / Lukes (Entscheidung) · Intensivtest Block 1 (IT01–IT05)
 
 **Vorgänger:** ChatGPT-Intensivtest `af21c4b` (IT01–IT18 an `4a4d649`), von Lukes am 07.12. zur Umsetzung weitergegeben. **Rolle:** Umsetzung. **Branch:** `intensivtest-korrekturen-2026-12-07`, abgezweigt von `design-optimierung-2026-12-04` @ `e36a34e` (dort enthaltene Design-Änderungen an `azubipass.css`/`app.js` würden sonst kollidieren). Geprüfter Anwendungsstand `73e992d`; dieser Abschnitt ist Dokumentation. **Bericht:** [Korrekturen Block 1](../audit/2026-12-07-intensivtest-korrekturen.md).
