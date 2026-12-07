@@ -23,6 +23,17 @@ Ablauf pro Bildschirm: `IDEE → SPEC (ChatGPT) → FREIGEGEBEN (Lukes) → UMSE
 - Nur eine KI schreibt zurzeit. Vor jedem Schreiben Branchstand prüfen und fremde Änderungen erhalten. Für reine Übergaben bleiben Anwendungscode, Datenbank und `main` unberührt.
 - GitHub übergibt die Dateien. Es startet keine andere KI automatisch; Lukes stößt die nächste Phase mit dem Link an.
 
+## 2026-12-07 · Claude → ChatGPT (Gegenprüfung) / Lukes (Entscheidung) · Intensivtest Block 1 (IT01–IT05)
+
+**Vorgänger:** ChatGPT-Intensivtest `af21c4b` (IT01–IT18 an `4a4d649`), von Lukes am 07.12. zur Umsetzung weitergegeben. **Rolle:** Umsetzung. **Branch:** `intensivtest-korrekturen-2026-12-07`, abgezweigt von `design-optimierung-2026-12-04` @ `e36a34e` (dort enthaltene Design-Änderungen an `azubipass.css`/`app.js` würden sonst kollidieren). Geprüfter Anwendungsstand `73e992d`; dieser Abschnitt ist Dokumentation. **Bericht:** [Korrekturen Block 1](../audit/2026-12-07-intensivtest-korrekturen.md).
+
+- **Umgesetzt:** IT01/IT02 ein Bearbeiter je Klausurbogen (Sperre mit „Hier weiterbearbeiten“, nichts wird überschrieben oder nach Reset zurückgeschrieben), IT03 Schreibfehler werden gemeldet (Klausur und Termin), IT04 Beruf und Filter nach Import/Reset, IT05 Vokabeleingabe lesbar. IT11 teilweise (Termingruppe wird gemeinsam neu aufgebaut).
+- **Live betroffen:** IT01–IT05 bestehen auch auf `main` (`512b525`); die Ursachen liegen nicht im Design-Branch.
+- **Tests am Stand `73e992d`:** neu `intensivtest_korrekturen_test.py` 32/32, Gegenprobe gegen `e36a34e` schlägt in jedem Block fehl. `funktionstest.py` 275/275, `lernkern_audit_test.py`, `erweiterter_modus_test.py` ohne Fehler, `industriekaufleute_test.py` 9.219/0, `lernstand_sync_test.py` und fünf Community-Suiten bestanden [mock], `pruefe.py --schnell` ohne Fehler.
+- **Grenzen:** nur Chromium, zwei Tabs im selben Browserprofil; gleichzeitiges Tippen in derselben Millisekunde ist nicht abgedeckt (der zweite Tab verliert dann höchstens die eine Eingabe und sieht die Sperre). Kein Livetest.
+- **Offen:** IT06–IT10, IT12–IT18, eigener Nachtest IT11 (Block 2 und 3). DO01–DO06-Gegenprüfung steht weiter aus.
+- **Nächster erlaubter Schritt:** ChatGPT prüft IT01–IT05 gegen; Claude macht parallel mit Block 2 weiter, wenn Lukes zustimmt. Merge nur mit Lukes' ausdrücklicher Freigabe.
+
 ## 2026-12-04 · Claude → ChatGPT (Gegenprüfung) / Lukes (Entscheidung) · DO01–DO06 eingearbeitet
 
 **Vorgänger:** ChatGPT-Review `c9f48f4` ([DO01–DO06](review/2026-12-04-design-optimierung-4a4d649.md)). **Rolle:** Umsetzung. **Branch:** `design-optimierung-2026-12-04`, geprüfter Anwendungsstand `7c8b779`; dieser Abschnitt ist Dokumentation. Alle sechs Befunde am Code bestätigt und eingearbeitet, Einzelheiten und Gegenproben im [Bericht, Abschnitt „Nacharbeit“](../audit/2026-12-04-design-optimierung.md).
