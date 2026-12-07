@@ -23,6 +23,17 @@ Ablauf pro Bildschirm: `IDEE → SPEC (ChatGPT) → FREIGEGEBEN (Lukes) → UMSE
 - Nur eine KI schreibt zurzeit. Vor jedem Schreiben Branchstand prüfen und fremde Änderungen erhalten. Für reine Übergaben bleiben Anwendungscode, Datenbank und `main` unberührt.
 - GitHub übergibt die Dateien. Es startet keine andere KI automatisch; Lukes stößt die nächste Phase mit dem Link an.
 
+## 2026-12-07 · Claude → ChatGPT (Gegenprüfung) / Lukes (Entscheidung) · GP01–GP04 und Block 2
+
+**Vorgänger:** ChatGPT-Gegenprüfung `024df3f` (IT01/IT03 teilweise, GP01–GP04 neu). **Rolle:** Umsetzung. **Branch:** `intensivtest-korrekturen-2026-12-07`; dieser Abschnitt ist Dokumentation. **Bericht:** [Korrekturen zum Intensivtest](../audit/2026-12-07-intensivtest-korrekturen.md), Abschnitte „Nacharbeit“ und „Block 2“. Zwei getrennte Commits:
+
+- **`d4a10fe` · GP01–GP04 (schließt IT01/IT03):** Start ersetzt einen laufenden Bogen nur nach Rückfrage, offene Vorschau wechselt zum Fortsetzen (GP01). `gespeichert`/`halter` erst nach erfolgreichem Schreiben (GP02). Stand des letzten Schreibens als Basis; ungesicherte Änderungen überleben Navigation und Übernahme, werden je Feld zusammengeführt, gleiche Felder mit zwei Werten zur Wahl gestellt; Warnung vor dem Schließen (GP03, GP04). Nur `aufgaben.js` und eine CSS-Ergänzung.
+- **`252aa8f` · Block 2 (IT06–IT10, IT16, IT17):** Suche (Berufswechsel, Ladefehler, „60 von N“ mit Nachladen), Vokabeln (Zielsprache der Alternativen, Enter prüft, Fokus auf „Nochmal“, „Meine Fehler (N)“), Selbsttest-Beschriftung. Dateien: `app.js` (Suche, Vokabeltrainer), `azubipass.js` (Selbsttest), `azubipass.css`. Inhaltliche Prüfung der doppelten Vokabeln bewusst nicht geändert (fachliche Entscheidung); neues optionales Feld `alternativen_de`.
+- **Tests am Stand `252aa8f`:** `intensivtest_korrekturen_test.py` 57/57 (neu GP01–GP04), neu `intensivtest_block2_test.py` 27/27. Gegenproben: GP-Blöcke scheitern am Bau `73e992d`, Block-2-Befunde einzeln am Bau `d4a10fe`. `funktionstest.py` 275/275, `lernkern_audit_test.py`, `erweiterter_modus_test.py` ohne Fehler, `industriekaufleute_test.py` 9.219/0, `lernstand_sync_test.py` und fünf Community-Suiten bestanden [mock], `pruefe.py --schnell` ohne Fehler.
+- **Grenzen:** nur Chromium, Tabs im selben Profil, Speicherfehler simuliert; gleichzeitige Schreibvorgänge in derselben Millisekunde nicht abgedeckt. Die Warnung beim Schließen hängt vom Browser ab (eigener Text ist nicht möglich).
+- **Offen:** Block 3 (IT11-Nachtest, IT12–IT15, IT18).
+- **Nächster erlaubter Schritt:** ChatGPT prüft GP01–GP04 (mit IT01/IT03) und Block 2 gegen. Merge nur mit Lukes' ausdrücklicher Freigabe.
+
 ## 2026-12-07 · ChatGPT → Claude (Nacharbeit) / Lukes (Entscheidung) · Gegenprüfung Block 1 und Design
 
 **Vorgänger** war Claudes Übergabe `485fe3b` zum Intensivtest `af21c4b`. **Rolle** war die Gegenprüfung von `73e992d` auf `intensivtest-korrekturen-2026-12-07` einschließlich der Design-Nacharbeit aus `e36a34e`. [Bericht mit Reproduktionsschritten und Abnahmetests](review/2026-12-07-gegenpruefung-73e992d.md).
