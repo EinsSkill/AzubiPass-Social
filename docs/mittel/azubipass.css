@@ -985,11 +985,16 @@ tr.detail td strong{color:var(--gold);}
   margin:0 0 16px;min-height:1.4em;}
 .tr-wahl .kn-haupt{min-width:170px;}
 .voc-wahl-felder{grid-template-columns:repeat(4,minmax(0,1fr));}
+/* Das Feld liegt immer auf der hellen Trainerkarte; feste Farben statt der
+   Variablen, die im grünen App-Bereich auf Creme umschalten (Review IT05). */
 .voc-eingabe{display:block;width:100%;min-height:46px;margin-top:24px;padding:11px 13px;
-  border:1px solid var(--linie);border-radius:2px;background:var(--papier);
-  color:var(--text);font:16px var(--sans);}
-.voc-eingabe:focus{outline:none;border-color:var(--tinte);
-  box-shadow:0 0 0 3px rgba(27,67,50,.1);}
+  border:1px solid rgba(26,29,26,.3);border-radius:2px;background:#FFFDF7;
+  color:#1A1D1A;caret-color:#1B4332;font:16px var(--sans);}
+.voc-eingabe::placeholder{color:#5C6158;opacity:1;}
+.voc-eingabe::selection{background:rgba(27,67,50,.2);color:#1A1D1A;}
+.voc-eingabe:disabled,.voc-eingabe[readonly]{background:#F2EBD8;color:#3D4239;-webkit-text-fill-color:#3D4239;}
+.voc-eingabe:focus{outline:none;border-color:#1B4332;
+  box-shadow:0 0 0 3px rgba(27,67,50,.15);}
 .tr-seite .voc-eingabe + .dreher{margin-top:12px;}
 .voc-echo{margin-top:16px;padding:14px 16px;border-left:3px solid #B9B5A7;
   color:#1A1D1A;background:#F2EBD8;font:15px/1.55 var(--sans);}
@@ -1691,6 +1696,9 @@ a.hm-zaehler-handeln{display:inline-flex;align-items:center;min-height:44px;
   line-height:1.55;}
 .pk--hinweis p:last-child{margin-bottom:0;}
 .pk--laufend{border-left:3px solid var(--gold-matt);}
+/* Speichern fehlgeschlagen (IT03): bleibt stehen, bis erneutes Speichern klappt. */
+.pk--fehler{border-left:3px solid var(--warn-schrift);}
+.pk--fehler[hidden]{display:none;}
 /* Aus einem Kapitel hereingekommen — ruhiger als der Fortsetzkasten, denn hier
    ist nichts zu entscheiden, nur etwas zu wissen. */
 .pk--vorwahl{border-color:var(--gold-matt);

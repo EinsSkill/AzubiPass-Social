@@ -64,9 +64,20 @@
   function berufWechseln(b) {
     if (!AP.berufSetzen) return;
     AP.berufSetzen(b);
-    berufAnwenden();
-    kartenWahl.lernfeld = "alle";
-    vokabelWahl.block = "alle";
+    nachBerufswechsel();
+  }
+
+  /* Nach jedem Wechsel des aktiven Berufs – von Hand, durch eine eingespielte
+     Sicherung oder einen Reset – zuerst Beruf und abhängige Filter bestimmen,
+     dann zeichnen (Review IT04). */
+  function nachBerufswechsel() {
+    var vorher = inhalt && inhalt.beruf && inhalt.beruf.kurz;
+    var b = berufAnwenden();
+    if (b !== vorher) {
+      kartenWahl.lernfeld = "alle";
+      vokabelWahl.block = "alle";
+    }
+    return b;
   }
 
   function berufswahl(beiWechsel) {
@@ -1565,9 +1576,7 @@
     s.appendChild(lzGruppe);
 
     /* Prüfungstermin */
-    var termin = feldgruppe("Prüfungstermin", countdown().kurz);
-    termin.appendChild(terminfeld());
-    s.appendChild(termin);
+    s.appendChild(terminGruppe());
 
     /* Sicherung */
     var sync = AP.lernstandSync;
@@ -1678,7 +1687,25 @@
   /* Der eigene Prüfungstermin. Kein zweiter Speicherschlüssel, keine Migration:
      Das Feld liegt im selben Konto wie alles andere und wird deshalb von der
      Sicherung automatisch mitgenommen. */
-  function terminfeld() {
+  /* Status im Kopf, Orientierung und Rückmeldung gehören zusammen: Nach jedem
+     Speichern oder Entfernen wird die ganze Gruppe neu aufgebaut, damit nicht
+     „offen“ neben „noch 83 Tage“ steht (Review IT11). */
+  function terminGruppe() {
+    var g = feldgruppe("Prüfungstermin", countdown().kurz);
+    var feld = terminfeld(function (text, fehler) {
+      var neu = terminGruppe();
+      g.replaceWith(neu);
+      var knopf = neu.querySelector(".kn-haupt");
+      if (knopf) knopf.focus();
+      // Erst nach dem Einhängen schreiben, damit die Statuszeile vorgelesen wird.
+      setTimeout(function () { neu.melden(text, fehler); }, 30);
+    });
+    g.appendChild(feld);
+    g.melden = feld.melden;
+    return g;
+  }
+
+  function terminfeld(neuAufbauen) {
     var box = el("div", "stellreihe stellreihe-block");
     var links = el("div");
     links.appendChild(el("b", null, "Prüfungstermin"));
@@ -1715,21 +1742,21 @@
         melden("Das ist kein gültiges Datum. Nichts geändert.", true);
         return;
       }
-      if (AP.pruefungsterminSetzen) AP.pruefungsterminSetzen(inhalt.beruf.kurz, feld.value);
-      else { stand.pruefungstermin = feld.value; sichern(); }
+      var ok = terminSchreiben(feld.value);
       var cd = countdown();
-      melden(speicherGeht()
+      neuAufbauen(ok
         ? "Termin gespeichert — auf „Heute“ steht jetzt: " + cd.text
-        : "Termin gilt für diese Sitzung. Dein Browser lässt kein dauerhaftes "
-          + "Speichern zu, beim nächsten Öffnen ist er wieder weg.",
-        false);
+        : "Nicht gespeichert: Dein Browser nimmt gerade nichts an (Speicher voll "
+          + "oder gesperrt). Der Termin gilt nur bis zum Neuladen.",
+        !ok);
     });
 
     zurueck.addEventListener("click", function () {
-      if (AP.pruefungsterminSetzen) AP.pruefungsterminSetzen(inhalt.beruf.kurz, null);
-      else { stand.pruefungstermin = null; sichern(); }
-      feld.value = "";
-      melden("Persönlicher Countdown deaktiviert.", false);
+      var ok = terminSchreiben(null);
+      neuAufbauen(ok
+        ? "Persönlicher Countdown deaktiviert."
+        : "Entfernt, aber nicht gespeichert: Nach dem Neuladen ist der alte Termin wieder da.",
+        !ok);
     });
 
     zeile.appendChild(feld);
@@ -1741,7 +1768,18 @@
     var huelle = el("div");
     huelle.appendChild(box);
     huelle.appendChild(echo);
+    huelle.melden = melden;
     return huelle;
+  }
+
+  /* Lesen und Schreiben über denselben Beruf: den aktiven aus dem Lernstand,
+     nicht den der zuletzt gezeichneten Ansicht. Nach einer Sicherung oder einem
+     Reset konnten die auseinanderliegen (Review IT04). true = gespeichert. */
+  function terminSchreiben(wert) {
+    var b = AP.beruf ? AP.beruf() : inhalt.beruf.kurz;
+    if (inhalt.beruf.kurz !== b) berufAnwenden();
+    if (!AP.pruefungsterminSetzen) { stand.pruefungstermin = wert; sichern(); return speicherGeht(); }
+    return AP.pruefungsterminSetzen(b, wert) !== false;
   }
 
   function sichere(meldung) {
@@ -1789,7 +1827,9 @@
         meldung.textContent = "Diese Sicherung ließ sich nicht einspielen. Nichts geändert.";
         return;
       }
-      if (!AP.kontoErsetzen(ziel)) {
+      var gespeichert = AP.kontoErsetzen(ziel);
+      nachBerufswechsel();
+      if (!gespeichert) {
         meldung.className = "meldung fehler";
         meldung.textContent = "Eingespielt, aber dieser Browser hat es nicht gespeichert "
           + "(Speicher voll oder gesperrt). Nach dem Neuladen ist es wieder weg.";
@@ -1816,9 +1856,12 @@
     Object.keys(neu).forEach(function (k) { stand[k] = neu[k]; });
     try { localStorage.removeItem(AP.SCHLUESSEL); } catch (e) {}
     if (AP.probeklausurZuruecksetzen) AP.probeklausurZuruecksetzen();
-    sichern();
-    meldung.className = "meldung";
-    meldung.textContent = "Zurückgesetzt.";
+    var gespeichert = AP.sofortSichern ? AP.sofortSichern() : (sichern(), true);
+    nachBerufswechsel();
+    meldung.className = gespeichert ? "meldung" : "meldung fehler";
+    meldung.textContent = gespeichert ? "Zurückgesetzt."
+      : "Zurückgesetzt, aber dieser Browser hat es nicht gespeichert (Speicher voll "
+        + "oder gesperrt). Nach dem Neuladen ist der alte Stand wieder da.";
     setTimeout(function () { zeigeIch(s); }, 600);
   }
 
@@ -1996,7 +2039,7 @@
      Neuaufbau eine laufende Übung oder Eingabe unterbrechen. */
   AP.appNeuZeichnen = function () {
     if (!inhalt || !verteiler) return;
-    berufAnwenden();          // ein übernommener Stand kann den Beruf ändern
+    nachBerufswechsel();      // ein übernommener Stand kann den Beruf ändern
     var id = adresse(location.hash.slice(1)).bereich || "heute";
     if (["heute", "lernen", "ich"].indexOf(id) >= 0 && schirme[id] && !schirme[id].hidden) {
       bauer[id](schirme[id], adresse(location.hash.slice(1)));

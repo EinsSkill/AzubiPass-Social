@@ -542,17 +542,118 @@ window.APK = (function () {
     return z;
   }
 
-  function zustandSichern() {
-    if (!zustand) return;
-    try { localStorage.setItem(schluesselFuer(zustand.beruf || "kfb"), JSON.stringify(zustand)); }
-    catch (e) { /* Speicher voll oder gesperrt — die Klausur läuft trotzdem */ }
+  /* ---- Ein Bogen, ein Bearbeiter (Review IT01–IT03) ----
+     Früher schrieb jeder Tab seinen ganzen Bogen zurück: Ein zweiter Tab
+     überschrieb so Antworten, ein alter Tab holte eine zurückgesetzte Klausur
+     zurück, und ein voller Speicher fiel niemandem auf. Jetzt trägt der Tab,
+     der bearbeitet, seine Kennung als „halter“ ein. Geschrieben wird nur,
+     solange der gespeicherte Bogen noch derselbe ist (gleiche id) und dieser
+     Tab ihn hält. Sonst wird nichts überschrieben, und der Tab sagt, warum. */
+  var TAB = "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  var sperre = null;          // null | "anderswo" | "beendet"
+  var auswahlLaufend = null;  // id der laufenden Klausur, wie die Auswahl sie zeigt
+  var speicherFehler = false;
+
+  function gespeichertLesen(beruf) {
+    var roh;
+    try { roh = localStorage.getItem(schluesselFuer(beruf)); }
+    catch (e) { return undefined; }            // unbekannt: nicht sperren
+    if (!roh) return null;
+    try { return JSON.parse(roh); } catch (e) { return null; }
   }
+
+  /* true, wenn dieser Tab den Bogen schreiben darf. Setzt sonst die Sperre. */
+  function halterPruefen() {
+    if (!zustand || sperre) return false;
+    if (!zustand.gespeichert) return true;     // noch nie geschrieben: neu
+    var da = gespeichertLesen(zustand.beruf || "kfb");
+    if (da === undefined) return true;
+    if (!da || da.id !== zustand.id) { sperren("beendet"); return false; }
+    if (da.halter && da.halter !== TAB) { sperren("anderswo"); return false; }
+    return true;
+  }
+
+  function schreibeBogen() {
+    zustand.halter = TAB;
+    zustand.gespeichert = true;
+    try { localStorage.setItem(schluesselFuer(zustand.beruf || "kfb"), JSON.stringify(zustand)); }
+    catch (e) { speicherFehlerSetzen(true); return false; }
+    speicherFehlerSetzen(false);
+    return true;
+  }
+
+  /* true = gespeichert. false = gesperrt (siehe `sperre`) oder Speicher voll
+     (siehe `speicherFehler`); die Klausur läuft dann im Tab weiter. */
+  function zustandSichern() {
+    if (!halterPruefen()) return false;
+    return schreibeBogen();
+  }
+
+  /* Bewusst übernehmen: Diesen Tab zum Bearbeiter machen. Gilt nur für den
+     Bogen, der wirklich gespeichert ist; ein anderer Tab sieht danach die
+     Sperre statt weiterzuschreiben. */
+  function uebernehmen(z) {
+    sperre = null;
+    zustand = z;
+    if (!zustand) return false;
+    return schreibeBogen();
+  }
+
+  function speicherFehlerSetzen(an) {
+    speicherFehler = an;
+    var k = document.getElementById("pk-speicherfehler");
+    if (k) k.hidden = !an;
+  }
+
+  function speicherFehlerKasten() {
+    var k = el("div", "pk--hinweis pk--fehler");
+    k.id = "pk-speicherfehler";
+    k.setAttribute("role", "alert");
+    k.appendChild(el("p", null,
+      "Speichern fehlgeschlagen: Der Browser nimmt gerade nichts an (Speicher voll "
+      + "oder gesperrt). Deine Antworten stehen nur in diesem Tab. Lade die Seite "
+      + "nicht neu und schließ den Tab nicht, sonst sind sie weg."));
+    k.appendChild(knopf("kn-neben", "Erneut speichern", function () {
+      zustandSichern();
+      if (sperre) neuZeichnen();
+    }));
+    k.hidden = !speicherFehler;
+    return k;
+  }
+
+  function sperren(art) {
+    sperre = art;
+    if (uhr) { clearInterval(uhr); uhr = null; }
+    // Auch wer gerade tippt, sieht sofort, dass hier nichts mehr gespeichert wird.
+    setTimeout(function () {
+      if (sperre && ansicht !== "auswahl" && buehne && document.body.contains(buehne)) neuZeichnen();
+    }, 0);
+  }
+
+  /* Ein anderer Tab hat geschrieben: sofort zeigen, statt erst beim nächsten
+     Klick nichts mehr zu speichern. */
+  try {
+    window.addEventListener("storage", function (e) {
+      if (!buehne || !document.body.contains(buehne)) return;
+      if (e.key !== null && e.key !== schluesselFuer(aktiverBeruf())) return;
+      if (ansicht === "auswahl") {
+        // Nur neu zeichnen, wenn sich ändert, ob (und welche) Klausur läuft –
+        // nicht bei jedem Tastendruck im anderen Tab.
+        var z = zustandLaden();
+        var jetzt = z && z.gestartet && !z.abgegeben ? z.id : null;
+        if (jetzt !== auswahlLaufend) neuZeichnen();
+        return;
+      }
+      if (zustand && zustand.gespeichert && !sperre && !halterPruefen()) neuZeichnen();
+    });
+  } catch (e) {}
 
   /* Nur den Klausurschlüssel entfernen. localStorage.clear() würde den
      Lernstand eines Jahres mitnehmen. */
   function zustandVerwerfen() {
     try { localStorage.removeItem(schluesselFuer(zustand && zustand.beruf || aktiverBeruf())); } catch (e) {}
     zustand = null;
+    sperre = null;
   }
 
   /* ================================================== Bewertung */
@@ -1303,7 +1404,8 @@ window.APK = (function () {
     buehne.innerHTML = "";
     laufendeNr = 0;
     if (uhr) { clearInterval(uhr); uhr = null; }
-    if (ansicht === "auswahl") ansichtAuswahl();
+    if (sperre && ansicht !== "auswahl") ansichtGesperrt();
+    else if (ansicht === "auswahl") ansichtAuswahl();
     else if (ansicht === "pruefen") ansichtZusammenfassung();
     else if (ansicht === "klausur") ansichtKlausur();
     else if (ansicht === "auswertung") ansichtAuswertung();
@@ -1344,7 +1446,8 @@ window.APK = (function () {
     }
 
     var laufend = zustandLaden();
-    if (laufend && laufend.gestartet && !laufend.abgegeben) {
+    auswahlLaufend = laufend && laufend.gestartet && !laufend.abgegeben ? laufend.id : null;
+    if (auswahlLaufend) {
       buehne.appendChild(fortsetzkasten(laufend));
     }
 
@@ -1383,7 +1486,7 @@ window.APK = (function () {
       + (laufend.ende ? "noch etwa " + rest + " Min." : "ohne Restzeit") + "."));
     var reihe = el("div", "knopfreihe");
     reihe.appendChild(knopf("kn-haupt", "Weiterschreiben", function () {
-      zustand = laufend;
+      uebernehmen(zustandLaden() || laufend);
       ansicht = "klausur";
       neuZeichnen();
     }));
@@ -1665,6 +1768,7 @@ window.APK = (function () {
   function starten() {
     var alt = zustandLaden();
     var vorher = alt ? alt.aufgaben : [];
+    sperre = null;
     zustand = frischerZustand();
     zustand.seed = vorschau.seed;
     zustand.id = "pk-" + zustand.seed;
@@ -1707,6 +1811,36 @@ window.APK = (function () {
     return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
   }
 
+  function ansichtGesperrt() {
+    buehne.classList.remove("pk--imbogen");
+    var anderswo = sperre === "anderswo";
+    buehne.appendChild(kopfzeile(
+      anderswo ? "Diese Probeklausur ist in einem anderen Tab offen"
+               : "Diese Probeklausur ist hier beendet",
+      anderswo
+        ? "Damit keine Antworten überschrieben werden, bearbeitet immer nur ein Tab den Bogen. "
+          + "Was du hier nach dem Wechsel eingegeben hast, ist nicht gespeichert."
+        : "Sie wurde in einem anderen Tab abgegeben, verworfen oder zurückgesetzt. "
+          + "Dieser Tab speichert davon nichts mehr."));
+    var reihe = el("div", "knopfreihe");
+    if (anderswo) {
+      reihe.appendChild(knopf("kn-haupt", "Hier weiterbearbeiten", function () {
+        var z = zustandLaden();
+        if (!z || !z.gestartet) { sperren("beendet"); neuZeichnen(); return; }
+        uebernehmen(z);
+        ansicht = z.abgegeben ? "auswertung" : "klausur";
+        neuZeichnen();
+      }));
+    }
+    reihe.appendChild(knopf(anderswo ? "kn-neben" : "kn-haupt", "Zur Auswahl", function () {
+      sperre = null;
+      zustand = null;
+      ansicht = "auswahl";
+      neuZeichnen();
+    }));
+    buehne.appendChild(reihe);
+  }
+
   function ansichtKlausur() {
     if (!zustand || !zustand.aufgaben.length) {
       ansicht = "auswahl"; neuZeichnen(); return;
@@ -1716,6 +1850,7 @@ window.APK = (function () {
 
     buehne.classList.add("pk--imbogen");
     buehne.appendChild(klausurkopf());
+    buehne.appendChild(speicherFehlerKasten());
     if (zustand.abgelaufen) buehne.appendChild(ablaufmeldung());
 
     var bogen = el("article", "pk--bogen");
@@ -1775,7 +1910,14 @@ window.APK = (function () {
     merk.id = "pk-merk";
     werkzeuge.appendChild(merk);
     werkzeuge.appendChild(knopf("pk--wz pk--verlassen", "Später weiter", function () {
-      zustandSichern();
+      if (!zustandSichern()) {
+        // Gesperrt: zeigen, warum. Speicher voll: im Bogen bleiben, sonst wäre
+        // er beim Verlassen stillschweigend weg (IT03).
+        if (sperre) { neuZeichnen(); return; }
+        var k = document.getElementById("pk-speicherfehler");
+        if (k) { k.hidden = false; k.scrollIntoView({ block: "center" }); }
+        return;
+      }
       ansicht = "auswahl";
       buehne.classList.remove("pk--imbogen");
       neuZeichnen();
@@ -1989,6 +2131,7 @@ window.APK = (function () {
   /* ---------------------------------------- Abgabe */
 
   function abgeben() {
+    if (!halterPruefen()) { neuZeichnen(); return; }
     var offen = zustand.aufgaben.filter(function (id) {
       return !beantwortet(baustein(id));
     });
@@ -2015,6 +2158,7 @@ window.APK = (function () {
     });
 
     buehne.appendChild(kopfzeile("Auswertung", null));
+    buehne.appendChild(speicherFehlerKasten());
 
     if (offeneAufgaben.length) {
       buehne.appendChild(el("h2", "abschnittstitel", "Offene Antworten selbst bewerten"));
@@ -2349,7 +2493,7 @@ window.APK = (function () {
            dort. So landet ein Neuladen mitten im Bogen wieder im Bogen und eine
            offene Selbstauswertung bleibt nach dem Abgeben fortsetzbar. */
         vorgewaehlt = null;
-        zustand = laufend;
+        uebernehmen(laufend);
         ansicht = laufend.abgegeben ? "auswertung" : "klausur";
         neuZeichnen();
         return;

@@ -313,7 +313,9 @@ window.AP = (function () {
     var neu = istDatum(wert) ? wert : null;
     if (b === STANDARDBERUF) stand.pruefungstermin = neu;
     else berufsfach(b, true).pruefungstermin = neu;
-    sichern();
+    // Sofort und mit Ergebnis: „Termin gespeichert“ darf nur erscheinen,
+    // wenn der Browser den Lernstand wirklich angenommen hat (Review IT03).
+    return sofortSichern();
   }
 
   function istObjekt(w) { return !!w && typeof w === "object" && !Array.isArray(w); }
