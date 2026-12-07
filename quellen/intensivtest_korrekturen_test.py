@@ -6,6 +6,11 @@ Prüft gegen den gebauten Stand in docs/:
   IT03  Fehlgeschlagenes Speichern wird gemeldet (Termin, Klausur).
   IT04  Nach Import und Reset arbeiten Anzeige und Speicher mit demselben Beruf.
   IT05  Die Vokabeleingabe ist auf der hellen Karte lesbar (mind. 4,5:1).
+Gegenprüfung 024df3f:
+  GP01  Eine alte Vorschau ersetzt keinen laufenden Bogen ohne Rückfrage.
+  GP02  Nach einem gescheiterten ersten Speichern klappt „Erneut speichern“.
+  GP03  Navigation verwirft keine ungesicherte Korrektur.
+  GP04  Übernahme führt ungesicherte Änderungen zusammen, Konflikte zur Wahl.
 
 Aufruf:  python3 intensivtest_korrekturen_test.py [--nur IT01,IT03]
 """
@@ -13,6 +18,7 @@ import functools
 import os
 import http.server
 import json
+import re
 import socketserver
 import sys
 import tempfile
@@ -89,6 +95,22 @@ def bogen(pg):
     return json.loads(roh) if roh else None
 
 
+PK_VOLL = """(() => { const s = Storage.prototype.setItem;
+  Storage.prototype.setItem = function (k, v) {
+    if (window.__pkvoll && String(k).startsWith('azubipass:probeklausur'))
+      throw new DOMException('quota', 'QuotaExceededError');
+    return s.call(this, k, v); }; })();"""
+
+
+def feldwert(pg):
+    return pg.locator(TEXTFELD).first.input_value() if pg.locator(TEXTFELD).count() else None
+
+
+def aktuelle_aufgabe(pg):
+    z = bogen(pg)
+    return z["aufgaben"][z["aktuell"]] if z else None
+
+
 def kontrast(fg, bg):
     def leuchte(c):
         def k(v):
@@ -101,7 +123,7 @@ def kontrast(fg, bg):
 
 def main():
     nur = sys.argv[sys.argv.index("--nur") + 1].split(",") if "--nur" in sys.argv else \
-        ["IT01", "IT02", "IT03", "IT04", "IT05"]
+        ["IT01", "IT02", "IT03", "IT04", "IT05", "GP01", "GP02", "GP03", "GP04"]
     handler = functools.partial(Stiller, directory=str(DOCS))
     socketserver.TCPServer.allow_reuse_address = True
     with socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler) as srv:
@@ -331,6 +353,178 @@ def main():
                     bg = [int(float(x)) for x in farben[1].replace("rgba(", "").replace("rgb(", "").replace(")", "").split(",")[:3]]
                     wert = round(kontrast(fg, bg), 2)
                     pruefe(wert >= 4.5, f"{breite} px: Eingabe mindestens 4,5:1", (farben, wert))
+                    k.close()
+            # ------------------------------------------------------------ GP01
+            if "GP01" in nur:
+                print("GP01 · Alte Vorschau gegen laufenden Bogen")
+                k = kontext()
+                k.add_init_script(PK_VOLL)
+                bb = k.new_page()
+                bb.goto(f"{w}/{KLAUSUR}", wait_until="networkidle")
+                bb.wait_for_timeout(900)
+                bb.locator("#ueben .pk--zonknopf").click()
+                bb.wait_for_timeout(400)
+                pruefe(bb.get_by_role("button", name="Probeklausur starten").count() == 1, "B steht in der Vorschau „Bereit?“")
+                a = k.new_page()
+                klausur_mit_textfeld(a, w)
+                a.locator(TEXTFELD).first.fill("1234,56")
+                a.locator("#pk-merk").click()
+                a.wait_for_timeout(300)
+                vorher = bogen(a)
+                bb.wait_for_timeout(500)
+                pruefe(bb.get_by_role("button", name="Probeklausur starten").count() == 0
+                       and bb.get_by_role("button", name="Weiterschreiben").count() == 1,
+                       "Offene Vorschau in B wechselt zur laufenden Klausur (Fortsetzen statt Start)")
+                # Auch eine erneut geöffnete Vorschau startet nicht still über den Bogen hinweg.
+                bb.locator("#ueben .pk--zonknopf").click()
+                bb.wait_for_timeout(400)
+                gefragt = []
+                bb.once("dialog", lambda d: (gefragt.append(d.message), d.dismiss()))
+                bb.get_by_role("button", name="Probeklausur starten").click()
+                bb.wait_for_timeout(500)
+                nachher = bogen(a)
+                pruefe(gefragt and "verworfen" in gefragt[0], "Start fragt vor dem Verwerfen", gefragt[:1])
+                pruefe(nachher and nachher["id"] == vorher["id"] and nachher["ende"] == vorher["ende"]
+                       and nachher["antworten"] == vorher["antworten"] and nachher["markiert"] == vorher["markiert"],
+                       "Abbrechen: ID, Endzeit, Eingabe und Markierung bleiben")
+                a.reload(wait_until="networkidle")
+                a.wait_for_timeout(1000)
+                zu_textfeld(a)
+                pruefe(feldwert(a) == "1234,56" and bogen(a)["id"] == vorher["id"], "… auch nach Neuladen in A")
+                bb.goto(f"{w}/app.html#heute")
+                bb.goto(f"{w}/{KLAUSUR}", wait_until="networkidle")
+                bb.wait_for_timeout(600)
+                k.close()
+
+            # ------------------------------------------------------------ GP02
+            if "GP02" in nur:
+                print("GP02 · Erstes Speichern scheitert, dann erneut speichern")
+                k = kontext()
+                k.add_init_script(PK_VOLL)
+                pg = k.new_page()
+                pg.goto(f"{w}/app.html#heute", wait_until="networkidle")
+                pg.evaluate("window.__pkvoll = true")
+                klausur_starten(pg, w)
+                pg.wait_for_timeout(300)
+                pruefe(pg.locator("#pk-speicherfehler").is_visible() and bogen(pg) is None,
+                       "Warnung sichtbar, kein Eintrag gespeichert")
+                pg.evaluate("window.__pkvoll = false")
+                pg.get_by_role("button", name="Erneut speichern").click()
+                pg.wait_for_timeout(300)
+                z = bogen(pg)
+                pruefe(z is not None and not pg.locator("#pk-speicherfehler").is_visible()
+                       and "beendet" not in pg.locator("#ueben").inner_text(),
+                       "Erneut speichern legt den Bogen an, keine falsche „beendet“-Meldung",
+                       pg.locator("#ueben").inner_text()[:80])
+                pg.reload(wait_until="networkidle")
+                pg.wait_for_timeout(1000)
+                z2 = bogen(pg)
+                pruefe(z and z2 and z2["id"] == z["id"] and z2["ende"] == z["ende"]
+                       and pg.locator("#pk-uhr").count() == 1,
+                       "Nach Neuladen derselbe Bogen mit unveränderter Endzeit")
+                k.close()
+
+            # ------------------------------------------------------------ GP03
+            if "GP03" in nur:
+                print("GP03 · Navigation mit ungesicherter Korrektur")
+                k = kontext()
+                k.add_init_script(PK_VOLL)
+                pg = k.new_page()
+                klausur_mit_textfeld(pg, w)
+                pg.locator(TEXTFELD).first.fill("111")
+                pg.wait_for_timeout(200)
+                pg.evaluate("window.__pkvoll = true")
+                pg.locator(TEXTFELD).first.fill("1234,56")
+                pg.wait_for_timeout(200)
+                pruefe(pg.locator("#pk-speicherfehler").is_visible(), "Warnung nach Schreibfehler")
+
+                def hin_und_zurueck():
+                    pg.evaluate("location.hash = '#heute'")
+                    pg.wait_for_timeout(500)
+                    pg.evaluate("location.hash = '#ueben/probeklausur'")
+                    pg.wait_for_timeout(1000)
+                    zu_textfeld(pg)
+
+                hin_und_zurueck()
+                pruefe(feldwert(pg) == "1234,56" and pg.locator("#pk-speicherfehler").is_visible(),
+                       "Speicher weiter blockiert: Korrektur bleibt, Warnung auch", feldwert(pg))
+                pg.evaluate("window.__pkvoll = false")
+                hin_und_zurueck()
+                pruefe(feldwert(pg) == "1234,56" and "1234,56" in json.dumps(bogen(pg)["antworten"]),
+                       "Speicher wieder frei: Korrektur sichtbar und gespeichert", feldwert(pg))
+                pg.evaluate("window.__pkvoll = true")
+                pg.locator(TEXTFELD).first.fill("777")
+                pg.wait_for_timeout(200)
+                pg.evaluate("location.hash = '#heute'")
+                pg.wait_for_timeout(500)
+                pg.go_back()
+                pg.wait_for_timeout(1000)
+                zu_textfeld(pg)
+                pruefe(feldwert(pg) == "777", "Browser-Zurück: Korrektur bleibt", feldwert(pg))
+                pg.evaluate("window.__pkvoll = false")
+                pg.get_by_role("button", name="Erneut speichern").click()
+                pg.wait_for_timeout(300)
+                k.close()
+
+            # ------------------------------------------------------------ GP04
+            if "GP04" in nur:
+                for variante in ("verschieden", "konflikt-hier", "konflikt-dort"):
+                    print(f"GP04 · Übernahme mit ungesicherter Änderung ({variante})")
+                    k = kontext()
+                    k.add_init_script(PK_VOLL)
+                    a = k.new_page()
+                    klausur_mit_textfeld(a, w)
+                    a.locator(TEXTFELD).first.fill("111")
+                    a.wait_for_timeout(200)
+                    aufgabe = aktuelle_aufgabe(a)
+                    a.evaluate("window.__pkvoll = true")
+                    a.locator(TEXTFELD).first.fill("1234,56")
+                    a.wait_for_timeout(200)
+                    a.evaluate("window.__pkvoll = false")
+                    bb = k.new_page()
+                    bb.goto(f"{w}/{KLAUSUR}", wait_until="networkidle")
+                    bb.wait_for_timeout(900)
+                    # B springt zur selben Aufgabe
+                    for _ in range(25):
+                        if aktuelle_aufgabe(bb) == aufgabe:
+                            break
+                        bb.get_by_role("button", name="Weiter ›").click()
+                        bb.wait_for_timeout(250)
+                    pruefe(feldwert(bb) == "111", "B sieht den gespeicherten Stand 111", feldwert(bb))
+                    if variante == "verschieden":
+                        bb.locator("#pk-merk").click()
+                    else:
+                        bb.locator(TEXTFELD).first.fill("999")
+                    bb.wait_for_timeout(300)
+                    a.wait_for_timeout(300)
+                    pruefe("1 ungesicherte Änderung" in a.locator("#ueben").inner_text(),
+                           "A zeigt Sperre mit Hinweis auf die ungesicherte Änderung")
+                    a.get_by_role("button", name="Hier weiterbearbeiten").click()
+                    a.wait_for_timeout(500)
+                    if variante == "verschieden":
+                        zu = bogen(a)
+                        pruefe(aufgabe in zu["markiert"] and "1234,56" in json.dumps(zu["antworten"].get(aufgabe)),
+                               "Markierung aus B und Korrektur aus A gemeinsam gespeichert")
+                        soll = "1234,56"
+                    else:
+                        txt = a.locator("#ueben").inner_text()
+                        pruefe("Zwei Stände zusammenführen" in txt and "„1234,56“" in txt and "„999“" in txt,
+                               "Konflikt: beide Werte stehen zur Wahl", txt[150:420])
+                        if variante == "konflikt-dort":
+                            a.get_by_label(re.compile("Anderer Tab")).check()
+                        a.get_by_role("button", name="Übernehmen").click()
+                        a.wait_for_timeout(500)
+                        soll = "1234,56" if variante == "konflikt-hier" else "999"
+                    a.reload(wait_until="networkidle")
+                    a.wait_for_timeout(1000)
+                    for _ in range(25):
+                        if aktuelle_aufgabe(a) == aufgabe:
+                            break
+                        a.get_by_role("button", name="Weiter ›").click()
+                        a.wait_for_timeout(250)
+                    pruefe(feldwert(a) == soll, f"Nach Neuladen gilt {soll}", feldwert(a))
+                    if variante == "verschieden":
+                        pruefe(aufgabe in bogen(a)["markiert"], "… und die Markierung aus B")
                     k.close()
             b.close()
     print(f"\n{ok} OK, {fehl} FEHL")

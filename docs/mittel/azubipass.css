@@ -1699,6 +1699,10 @@ a.hm-zaehler-handeln{display:inline-flex;align-items:center;min-height:44px;
 /* Speichern fehlgeschlagen (IT03): bleibt stehen, bis erneutes Speichern klappt. */
 .pk--fehler{border-left:3px solid var(--warn-schrift);}
 .pk--fehler[hidden]{display:none;}
+.pk--konflikte{display:grid;gap:14px;margin:0 0 24px;}
+.pk--konflikt{border:1px solid var(--linie);border-radius:2px;padding:12px 14px;margin:0;}
+.pk--konflikt legend{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:0 6px;}
+.pk--konfliktwahl{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer;}
 /* Aus einem Kapitel hereingekommen — ruhiger als der Fortsetzkasten, denn hier
    ist nichts zu entscheiden, nur etwas zu wissen. */
 .pk--vorwahl{border-color:var(--gold-matt);
