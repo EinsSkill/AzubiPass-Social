@@ -879,16 +879,17 @@
       "Wähle einen Lernbereich und übe genau die Vokabeln, die du gerade brauchst."));
 
     var bloecke = inhalt.vokabeln || [];
-    function pool() {
+    function pool(bereich) {
+      var wahl = bereich || vokabelWahl.block;
       var raus = [];
       bloecke.forEach(function (block) {
-        if (vokabelWahl.block !== "alle" && vokabelWahl.block !== "fehler" &&
-            vokabelWahl.block !== block.id) return;
+        if (wahl !== "alle" && wahl !== "fehler" && wahl !== block.id) return;
         (block.vokabeln || []).forEach(function (v) {
-          if (vokabelWahl.block === "fehler" && !fehlerhaft(v)) return;
+          if (wahl === "fehler" && !fehlerhaft(v)) return;
           raus.push({
             id: v.id, en: v.en, de: v.de, beispiel: v.beispiel,
             hinweis: v.hinweis, alternativen: v.alternativen || [],
+            alternativen_de: v.alternativen_de || [],
             blockTitel: block.titel, blockId: block.id
           });
         });
@@ -951,13 +952,13 @@
       return select;
     }
 
-    var fehlerGesamt = pool().filter(fehlerhaft).length;
+    var fehlerGesamt = pool("alle").filter(fehlerhaft).length;
     var blockOptionen = [["alle", "Alle Lernbereiche"]];
     blockOptionen.push(["fehler", "Meine Fehler (" + fehlerGesamt + ")"]);
     bloecke.forEach(function (b) {
       blockOptionen.push([b.id, b.titel + " (" + (b.vokabeln || []).length + ")"]);
     });
-    auswahlFeld("Bereich", "Vokabelbereich", blockOptionen, vokabelWahl.block,
+    var bereichWahl = auswahlFeld("Bereich", "Vokabelbereich", blockOptionen, vokabelWahl.block,
       function (v) { vokabelWahl.block = v; });
     auswahlFeld("Richtung", "Abfragerichtung",
       [["en-de", "Englisch → Deutsch"], ["de-en", "Deutsch → Englisch"]],
@@ -989,6 +990,14 @@
       var wiederholen = alle.filter(faellig).length;
       var neu = alle.filter(function (v) { return !bekannt(v.id); }).length;
       var fehler = alle.filter(fehlerhaft).length;
+      // Die Zahl im Auswahlfeld aus demselben Bestand wie die Zusammenfassung
+      // (Review IT17); ohne Fehler ist „Meine Fehler“ nicht wählbar.
+      var fehlerOption = bereichWahl.querySelector('option[value="fehler"]');
+      var fehlerAlle = pool("alle").filter(fehlerhaft).length;
+      if (fehlerOption) {
+        fehlerOption.textContent = "Meine Fehler (" + fehlerAlle + ")";
+        fehlerOption.disabled = !fehlerAlle;
+      }
       info.textContent = alle.length
         ? wiederholen + " fällige Wiederholungen · " + neu + " neue Vokabeln"
           + (fehler ? " · " + fehler + " mit Fehlern" : "")
@@ -1018,15 +1027,19 @@
         pos++;
         zeichnen();
       }
-      function bewertungsreihe(v, echo) {
+      /* `richtig` kommt aus der Eingabeprüfung (undefined bei Karteikarten).
+         Nach einer falschen Eingabe liegt der Fokus auf „Nochmal“; wer sich
+         trotzdem als gewusst einstuft, tut das ausdrücklich (Review IT09). */
+      function bewertungsreihe(v, echo, richtig) {
         var reihe = el("div", "tr-urteil");
         var nochmal = el("button", "tr-nochmal", "Nochmal");
-        var gewusst = el("button", "tr-gewusst", "Wusste ich");
+        var gewusst = el("button", "tr-gewusst", richtig === false ? "Doch gewusst" : "Wusste ich");
+        if (richtig === false) gewusst.setAttribute("aria-label", "Doch gewusst – trotz falscher Eingabe als gewusst werten");
         nochmal.addEventListener("click", function () { bewerten(v, false); });
         gewusst.addEventListener("click", function () { bewerten(v, true); });
         reihe.appendChild(nochmal); reihe.appendChild(gewusst);
         echo.appendChild(reihe);
-        gewusst.focus({ preventScroll: true });
+        (richtig === false ? nochmal : gewusst).focus({ preventScroll: true });
       }
       function zeichnen() {
         buehne.innerHTML = "";
@@ -1040,7 +1053,18 @@
         var v = karten[pos];
         var frage = vokabelWahl.richtung === "en-de" ? v.en : v.de;
         var antwort = vokabelWahl.richtung === "en-de" ? v.de : v.en;
-        var antworten = [antwort].concat(v.alternativen || []);
+        /* „alternativen“ sind englische Varianten, „alternativen_de“ deutsche.
+           Gezählt und gezeigt wird nur, was zur Zielsprache passt (Review IT08).
+           Mehrere deutsche Bedeutungen („einschließen, beinhalten“) gelten
+           einzeln; im Englischen auch ohne vorangestelltes „to“. */
+        var auchMoeglich = vokabelWahl.richtung === "en-de"
+          ? (v.alternativen_de || []) : (v.alternativen || []);
+        var antworten = [antwort].concat(auchMoeglich);
+        if (vokabelWahl.richtung === "en-de") {
+          antworten = antworten.concat(String(v.de).split(/\s*[,;\/]\s*/));
+        } else {
+          antworten = antworten.concat(antworten.map(function (a) { return String(a).replace(/^to\s+/i, ""); }));
+        }
         var seite = el("div", "tr-seite");
         seite.appendChild(el("div", "tr-herkunft",
           v.blockTitel + " · " + (pos + 1) + " von " + karten.length));
@@ -1059,12 +1083,16 @@
             echo.className = "voc-echo " + (richtig ? "richtig" : "falsch");
             echo.appendChild(el("b", null, richtig ? "Richtig." : "Noch einmal."));
             echo.appendChild(document.createTextNode(" Lösung: " + antwort));
-            if (v.alternativen && v.alternativen.length) {
-              echo.appendChild(document.createTextNode(" / " + v.alternativen.join(" / ")));
+            if (auchMoeglich.length) {
+              echo.appendChild(document.createTextNode(" / " + auchMoeglich.join(" / ")));
             }
             if (v.beispiel) echo.appendChild(mkEl("p", null, v.beispiel));
             if (v.hinweis) echo.appendChild(el("p", "voc-hinweis", "Hinweis: " + v.hinweis));
-            bewertungsreihe(v, echo);
+            bewertungsreihe(v, echo, richtig);
+          });
+          // Enter prüft – und speichert nie direkt eine Einstufung (Review IT09).
+          eingabe.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter" && !pruefen.disabled) { ev.preventDefault(); pruefen.click(); }
           });
           seite.appendChild(eingabe); seite.appendChild(pruefen); seite.appendChild(echo);
           eingabe.focus({ preventScroll: true });
@@ -1074,9 +1102,9 @@
             var hinten = el("div", "tr-antwort");
             hinten.appendChild(el("div", "bk", "Übersetzung"));
             hinten.appendChild(el("p", null, antwort));
-            if (v.alternativen && v.alternativen.length) {
+            if (auchMoeglich.length) {
               hinten.appendChild(el("p", "voc-alternativen",
-                "Auch möglich: " + v.alternativen.join(" · ")));
+                "Auch möglich: " + auchMoeglich.join(" · ")));
             }
             if (v.beispiel) hinten.appendChild(mkEl("p", "voc-beispiel", v.beispiel));
             if (v.hinweis) hinten.appendChild(el("p", "voc-hinweis", "Hinweis: " + v.hinweis));
@@ -1260,7 +1288,12 @@
   /* ================================================== Suche */
 
   function zeigeSuche(s) {
-    if (s.dataset.gebaut) { s.querySelector("input").focus({ preventScroll: true }); return; }
+    if (s.dataset.gebaut) {
+      // Beruf seit der letzten Suche gewechselt: mit demselben Text neu filtern (IT06).
+      if (s.suchen && s.suchBeruf !== inhalt.beruf.kurz) s.suchen();
+      s.querySelector("input").focus({ preventScroll: true });
+      return;
+    }
     s.dataset.gebaut = "1";
     s.appendChild(kopfzeile("Suche", "Über alle Lernfelder, Begriffe und Paragraphen."));
 
@@ -1337,12 +1370,16 @@
     }
 
     var laeuft = null;
+    var grenze = SUCH_SEITE, letzteFrage = null;
+    s.suchen = suchen;
     function suchen() {
       var frage = eingabe.value.trim();
+      s.suchBeruf = inhalt.beruf.kurz;
+      if (frage !== letzteFrage) { grenze = SUCH_SEITE; letzteFrage = frage; }
       if (frage.length < 2) { zahl.textContent = ""; vorschlaege(); return; }
-      if (!suchdaten) {
+      if (!suchdaten && suchStatus !== "fehler") {
         zahl.textContent = "Suchindex wird geladen …";
-        holeSuche().then(suchen);
+        if (suchStatus !== "laedt") holeSuche().then(suchen);
         return;
       }
 
@@ -1357,7 +1394,7 @@
         }
       });
 
-      suchdaten.forEach(function (e) {
+      (suchdaten || []).forEach(function (e) {
         if (berufVonEintrag(e) !== inhalt.beruf.kurz) return;
         var heu = (e.t + " " + e.x).toLowerCase();
         if (worte.every(function (w) { return heu.indexOf(w) !== -1; })) {
@@ -1367,12 +1404,27 @@
       });
 
       treffer.sort(function (a, b) { return a.rang - b.rang; });
+      var gezeigt = Math.min(grenze, treffer.length);
       zahl.textContent = treffer.length
-        ? treffer.length + (treffer.length === 1 ? " Treffer" : " Treffer")
-        : "Nichts gefunden.";
+        ? (gezeigt < treffer.length ? gezeigt + " von " + treffer.length + " Treffern" : treffer.length + " Treffer")
+        : (suchStatus === "fehler" ? "Volltext nicht verfügbar." : "Nichts gefunden.");
 
       raus.innerHTML = "";
+      if (suchStatus === "fehler") {
+        // Index fehlte: nicht als „leer“ ausgeben, sondern sagen, was fehlt (IT07).
+        var hinweis = el("div", "such-hinweis");
+        hinweis.setAttribute("role", "status");
+        hinweis.appendChild(el("p", null,
+          "Der Suchindex für die Kapiteltexte ließ sich nicht laden. "
+          + (treffer.length ? "Gezeigt werden nur Begriffe und Gesetze." : "")));
+        var nochmal = el("button", "kn-neben", "Erneut laden");
+        nochmal.type = "button";
+        nochmal.addEventListener("click", function () { suchStatus = null; suchen(); });
+        hinweis.appendChild(nochmal);
+        raus.appendChild(hinweis);
+      }
       if (!treffer.length) {
+        if (suchStatus === "fehler") return;
         raus.appendChild(leerkasten(
           "Für „" + frage + "“ gibt es keinen Treffer. Vielleicht ein anderes "
           + "Wort — die Suche findet nur, was wörtlich vorkommt."));
@@ -1380,7 +1432,7 @@
       }
 
       var ul = el("ul", "liste-schlicht");
-      treffer.slice(0, 60).forEach(function (t) {
+      treffer.slice(0, gezeigt).forEach(function (t) {
         var li = el("li");
         if (t.art === "begriff") {
           li.appendChild(reihe("#suche", function (a) {
@@ -1409,9 +1461,27 @@
         ul.appendChild(li);
       });
       raus.appendChild(ul);
+      if (gezeigt < treffer.length) {
+        // Nicht still abschneiden (IT16): sagen, wie viele fehlen, und nachladen.
+        var mehr = el("div", "such-mehr");
+        mehr.appendChild(el("p", null, "Noch " + (treffer.length - gezeigt)
+          + " weitere Treffer. Ein genauerer Suchbegriff hilft, oder:"));
+        var knopfMehr = el("button", "kn-neben", "Weitere " + Math.min(SUCH_SEITE, treffer.length - gezeigt) + " zeigen");
+        knopfMehr.type = "button";
+        knopfMehr.addEventListener("click", function () {
+          grenze += SUCH_SEITE;
+          suchen();
+          var li = raus.querySelectorAll(".liste-schlicht > li")[gezeigt];
+          var ziel = li && li.querySelector("a");
+          if (ziel) ziel.focus({ preventScroll: false });
+        });
+        mehr.appendChild(knopfMehr);
+        raus.appendChild(mehr);
+      }
     }
 
     eingabe.addEventListener("input", function () {
+      if (suchStatus === "fehler") suchStatus = null;   // neue Eingabe, neuer Versuch
       clearTimeout(laeuft);
       laeuft = setTimeout(suchen, 140);
     });
@@ -1419,11 +1489,20 @@
     eingabe.focus({ preventScroll: true });
   }
 
+  /* Ein Ladefehler ist kein leerer Index: suchdaten bleibt null, suchStatus
+     sagt „fehler“, und der nächste Versuch lädt neu (IT07). */
+  var SUCH_SEITE = 60;
+  var suchStatus = null;   // null | "laedt" | "fehler"
   function holeSuche() {
+    suchStatus = "laedt";
     return fetch("mittel/suche.json")
-      .then(function (a) { return a.json(); })
-      .then(function (d) { suchdaten = d; })
-      .catch(function () { suchdaten = []; });
+      .then(function (a) { if (!a.ok) throw new Error("HTTP " + a.status); return a.json(); })
+      .then(function (d) {
+        if (!Array.isArray(d)) throw new Error("kein Index");
+        suchdaten = d;
+        suchStatus = null;
+      })
+      .catch(function () { suchStatus = "fehler"; });
   }
 
   /* ================================================== Ich */

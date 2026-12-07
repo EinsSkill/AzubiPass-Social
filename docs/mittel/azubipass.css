@@ -1301,6 +1301,10 @@ tr.detail td strong{color:var(--gold);}
   font-family:var(--serif);font-size:17px;color:var(--text);padding:14px 0;min-height:44px;}
 .such-zahl{font-family:var(--mono);font-size:12px;color:var(--text-sek);
   margin:0 0 6px;min-height:1.2em;}
+/* Suchindex fehlt (IT07) und Trefferliste gekürzt (IT16). */
+.such-hinweis,.such-mehr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:12px 0 18px;padding:12px 14px;border-left:3px solid var(--gold-matt);font-size:14px;line-height:1.5;color:var(--text);}
+.such-hinweis p,.such-mehr p{margin:0;flex:1 1 220px;}
+.such-hinweis{border-left-color:var(--warn-schrift);}
 
 /* Einstellungen */
 .stellreihe{display:flex;align-items:center;justify-content:space-between;gap:16px;

@@ -783,11 +783,21 @@
         anzeige.textContent = n;
       }
 
-      function aufloesen() { loesung.classList.add("offen"); zaehlen(); }
+      /* Beschriftung, Klasse und Zählung folgen immer dem aktuellen Ergebnis:
+         Wer nach „Weiß ich nicht“ doch selbst antwortet, sieht wieder die
+         normale Musterlösung (Review IT10). */
+      var lk = loesung.querySelector(".lk");
+      var lkNormal = lk ? lk.textContent : "Musterlösung";
+      function beschriften(luecke) {
+        loesung.classList.toggle("luecke", luecke);
+        if (lk) lk.textContent = luecke ? lkNormal + " · als Lücke gemerkt" : lkNormal;
+      }
+
+      function aufloesen() { beschriften(false); loesung.classList.add("offen"); zaehlen(); }
 
       function alsLuecke() {
-        loesung.classList.add("luecke", "offen");
-        loesung.querySelector(".lk").textContent = "Musterlösung · als Lücke gemerkt";
+        beschriften(true);
+        loesung.classList.add("offen");
         zaehlen();
       }
 
@@ -797,7 +807,8 @@
            nimmt den alten Abschluss aus der Zählung. */
         if (testBeantwortet(gemerkt) && feld.value !== (gemerkt.t || "")) {
           gemerkt.z = null;
-          loesung.classList.remove("offen", "luecke");
+          loesung.classList.remove("offen");
+          beschriften(false);
           entzaehlen();
         }
         haupt.disabled = feld.value.trim().length < 3;
