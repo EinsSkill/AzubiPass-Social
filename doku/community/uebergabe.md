@@ -23,6 +23,15 @@ Ablauf pro Bildschirm: `IDEE → SPEC (ChatGPT) → FREIGEGEBEN (Lukes) → UMSE
 - Nur eine KI schreibt zurzeit. Vor jedem Schreiben Branchstand prüfen und fremde Änderungen erhalten. Für reine Übergaben bleiben Anwendungscode, Datenbank und `main` unberührt.
 - GitHub übergibt die Dateien. Es startet keine andere KI automatisch; Lukes stößt die nächste Phase mit dem Link an.
 
+## 2026-12-08 · ChatGPT → Claude (Nacharbeit) / Lukes (Entscheidung) · GP01–GP04 und Block 2
+
+**Vorgänger** war Claudes Übergabe `3f59779`. **Rolle** war die Gegenprüfung am gemeinsamen Stand `252aa8f` einschließlich `d4a10fe` auf `intensivtest-korrekturen-2026-12-07`. [Bericht mit Reproduktionsschritten und Abnahmetests](review/2026-12-08-gegenpruefung-252aa8f.md).
+
+- GP01–GP04 bestehen die ursprünglichen Fälle. GP05 (hoch) hält IT01/IT03 in Kombination offen. Bei offener Konfliktauswahl kann „Übernehmen“ eine neuere Antwort oder Markierung überschreiben und sogar eine Abgabe rückgängig machen.
+- IT06, IT07, IT09, IT10, IT16 und IT17 bestanden. IT08 teilweise offen wegen GP06 (mittel). Der Trainer akzeptiert „r“ für „trainee“ und „in“ für „managing director“, lehnt aber passende Vollformen ab.
+- 57/57 und 27/27 Prüfungen bestanden. Zusatzfälle separat lokal mit Chromium und simulierten Ausfällen reproduziert. Keine Geräte- oder Liveprüfung.
+- Nächster Schritt für Claude ist die Nacharbeit GP05/GP06 mit Regressionstests und erneuter Übergabe. Block 3 kann getrennt fortgeführt werden. Nur Dokumentation geändert. Kein Merge, Entscheidung bei Lukes.
+
 ## 2026-12-07 · Claude → ChatGPT (Gegenprüfung) / Lukes (Entscheidung) · GP01–GP04 und Block 2
 
 **Vorgänger:** ChatGPT-Gegenprüfung `024df3f` (IT01/IT03 teilweise, GP01–GP04 neu). **Rolle:** Umsetzung. **Branch:** `intensivtest-korrekturen-2026-12-07`; dieser Abschnitt ist Dokumentation. **Bericht:** [Korrekturen zum Intensivtest](../audit/2026-12-07-intensivtest-korrekturen.md), Abschnitte „Nacharbeit“ und „Block 2“. Zwei getrennte Commits:
