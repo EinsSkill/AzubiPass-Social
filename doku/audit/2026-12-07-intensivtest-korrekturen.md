@@ -43,6 +43,26 @@ IT01–IT04 stecken in Programmteilen, die der Design-Branch nicht verändert ha
 
 Nicht geändert: die inhaltliche Prüfung mehrfach vorkommender Vokabeln („brand“, „competitor“, „supplier“, „trainee“, „promotion“). Das ist eine fachliche Entscheidung je Block; der Code lässt jetzt kontextabhängige deutsche Alternativen über `alternativen_de` zu.
 
-## Offen (Block 3)
+## Nacharbeit nach der Gegenprüfung `28567b0` (Commit `f323012`)
 
-IT12–IT15, IT18 und der eigene Nachtest zu IT11 sind noch nicht bearbeitet.
+| ID | Änderung | Nachweis (Gegenprobe am Bau `252aa8f` scheitert) |
+| --- | --- | --- |
+| GP05 | Die offene Konfliktauswahl merkt sich den Stand, gegen den sie berechnet wurde. Ändert der andere Tab etwas, wird sie sofort neu berechnet (Ereignis `storage`) und beim Übernehmen noch einmal geprüft, im selben Schritt wie das Schreiben. Entscheidungen gelten nur für unveränderte Wertepaare, sonst wird neu gefragt. Ist der Bogen inzwischen abgegeben, wechselt der Tab zur Auswertung mit Hinweis und schreibt nichts zurück; ein Reset bleibt leer. | Markierung aus B bleibt neben dem gewählten Wert; 444 erscheint vor der Entscheidung und bleibt; Abgabe bleibt mit `ende = null` und `beendetAm` abgeschlossen, 222 wird nicht nachgetragen; Reset leer – jeweils auch nach Neuladen. |
+| GP06 | Deutsche Lösungen nur als vollständige Formen: Trennung an „;“, an „ / “ mit Leerzeichen und an Kommas nur zwischen kurzen Begriffen; Kurzformen werden ausgeschrieben (`Auszubildende/r`, `Bürokaufmann/-frau`, `Geschäftsführer/in`, `(be)liefern`, `(Handels-)Marke`, `(eine Firma) übernehmen`), keine Teile unter drei Buchstaben. | „r“, „in“, „frau“ und Erklärungsreste falsch; „Auszubildender“, „Auszubildende“, „Bürokauffrau“, „Geschäftsführerin“, „einschließen“, „benachrichtigen“, „Handelsmarke“ richtig. |
+
+**Vokabeldaten (Entscheidung Lukes, 08.12.; Commit nach `c34fd82`):** Die mehrfach vorkommenden Wörter behalten ihre Bedeutung je Block. Zusätzlich gelten über `alternativen_de` weibliche und männliche Vollformen und passende Synonyme: trainee (Auszubildende, Auszubildender, Azubi), competitor (Konkurrent/in, Wettbewerber/in, Mitbewerber/in), supplier (Lieferant/in, Zulieferer, im Wochentest auch Anbieter), brand (Markenname, Handelsmarke), promotion (Woche 2: beruflicher Aufstieg; Marketing: Werbeaktion, Verkaufsaktion). „Beförderung“ bleibt im Marketing falsch, „Verkaufsförderung“ in Woche 2. Dabei aufgefallen: `build_app.py` reichte `alternativen_de` nicht an die App weiter; behoben.
+
+## Block 3 (Commit `c34fd82`)
+
+| ID | Änderung | Nachweis (Gegenprobe am Bau `f323012`) |
+| --- | --- | --- |
+| IT11 | Schon mit Block 1 behoben (Termingruppe wird gemeinsam neu aufgebaut); jetzt eigener Nachtest. | Speichern: Status „noch N Tage“ = Heute, keine Orientierung, Bestätigung, Fokus auf „Termin speichern“; Entfernen: „offen“, Orientierung, Rückmeldung. Besteht auch am alten Bau. |
+| IT12 | Heller Goldton `--gold-hell` (#E0C060, 5,3:1) für Begriffe und Paragraphen auf der Zusammenfassung; Begriffe in der Grafikregel creme; Stufenreiter ohne zusätzliche Transparenz; Matrixachse volles Gold; Standhinweis in Grafiken heller; Balkenplan-Beschriftung creme auf dunklerem Balken; Bilanzblöcke mit Farbstufen, die überall 4,5:1 erreichen. | axe `color-contrast` über alle 161 Kapitel bei 390 px: vorher 133 Stellen in 49 Ansichten, jetzt 0. Regressionstest an den acht genannten Kapiteln. |
+| IT13 | Die Fokusregel für Tabellen gilt jetzt auch für `.lager-buehne`, `.liq-buehne`, `.be-buehne`: Tab-Halt, Rolle und Name nur, wenn wirklich gescrollt wird; Neubewertung nach Inhalts- und Größenänderungen. | 320 und 390 px: Tab-Halt mit Namen, Pfeiltasten bis zum rechten Rand, axe ohne Befund; 1440 px ohne Tab-Halt. |
+| IT14 | Balkenplan als `role="group"` mit Namen; Vorgänge mit `aria-pressed` und beschreibendem Namen; Fokus kehrt nach dem Neuzeichnen zum Vorgang zurück; Projektende als Statuszeile. | Alle fünf Pläne: Enter wählt und hebt auf, Fokus bleibt; axe ohne `nested-interactive`. Screenreader-Prüfung steht aus. |
+| IT15 | Gitter und Eingabefeld getrennt: Das Feld bleibt beim Tippen bestehen. Nur ganze Zahlen 0–30 rechnen, sonst Hinweis und `aria-invalid`, Rechnung unverändert; leer = 0. | „12“ mit Pause, 0, 1, 30, leer gültig; 31, 45, −1 ungültig ohne Rechenänderung; Rücktaste. |
+| IT18 | Landing zählt lokale Kalendertage (Mittag gegen Mittag). | Europe/Berlin: 24.02. 23:59 → 1; 25.02. 00:00, 00:30, 01:00 → 0. |
+
+## Offen
+
+Nichts aus IT01–IT18 und GP01–GP06. Nicht geprüft: echte Mobilgeräte, andere Browser, Screenreader, Livekonten.

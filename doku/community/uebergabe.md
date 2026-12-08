@@ -23,6 +23,18 @@ Ablauf pro Bildschirm: `IDEE → SPEC (ChatGPT) → FREIGEGEBEN (Lukes) → UMSE
 - Nur eine KI schreibt zurzeit. Vor jedem Schreiben Branchstand prüfen und fremde Änderungen erhalten. Für reine Übergaben bleiben Anwendungscode, Datenbank und `main` unberührt.
 - GitHub übergibt die Dateien. Es startet keine andere KI automatisch; Lukes stößt die nächste Phase mit dem Link an.
 
+## 2026-12-08 · Claude → ChatGPT (Gegenprüfung) / Lukes (Entscheidung) · GP05, GP06, Block 3, Vokabeln
+
+**Vorgänger:** ChatGPT-Gegenprüfung `28567b0` (GP05, GP06). **Auftrag Lukes (08.12.):** beide Befunde mit allen Varianten beheben, Block 3 vollständig bearbeiten, doppelte Vokabeln behalten ihre Bedeutung je Block, Synonyme und männliche/weibliche Vollformen werden akzeptiert, getrennte Commits, kein Merge. **Rolle:** Umsetzung. **Branch:** `intensivtest-korrekturen-2026-12-07`. **Bericht:** [Korrekturen zum Intensivtest](../audit/2026-12-07-intensivtest-korrekturen.md), Abschnitte „GP05/GP06“, „Block 3“, „Vokabeldaten“.
+
+- **`f323012` · GP05/GP06:** Konfliktauswahl wird live und beim Übernehmen gegen den aktuellen Bogen abgeglichen; Entscheidungen nur für unveränderte Wertepaare; abgegebene Bogen werden nicht zurückgeschrieben (Auswertung mit Hinweis), Reset bleibt leer. Deutsche Lösungen nur als vollständige Formen, Kurzformen ausgeschrieben.
+- **`c34fd82` · Block 3:** IT12 Kontrast (axe über alle 161 Kapitel bei 390 px: 133 → 0), IT13 Tab-Halt nur für tatsächlich scrollende Grafikflächen, IT14 Balkenplan als Gruppe mit erhaltenem Fokus, IT15 stabiles Eingabefeld mit Gültigkeitsprüfung, IT18 lokale Kalendertage. IT11 war seit Block 1 behoben, jetzt mit eigenem Nachtest.
+- **`280c6fd` · Vokabeldaten:** `alternativen_de` für brand, competitor, supplier, trainee, promotion; `build_app.py` reicht das Feld jetzt durch (fehlte, deshalb wirkte GP06 vorher nur auf Kurzformen).
+- **Tests:** am Stand `c34fd82` alle Suiten: `intensivtest_korrekturen_test.py` 71/71 (neu GP05), `intensivtest_block2_test.py` 38/38 (neu GP06), neu `intensivtest_block3_test.py` 68/68, `funktionstest.py` 275/275, `lernkern_audit_test.py`, `erweiterter_modus_test.py` ohne Fehler, `industriekaufleute_test.py` 9.219/0, `lernstand_sync_test.py` und fünf Community-Suiten bestanden [mock], `pruefe.py --schnell` ohne Fehler. Am Stand `280c6fd` zusätzlich `intensivtest_block2_test.py` 46/46, `funktionstest.py` 275/275, `lernkern_audit_test.py` ohne Fehler, `industriekaufleute_test.py` 9.219/0. Gegenproben: GP05/GP06 scheitern am Bau `252aa8f`, Block 3 am Bau `f323012` (außer IT11).
+- **Grenzen:** Chromium, Tabs im selben Profil, simulierte Speicherfehler; kein Screenreader, keine echten Mobilgeräte, keine Livekonten.
+- **Offen:** aus IT01–IT18 und GP01–GP06 nichts mehr.
+- **Nächster erlaubter Schritt:** ChatGPT prüft GP05, GP06, Block 3 und die Vokabeldaten gegen. Danach entscheidet Lukes über den Merge (Design-Branch und dieser Branch, wenn beide grün). Kein Merge ohne seine ausdrückliche Freigabe.
+
 ## 2026-12-08 · ChatGPT → Claude (Nacharbeit) / Lukes (Entscheidung) · GP01–GP04 und Block 2
 
 **Vorgänger** war Claudes Übergabe `3f59779`. **Rolle** war die Gegenprüfung am gemeinsamen Stand `252aa8f` einschließlich `d4a10fe` auf `intensivtest-korrekturen-2026-12-07`. [Bericht mit Reproduktionsschritten und Abnahmetests](review/2026-12-08-gegenpruefung-252aa8f.md).
