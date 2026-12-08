@@ -584,6 +584,9 @@ window.APK = (function () {
       return true;
     }
     if (!da || da.id !== zustand.id) { sperren("beendet"); return false; }
+    // Nach der Abgabe ist der Bogen abgeschlossen; die Auswertung (Selbstbewertung)
+    // darf jeder Tab fortschreiben, der ihn ebenfalls als abgegeben kennt.
+    if (da.abgegeben && zustand.abgegeben) return true;
     if (da.halter && da.halter !== TAB) { sperren("anderswo"); return false; }
     return true;
   }
@@ -662,14 +665,49 @@ window.APK = (function () {
   function wiederaufnehmen(da) {
     konflikte = null;
     if (!zustand || zustand.id !== da.id || !ungesichert().length) { uebernehmen(da); return; }
-    if (da.abgegeben) {
-      // Im anderen Tab abgegeben: Nachträge würden das Ergebnis verfälschen.
-      uebernehmen(da);
+    if (da.abgegeben) { abgegebenUebernehmen(da); return; }
+    var m = zusammenfuehren(da);
+    if (m.offen.length) {
+      konflikte = { z: m.z, offen: m.offen, dortRoh: JSON.stringify(da) };
+      sperre = null;
       return;
     }
-    var m = zusammenfuehren(da);
-    if (m.offen.length) { konflikte = { z: m.z, offen: m.offen }; sperre = null; return; }
     uebernehmen(m.z);
+  }
+
+  /* Im anderen Tab abgegeben: nichts zurückschreiben, die Abgabe bleibt
+     abgeschlossen. Ungesichertes aus diesem Tab wird benannt, nicht nachgetragen. */
+  var abgabeHinweis = false;
+  function abgegebenUebernehmen(da) {
+    abgabeHinweis = ungesichert().length > 0;
+    konflikte = null;
+    sperre = null;
+    zustand = da;
+    basis = kopie(da);
+    ansicht = "auswertung";
+  }
+
+  /* Eine offene Konfliktauswahl gegen den aktuellen Speicher abgleichen (GP05).
+     "gleich": nichts geändert · "neu": Auswahl neu berechnet (unveränderte
+     Wertepaare behalten ihre Entscheidung) · "abgegeben" · "weg". */
+  function konfliktAbgleich() {
+    var k = konflikte;
+    if (!k) return "weg";
+    var da = gespeichertLesen(k.z.beruf || "kfb");
+    if (da === undefined) return "gleich";
+    if (!da || da.id !== k.z.id) { konflikte = null; sperre = null; sperren("beendet"); return "weg"; }
+    if (da.abgegeben) { abgegebenUebernehmen(da); return "abgegeben"; }
+    var roh = JSON.stringify(da);
+    if (roh === k.dortRoh) return "gleich";
+    var alt = {};
+    k.offen.forEach(function (o) { alt[o.k] = o; });
+    var m = zusammenfuehren(da);
+    m.offen.forEach(function (o) {
+      var a = alt[o.k];
+      if (a && gleich(a.hier, o.hier) && gleich(a.dort, o.dort)) o.wahl = a.wahl;
+    });
+    konflikte = { z: m.z, offen: m.offen, dortRoh: roh, geaendert: true };
+    return "neu";
   }
 
   /* true = gespeichert. false = gesperrt (siehe `sperre`) oder Speicher voll
@@ -749,6 +787,13 @@ window.APK = (function () {
         if (jetzt !== auswahlLaufend) neuZeichnen();
         return;
       }
+      if (konflikte) {
+        // Während der Auswahl weitergearbeitet: sofort den neuen Stand zeigen.
+        if (konfliktAbgleich() !== "gleich") neuZeichnen();
+        return;
+      }
+      // Eine abgegebene Klausur nur ansehen: keine Sperre, solange hier niemand schreibt.
+      if (zustand && zustand.abgegeben && ansicht === "auswertung") return;
       if (zustand && zustand.gespeichert && !sperre && !halterPruefen()) neuZeichnen();
     });
   } catch (e) {}
@@ -2023,7 +2068,8 @@ window.APK = (function () {
     buehne.classList.remove("pk--imbogen");
     var k = konflikte;
     buehne.appendChild(kopfzeile("Zwei Stände zusammenführen",
-      "Dieser Tab und ein anderer haben dieselben Stellen verschieden geändert. "
+      (k.geaendert ? "Im anderen Tab wurde inzwischen weitergearbeitet; die Auswahl zeigt den neuesten Stand. " : "")
+      + "Dieser Tab und ein anderer haben dieselben Stellen verschieden geändert. "
       + "Wähle je Stelle, was gelten soll. Alles andere ist schon zusammengeführt."));
     var liste = el("div", "pk--konflikte");
     k.offen.forEach(function (o, n) {
@@ -2033,23 +2079,27 @@ window.APK = (function () {
         .forEach(function (w, j) {
           var lab = el("label", "pk--konfliktwahl");
           var r = document.createElement("input");
-          r.type = "radio"; r.name = "pk-konflikt-" + n; r.value = w[0]; r.checked = j === 0;
+          r.type = "radio"; r.name = "pk-konflikt-" + n; r.value = w[0];
+          r.checked = (o.wahl || "hier") === w[0];
           r.addEventListener("change", function () { o.wahl = w[0]; });
           lab.appendChild(r);
           lab.appendChild(document.createTextNode(" " + w[1]));
           fs.appendChild(lab);
         });
-      o.wahl = "hier";
+      o.wahl = o.wahl || "hier";
       liste.appendChild(fs);
     });
     buehne.appendChild(liste);
     var reihe = el("div", "knopfreihe");
     reihe.appendChild(knopf("kn-haupt", "Übernehmen", function () {
-      k.offen.forEach(function (o) { feldSetzen(k.z, o.k, o.wahl === "hier" ? o.hier : o.dort); });
-      var da = zustandLaden();
-      if (!da || da.id !== k.z.id) { konflikte = null; sperren("beendet"); neuZeichnen(); return; }
-      uebernehmen(k.z);
-      ansicht = "klausur";
+      // Lesen, prüfen und schreiben in einem Schritt (synchron, ohne Pause dazwischen).
+      var r = konfliktAbgleich();
+      if (r === "weg" || r === "abgegeben") { neuZeichnen(); return; }
+      if (r === "neu" && konflikte.offen.some(function (o) { return !o.wahl; })) { neuZeichnen(); return; }
+      var kk = konflikte;
+      kk.offen.forEach(function (o) { feldSetzen(kk.z, o.k, o.wahl === "dort" ? o.dort : o.hier); });
+      uebernehmen(kk.z);
+      ansicht = kk.z.abgegeben ? "auswertung" : "klausur";
       neuZeichnen();
     }));
     buehne.appendChild(reihe);
@@ -2373,6 +2423,14 @@ window.APK = (function () {
 
     buehne.appendChild(kopfzeile("Auswertung", null));
     buehne.appendChild(speicherFehlerKasten());
+    if (abgabeHinweis) {
+      var ah = el("div", "pk--hinweis pk--fehler");
+      ah.setAttribute("role", "status");
+      ah.appendChild(el("p", null, "Diese Probeklausur wurde in einem anderen Tab abgegeben. "
+        + "Änderungen, die hier noch nicht gespeichert waren, sind nicht mehr eingeflossen."));
+      buehne.appendChild(ah);
+      abgabeHinweis = false;
+    }
 
     if (offeneAufgaben.length) {
       buehne.appendChild(el("h2", "abschnittstitel", "Offene Antworten selbst bewerten"));

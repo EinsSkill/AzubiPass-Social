@@ -1012,6 +1012,56 @@
       insel.hidden = false;
       var pos = 0;
 
+      /* Vollständige deutsche Lösungen aus der Anzeige ableiten – nie bloße
+         Bruchstücke (Review GP06). Getrennt wird nur an „;“, an „ / “ mit
+         Leerzeichen und an Kommas, wenn alle Teile kurze Begriffe sind (bis
+         drei Wörter; „Belegschaft, Personal“, nicht „Unternehmensform, die …“).
+         Kurzformen werden ausgeschrieben: „Auszubildende/r“, „Geschäftsführer/in“,
+         „Bürokaufmann/-frau“, „Prüfsiegel/Gütesiegel“, „(be)liefern“,
+         „(Handels-)Marke“, „(eine Firma) übernehmen“. */
+      function deutscheVarianten(text) {
+        var teile = [];
+        String(text || "").split(/\s*;\s*|\s+\/\s+/).forEach(function (t) {
+          var komma = t.split(/\s*,\s*/);
+          var kurz = komma.length > 1 && komma.every(function (k) {
+            return k && k.split(/\s+/).length <= 3;
+          });
+          teile = teile.concat(kurz ? komma : [t]);
+        });
+        var raus = [];
+        teile.forEach(function (t) {
+          klammern(t).forEach(function (k) { raus = raus.concat(schraegstriche(k)); });
+        });
+        return raus.filter(function (r) { return r && r.replace(/[^A-Za-zÄÖÜäöüß]/g, "").length >= 3; });
+      }
+      function klammern(t) {
+        var m = /\(([^)]*)\)(\s?)/.exec(t);
+        if (!m) return [t];
+        var vor = t.slice(0, m.index), nach = t.slice(m.index + m[0].length);
+        var ohne = (vor + nach).replace(/\s+/g, " ").trim();
+        var inhalt = m[1];
+        var mit = /-$/.test(inhalt)
+          ? vor + inhalt.slice(0, -1) + nach.charAt(0).toLocaleLowerCase("de-DE") + nach.slice(1)
+          : vor + inhalt + m[2] + nach;
+        return klammern(ohne).concat(klammern(mit.replace(/\s+/g, " ").trim()));
+      }
+      function schraegstriche(t) {
+        var m = /([A-Za-zÄÖÜäöüß]+)\/(-?)([A-Za-zÄÖÜäöüß]+)/.exec(t);
+        if (!m) return [t];
+        var vor = t.slice(0, m.index), nach = t.slice(m.index + m[0].length);
+        var a = m[1], b = m[3], ersatz;
+        if (m[2] === "-") {                       // Bürokaufmann/-frau
+          ersatz = [a, /mann$/.test(a) && b === "frau" ? a.replace(/mann$/, "frau") : a + b];
+        } else if (b.length <= 3 && b === b.toLocaleLowerCase("de-DE")) {
+          ersatz = [a, a + b];                    // Auszubildende/r, Geschäftsführer/in
+        } else {
+          ersatz = [a, b];                        // Prüfsiegel/Gütesiegel
+        }
+        var raus = [];
+        ersatz.forEach(function (e) { raus = raus.concat(schraegstriche(vor + e + nach)); });
+        return raus;
+      }
+
       function normalisieren(wort) {
         return String(wort || "").toLocaleLowerCase("de-DE")
           .replace(/[.,!?]/g, "").replace(/\s+/g, " ").trim();
@@ -1061,7 +1111,7 @@
           ? (v.alternativen_de || []) : (v.alternativen || []);
         var antworten = [antwort].concat(auchMoeglich);
         if (vokabelWahl.richtung === "en-de") {
-          antworten = antworten.concat(String(v.de).split(/\s*[,;\/]\s*/));
+          antworten = antworten.concat(deutscheVarianten(v.de));
         } else {
           antworten = antworten.concat(antworten.map(function (a) { return String(a).replace(/^to\s+/i, ""); }));
         }

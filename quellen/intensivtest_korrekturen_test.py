@@ -11,6 +11,8 @@ Gegenprüfung 024df3f:
   GP02  Nach einem gescheiterten ersten Speichern klappt „Erneut speichern“.
   GP03  Navigation verwirft keine ungesicherte Korrektur.
   GP04  Übernahme führt ungesicherte Änderungen zusammen, Konflikte zur Wahl.
+Gegenprüfung 28567b0:
+  GP05  Eine offene Konfliktauswahl überschreibt keine neueren Änderungen und keine Abgabe.
 
 Aufruf:  python3 intensivtest_korrekturen_test.py [--nur IT01,IT03]
 """
@@ -123,7 +125,7 @@ def kontrast(fg, bg):
 
 def main():
     nur = sys.argv[sys.argv.index("--nur") + 1].split(",") if "--nur" in sys.argv else \
-        ["IT01", "IT02", "IT03", "IT04", "IT05", "GP01", "GP02", "GP03", "GP04"]
+        ["IT01", "IT02", "IT03", "IT04", "IT05", "GP01", "GP02", "GP03", "GP04", "GP05"]
     handler = functools.partial(Stiller, directory=str(DOCS))
     socketserver.TCPServer.allow_reuse_address = True
     with socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler) as srv:
@@ -525,6 +527,95 @@ def main():
                     pruefe(feldwert(a) == soll, f"Nach Neuladen gilt {soll}", feldwert(a))
                     if variante == "verschieden":
                         pruefe(aufgabe in bogen(a)["markiert"], "… und die Markierung aus B")
+                    k.close()
+            # ------------------------------------------------------------ GP05
+            if "GP05" in nur:
+                for variante in ("markieren", "neuer-wert", "abgabe", "reset"):
+                    print(f"GP05 · Offene Konfliktauswahl, dann {variante} in B")
+                    k = kontext()
+                    k.add_init_script(PK_VOLL)
+                    a = k.new_page()
+                    klausur_mit_textfeld(a, w)
+                    a.locator(TEXTFELD).first.fill("111")
+                    a.wait_for_timeout(200)
+                    aufgabe = aktuelle_aufgabe(a)
+                    a.evaluate("window.__pkvoll = true")
+                    a.locator(TEXTFELD).first.fill("222")
+                    a.wait_for_timeout(200)
+                    a.evaluate("window.__pkvoll = false")
+                    bb = k.new_page()
+                    bb.goto(f"{w}/{KLAUSUR}", wait_until="networkidle")
+                    bb.wait_for_timeout(900)
+                    for _ in range(25):
+                        if aktuelle_aufgabe(bb) == aufgabe:
+                            break
+                        bb.get_by_role("button", name="Weiter ›").click()
+                        bb.wait_for_timeout(250)
+                    bb.locator(TEXTFELD).first.fill("333")
+                    bb.wait_for_timeout(300)
+                    a.get_by_role("button", name="Hier weiterbearbeiten").click()
+                    a.wait_for_timeout(400)
+                    txt = a.locator("#ueben").inner_text()
+                    pruefe("Zwei Stände zusammenführen" in txt and "„222“" in txt and "„333“" in txt,
+                           "Auswahl zeigt 222 und 333")
+                    if variante == "markieren":
+                        bb.locator("#pk-merk").click()
+                    elif variante == "neuer-wert":
+                        bb.locator(TEXTFELD).first.fill("444")
+                    elif variante == "abgabe":
+                        for _ in range(30):
+                            if bb.get_by_role("button", name="Abgeben").count():
+                                break
+                            bb.get_by_role("button", name="Weiter ›").click()
+                            bb.wait_for_timeout(150)
+                        bb.once("dialog", lambda d: d.accept())
+                        bb.get_by_role("button", name="Abgeben").click()
+                    else:
+                        bb.goto(f"{w}/app.html#ich", wait_until="networkidle")
+                        bb.wait_for_timeout(500)
+                        bb.once("dialog", lambda d: d.accept())
+                        bb.get_by_role("button", name="Alles zurücksetzen").click()
+                    bb.wait_for_timeout(500)
+                    a.wait_for_timeout(400)
+                    if variante == "neuer-wert":
+                        txt = a.locator("#ueben").inner_text()
+                        pruefe("„444“" in txt and "„333“" not in txt, "444 ist vor der Entscheidung sichtbar", txt[:300])
+                    if variante in ("markieren", "neuer-wert"):
+                        a.get_by_label(re.compile("Anderer Tab")).check()
+                        a.get_by_role("button", name="Übernehmen").click()
+                        a.wait_for_timeout(400)
+                    if variante == "abgabe":
+                        tx = a.locator("#ueben").inner_text()
+                        pruefe("Auswertung" in tx and "in einem anderen Tab abgegeben" in tx,
+                               "A wechselt zur Auswertung und nennt die Abgabe im anderen Tab", tx[:200])
+                        if a.get_by_role("button", name="Übernehmen").count():
+                            a.get_by_role("button", name="Übernehmen").click()
+                    a.wait_for_timeout(300)
+                    z = bogen(a)
+                    if variante == "markieren":
+                        pruefe(z and aufgabe in z["markiert"] and "333" in json.dumps(z["antworten"].get(aufgabe)),
+                               "Neue Markierung aus B bleibt, gewählter Wert 333 gilt", z and z["markiert"])
+                    elif variante == "neuer-wert":
+                        pruefe(z and "444" in json.dumps(z["antworten"].get(aufgabe)), "Bestätigte Eingabe 444 bleibt",
+                               z and z["antworten"].get(aufgabe))
+                    elif variante == "abgabe":
+                        pruefe(z and z["abgegeben"] and z["ende"] is None and z.get("beendetAm")
+                               and "222" not in json.dumps(z["antworten"]),
+                               "Abgabe bleibt abgeschlossen, 222 nicht nachgetragen",
+                               z and (z["abgegeben"], z["ende"], z.get("beendetAm")))
+                    else:
+                        pruefe(z is None, "Nach Reset bleibt der Klausurschlüssel leer")
+                    a.reload(wait_until="networkidle")
+                    a.wait_for_timeout(900)
+                    z2 = bogen(a)
+                    if variante == "abgabe":
+                        pruefe(z2 and z2["abgegeben"] and a.locator("#pk-uhr").count() == 0,
+                               "… auch nach Neuladen abgeschlossen, keine laufende Uhr")
+                    elif variante == "reset":
+                        pruefe(z2 is None, "… auch nach Neuladen leer")
+                    else:
+                        pruefe(z2 == z or (z2 and z2["antworten"] == z["antworten"] and z2["markiert"] == z["markiert"]),
+                               "… auch nach Neuladen gleich")
                     k.close()
             b.close()
     print(f"\n{ok} OK, {fehl} FEHL")

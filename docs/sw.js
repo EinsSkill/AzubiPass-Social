@@ -11,7 +11,7 @@
    Bewusst ohne skipWaiting: Eine neue Fassung übernimmt nicht mitten im Lesen,
    sondern meldet sich in der App und wartet, bis jemand sie anfordert. */
 
-var SPEICHER = "azubipass-364f66e059ee4328";
+var SPEICHER = "azubipass-df59788ea216e18a";
 var VORRAT = {
   "./": "4a6fb745b3dc7cdaa6104f6669d576cb6b92146262b0b8743424c7bf27b0dbd9",
   "app.html": "4a6fb745b3dc7cdaa6104f6669d576cb6b92146262b0b8743424c7bf27b0dbd9",
@@ -46,9 +46,9 @@ var VORRAT = {
   "lf8.html": "f7745e3f025f7d5c064298f350aed9c2ee3af1f534d387c4076417049f0c3fa0",
   "lf9.html": "3537e4ce9af76fc534abc86e65d0fb39f3c5bcc460d8a9ec06d2448e10933b11",
   "manifest.webmanifest": "2494f22d045fc9647f6b1ae68a6b9cf0c029572ab26dc09f90778f9e42d7ca0a",
-  "mittel/app.js": "43ffc63c0770849a29385fba603a21ceb8f32f5bdfaccb6354a873e054056970",
-  "mittel/aufgaben.js": "80109b3edf81f5619d1135585df84aa2a810a5507553e6e8aac806a5e49726b3",
-  "mittel/aufgaben.json": "3f0551bc9061452864d082186500e610ea26fa0906ff255714f4c0bc8e1756f6",
+  "mittel/app.js": "46011fa8dbff17e252955525edc26b927a7a3effc93ea6df595e20a1897d3c84",
+  "mittel/aufgaben.js": "5f899d4739673a7c7e70d9ec8705aafbb0b0fdf63092b3fe2916722c1712fcaf",
+  "mittel/aufgaben.json": "05c6c4c5cc6f09e50b1f59fdcfcfdeacdabe74aa77f45da8873af7ba290fd41a",
   "mittel/azubipass-logo.png": "6fbfaa65da67de20b628b6d5415a8a46c95ceeaa5c6638492e2860e7d6e98973",
   "mittel/azubipass-symbol.png": "82cddbb695cbba0a09d3b933eb4b178e221463e015b962d8013cdff580d4a692",
   "mittel/azubipass.css": "5c47c7201e4d56826af233e0db874c2fae1e91f032ecb26cfb5c7e468465f23c",
@@ -68,7 +68,7 @@ var VORRAT = {
   "mittel/ibm-plex-sans-500-latin.woff2": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
   "mittel/ibm-plex-sans-600-latin-ext.woff2": "d160e20920ae4d6556518d352d3af27a74e9b0de3d8fe17b1c1044fc75aa2f81",
   "mittel/ibm-plex-sans-600-latin.woff2": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
-  "mittel/inhalt.json": "f749ea6388770726123ef95a4b9cad09279e0a77eff88e2425e7470c63482b26",
+  "mittel/inhalt.json": "26e54e01fc94d21e6b7672643639c5748ee44f005089a6bd2e9674f8153a5d35",
   "mittel/kern.js": "585ee3c5728e63a646347ae4f2c17c3b5adde6273880d23d2830bb000d59eb28",
   "mittel/landing.css": "0b218989082f9941e5f807495966220cdc95af123fff9cf95f2206acaff37e68",
   "mittel/landing.js": "a6ee550d8353967e0219710a4bed6f927f2deaa36bd4d113e5bf2eb92d1a4e30",

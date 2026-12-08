@@ -7,6 +7,7 @@
   IT10  Korrigierte Selbsttests verlieren „als Lücke gemerkt“.
   IT16  Die Suche sagt, wie viele Treffer sie zeigt, und lädt weitere.
   IT17  „Meine Fehler“ zeigt nach einer Sitzung die richtige Zahl.
+  GP06  Bruchstücke wie „r“ oder „in“ gelten nicht; ausgeschriebene Kurzformen schon.
 
 Aufruf:  python3 intensivtest_block2_test.py [--nur IT06,IT08]
 """
@@ -84,7 +85,7 @@ def zu_frage(pg, frage):
 
 def main():
     nur = sys.argv[sys.argv.index("--nur") + 1].split(",") if "--nur" in sys.argv else \
-        ["IT06", "IT07", "IT08", "IT09", "IT10", "IT16", "IT17"]
+        ["IT06", "IT07", "IT08", "IT09", "IT10", "IT16", "IT17", "GP06"]
     handler = functools.partial(Stiller, directory=str(DOCS))
     with socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler) as srv:
         threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -286,6 +287,32 @@ def main():
                 pruefe("als Lücke gemerkt" not in frage.locator(".loesung .lk").text_content(),
                        "Nach Neuladen: normale Beschriftung")
                 k.close()
+            if "GP06" in nur:
+                print("GP06 · Vollständige deutsche Antworten")
+                faelle = [("woche-1-unit-1", "trainee", "r", False),
+                          ("woche-3", "managing director", "in", False),
+                          ("woche-1-unit-1", "trainee", "Auszubildender", True),
+                          ("woche-1-unit-1", "trainee", "Auszubildende", True),
+                          ("woche-1-unit-1", "office administration clerk", "Bürokauffrau", True),
+                          ("woche-1-unit-1", "office administration clerk", "frau", False),
+                          ("woche-3", "managing director", "Geschäftsführerin", True),
+                          ("woche-1-unit-1", "to include", "einschließen", True),
+                          ("woche-2", "to advise", "benachrichtigen", True),
+                          ("woche-4", "private limited company", "die vergleichbar mit der deutschen GmbH ist", False),
+                          ("woche-4", "brand", "Handelsmarke", True)]
+                for bereich, frage, eingabe, soll in faelle:
+                    k = kontext()
+                    pg = k.new_page()
+                    vokabeln_starten(pg, w, bereich)
+                    if not zu_frage(pg, frage):
+                        pruefe(False, f"Frage „{frage}“ erreicht")
+                        k.close()
+                        continue
+                    pg.locator(".voc-eingabe").fill(eingabe)
+                    pg.get_by_role("button", name="Antwort prüfen").click()
+                    richtig = "Richtig" in pg.locator(".voc-echo").inner_text()
+                    pruefe(richtig == soll, f"„{frage}“ → „{eingabe}“: {'richtig' if soll else 'falsch'}")
+                    k.close()
             b.close()
     print(f"\n{ok} OK, {fehl} FEHL")
     sys.exit(1 if fehl else 0)
