@@ -13,6 +13,7 @@
   --huelle-kopf:rgba(18,48,31,.94); --huelle-leiste:rgba(13,34,22,.95);
   --huelle-linie:rgba(245,245,240,.17); --huelle-matt:rgba(245,245,240,.66);
   --huelle-gold:#C9A227;
+  --gold-hell:#E0C060;        /* Gold auf mittlerem Grün: 5,3:1 */
   /* Statusfarben auf dunklem Grund (Fachgrafiken, Trainer): je ein Ton */
   --gut-auf-gruen:#7FC4A0; --warn-auf-gruen:#E8A594;
   /* Bewegung: kräftiges Ausklingen für Bedienelemente, Ein-Aus-Kurve für Bewegung auf dem Schirm */
@@ -311,8 +312,9 @@ mark{padding:.08em .2em;color:inherit;
   border-color:var(--tinte);}}
 /* Auf den dunklen Inseln dreht das Waldgrün auf Gold — dort ist es der einzige
    Ton, der auf tiefem Grün noch trägt. */
-.zus .begriff{color:var(--gold);border-bottom-color:rgba(201,162,39,.55);}
-.zus .par{color:var(--gold);background:rgba(201,162,39,.12);
+/* Auf der mittelgrünen Zusammenfassung reicht reines Gold nicht (3,84:1); hellerer Goldton (IT12). */
+.zus .begriff{color:var(--gold-hell);border-bottom-color:rgba(224,192,96,.55);}
+.zus .par{color:var(--gold-hell);background:rgba(201,162,39,.12);
   border-color:rgba(201,162,39,.45);}
 #blase{position:fixed;z-index:80;width:350px;max-width:calc(100vw - 28px);background:var(--papier);color:var(--text);border:1px solid var(--linie);border-left:3px solid var(--gold);padding:15px 18px 17px;font-family:var(--sans);font-size:15px;line-height:1.55;box-shadow:0 20px 48px var(--schatten);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s;}
 #blase.offen{opacity:1;visibility:visible;transform:none;}
@@ -362,7 +364,7 @@ tr.detail td strong{color:var(--gold);}
 .pruefmarke{font-family:var(--mono);font-size:12px;color:var(--warn-schrift);margin-top:10px !important;padding-top:9px;border-top:1px dashed rgba(140,58,43,.4);}
 .pruefmarke.dunkel{color:var(--warn-auf-gruen);border-top-color:rgba(232,180,166,.35);}
 .standhinweis{font-size:13px;color:var(--text-sek);margin-top:10px !important;padding-top:8px;border-top:1px solid rgba(27,67,50,.15);}
-.standhinweis.dunkel{color:rgba(255,255,255,.72);border-top-color:rgba(255,255,255,.2);}
+.standhinweis.dunkel,.sig .standhinweis{color:rgba(245,245,240,.72);border-top-color:rgba(245,245,240,.2);}
 
 /* Karteikarte */
 .karte-huelle{max-width:var(--lese);perspective:1400px;margin:0 0 28px;}
@@ -412,6 +414,7 @@ tr.detail td strong{color:var(--gold);}
 .sig-kopf{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
 .sig h4{font-family:var(--serif);font-size:24px;font-weight:700;margin:0 0 4px;letter-spacing:-.015em;}
 .sig-lead{font-size:16px;color:rgba(245,245,240,.62);margin:0 0 24px;}
+.sig-regel .begriff,.sig-regel .par{color:var(--creme);border-bottom-color:rgba(245,245,240,.45);}
 .sig-regel{font-family:var(--sans);font-size:14px;line-height:1.55;color:rgba(245,245,240,.62);margin:22px 0 0;padding-top:16px;border-top:1px solid rgba(245,245,240,.14);}
 /* Zurücksetzen — an jeder Grafik dieselbe Stelle und dieselbe Zurückhaltung.
    Oben rechts, weil dort der Blick nach dem Titel ohnehin hinfällt, und leise,
@@ -437,7 +440,7 @@ tr.detail td strong{color:var(--gold);}
 /* Stufen */
 .stufen{display:flex;margin-bottom:24px;border-bottom:1px solid rgba(245,245,240,.14);}
 .stufe-btn{flex:1;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:rgba(245,245,240,.62);font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 0 12px;min-height:44px;cursor:pointer;text-align:left;transition:color .3s,border-color .3s;}
-.stufe-btn b{display:block;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.04em;text-transform:none;opacity:.6;margin-bottom:3px;}
+.stufe-btn b{display:block;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.04em;text-transform:none;margin-bottom:3px;}
 .stufe-btn.an{color:var(--gold);border-bottom-color:var(--gold);}
 .szene-text{font-size:16px;color:rgba(245,245,240,.66);margin:0 0 20px;max-width:52ch;}
 .zaehl{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;}
@@ -540,7 +543,7 @@ tr.detail td strong{color:var(--gold);}
 .zus li{padding:9px 0 9px 22px;position:relative;font-size:17px;border-bottom:1px solid rgba(245,245,240,.11);}
 .zus li:last-child{border-bottom:0;}
 .zus li::before{content:"";position:absolute;left:0;top:17px;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);}
-.zus .par{color:var(--gold);border-bottom-color:rgba(201,162,39,.5);}
+.zus .par{color:var(--gold-hell);border-bottom-color:rgba(224,192,96,.5);}
 
 /* Selbsttest */
 .test{max-width:var(--lese);margin:64px 0 0;}
@@ -739,10 +742,10 @@ tr.detail td strong{color:var(--gold);}
 @media (hover:hover) and (pointer:fine){.bp-name:hover{color:var(--gold);}}
 .bp-reihe.an .bp-name{color:var(--gold);border-bottom-color:rgba(201,162,39,.5);}
 .bp-spur{background:rgba(245,245,240,.05);border-radius:2px;height:26px;display:flex;}
-.bp-balken{background:rgba(245,245,240,.26);border-radius:2px;height:26px;
+.bp-balken{background:rgba(245,245,240,.2);border-radius:2px;height:26px;
   display:flex;align-items:center;justify-content:center;min-width:6px;
   transition:margin-left .3s var(--ease-out),width .3s var(--ease-out);overflow:hidden;}
-.bp-balken span{font-family:var(--mono);font-size:11px;color:rgba(245,245,240,.85);
+.bp-balken span{font-family:var(--mono);font-size:11px;color:var(--creme);
   white-space:nowrap;padding:0 6px;}
 .bp-balken.kritisch{background:var(--gold);}
 .bp-balken.kritisch span{color:var(--tinte-tief);}
@@ -874,7 +877,7 @@ tr.detail td strong{color:var(--gold);}
   text-align:center;font-family:var(--sans);font-size:11px;letter-spacing:.14em;
   text-transform:uppercase;color:rgba(201,162,39,.7);align-self:center;}
 .mx-achse-x{grid-column:2;grid-row:2;text-align:center;font-family:var(--sans);
-  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(201,162,39,.7);}
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);}
 .mx-netz{grid-column:2;grid-row:1;display:grid;grid-template-columns:1fr 1fr;
   grid-template-rows:1fr 1fr;gap:8px;}
 .mx-feld{background:rgba(245,245,240,.04);border:1px solid rgba(245,245,240,.18);
@@ -2388,3 +2391,6 @@ input[type=file].cm-eingabe{padding:10px 14px;min-height:48px;}
    ansagen, wo man ist. Sie sind nicht bedienbar und nicht in der Tab-Reihenfolge –
    ein Fokusrahmen sähe dort wie ein Fehler aus. */
 :where(h1,h2,h3,p)[tabindex="-1"]:focus{outline:none;}
+
+.bp-hinweis{font-size:13px;color:var(--warn-schrift);margin:6px 0 0;min-height:0;}
+.bp-hinweis:empty{display:none;}

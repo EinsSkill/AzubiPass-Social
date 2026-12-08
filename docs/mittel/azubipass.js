@@ -1068,8 +1068,9 @@
 
   /* Aktiva in Grüntönen, Passiva in Goldtönen — die Seite ist an der Farbe erkennbar */
   var TON = {
-    aktiva:  ["#2A5A44", "#356B52", "#417C60", "#4D8D6E"],
-    passiva: ["#CFA829", "#B8931F", "#A18019", "#8A6D14"]
+    // Abstufungen so gewählt, dass die Beschriftung auf jeder Stufe 4,5:1 erreicht (IT12)
+    aktiva:  ["#2A5A44", "#30634B", "#376B52", "#3F7559"],
+    passiva: ["#CFA829", "#C49E24", "#B8931F", "#AE8B1D"]
   };
 
   function saeuleZeichnen(saeule, rest, posten, gesamt, seite, bewegt) {
@@ -2312,14 +2313,20 @@
       return lage;
     }
 
-    function zeichne() {
+    /* Zwei Teile: Das Gitter wird bei jeder Änderung neu gezeichnet, das
+       Eingabefeld nur bei einem Wechsel des Vorgangs. So bleiben Feld, Fokus
+       und Cursor beim Tippen erhalten (Review IT15), und nach der Auswahl
+       landet der Fokus wieder auf dem gewählten Vorgang (IT14). */
+    var kritisch = {};
+
+    function gitterZeichnen() {
       var lage = rechne();
       var gesamt = Math.max.apply(null, d.vorgaenge.map(function (v) {
         return lage[v.id] ? lage[v.id].ende : 0;
       })) || 1;
 
       // Kritisch ist, was ohne Puffer am Ende hängt — rückwärts markiert
-      var kritisch = {};
+      kritisch = {};
       (function markiere(bis) {
         d.vorgaenge.forEach(function (v) {
           var l = lage[v.id];
@@ -2335,22 +2342,27 @@
         var l = lage[v.id];
         if (!l) return;
         var reihe = el("div", "bp-reihe" + (gewaehlt === v.id ? " an" : ""));
+        var text = l.dauer + " " + (l.dauer === 1 && d.einheit_eins ? d.einheit_eins : d.einheit);
 
         var name = el("button", "bp-name", v.name);
         name.setAttribute("type", "button");
+        name.setAttribute("data-id", v.id);
+        name.setAttribute("aria-pressed", gewaehlt === v.id ? "true" : "false");
+        name.setAttribute("aria-label", v.name + ", " + text + ", Start nach " + l.start + " "
+          + d.einheit + (kritisch[v.id] ? ", kritischer Pfad" : ", mit Puffer"));
         name.addEventListener("click", function () {
           gewaehlt = (gewaehlt === v.id ? null : v.id);
-          zeichne();
+          zeichne(v.id);
         });
         reihe.appendChild(name);
 
         var spur = el("div", "bp-spur");
+        spur.setAttribute("aria-hidden", "true");
         var anteil = l.dauer / gesamt * 100;
         var balken = el("div", "bp-balken" + (kritisch[v.id] ? " kritisch" : "") +
           ((verzug[v.id] || 0) ? " verzoegert" : ""));
         balken.style.marginLeft = (l.start / gesamt * 100) + "%";
         balken.style.width = anteil + "%";
-        var text = l.dauer + " " + (l.dauer === 1 && d.einheit_eins ? d.einheit_eins : d.einheit);
         balken.title = v.name + ": " + text;
         // Schmale Balken schneiden ihre Beschriftung ab — dann steht sie daneben
         if (anteil >= 14) balken.appendChild(el("span", null, text));
@@ -2363,40 +2375,71 @@
 
       ende.textContent = "Projektende: " + gesamt + " " + d.einheit;
       ende.className = "bp-ende" + (gesamt > d.plan ? " spaet" : "");
-
-      steuer.innerHTML = "";
-      if (gewaehlt) {
-        var v = d.vorgaenge.filter(function (x) { return x.id === gewaehlt; })[0];
-        var f = el("div", "feld");
-        var lab = f.appendChild(el("label", null, v.name + " verzögert sich um (" + d.einheit + ")"));
-        var inp = document.createElement("input");
-        inp.type = "number"; inp.min = "0"; inp.max = "30"; inp.step = "1";
-        inp.value = verzug[gewaehlt] || 0;
-        inp.setAttribute("aria-label", v.name + " verzögert sich um (" + d.einheit + ")");
-        inp.addEventListener("input", function () {
-          verzug[gewaehlt] = Math.max(0, parseInt(inp.value, 10) || 0);
-          zeichne();
-          inp.focus();
-        });
-        f.appendChild(inp);
-        verbinde(lab, inp);
-        steuer.appendChild(f);
-
-        notiz.innerHTML = "";
-        notiz.appendChild(mkEl("span", null, kritisch[gewaehlt]
-          ? "**" + v.name + " liegt auf dem kritischen Pfad.** Jeder Tag Verzug " +
-            "verschiebt das Projektende um denselben Tag."
-          : "**" + v.name + " hat Puffer.** Eine Verzögerung wirkt sich erst aus, " +
-            "wenn der Puffer aufgebraucht ist — probier es mit größeren Werten."));
-      } else {
-        notiz.textContent = "Goldene Balken liegen auf dem kritischen Pfad, blasse haben Puffer.";
-      }
-
       gitter.setAttribute("aria-label", "Balkenplan mit " + d.vorgaenge.length +
-        " Vorgängen, Projektende nach " + gesamt + " " + d.einheit + ".");
+        " Vorgängen, Projektende nach " + gesamt + " " + d.einheit +
+        ". Vorgang wählen, um ihn zu verzögern.");
+      notizSetzen();
     }
 
-    gitter.setAttribute("role", "img");
+    function notizSetzen() {
+      notiz.innerHTML = "";
+      if (!gewaehlt) {
+        notiz.textContent = "Goldene Balken liegen auf dem kritischen Pfad, blasse haben Puffer.";
+        return;
+      }
+      var v = d.vorgaenge.filter(function (x) { return x.id === gewaehlt; })[0];
+      notiz.appendChild(mkEl("span", null, kritisch[gewaehlt]
+        ? "**" + v.name + " liegt auf dem kritischen Pfad.** Jeder Tag Verzug " +
+          "verschiebt das Projektende um denselben Tag."
+        : "**" + v.name + " hat Puffer.** Eine Verzögerung wirkt sich erst aus, " +
+          "wenn der Puffer aufgebraucht ist — probier es mit größeren Werten."));
+    }
+
+    function steuerZeichnen() {
+      steuer.innerHTML = "";
+      if (!gewaehlt) return;
+      var v = d.vorgaenge.filter(function (x) { return x.id === gewaehlt; })[0];
+      var f = el("div", "feld");
+      var beschriftung = v.name + " verzögert sich um (" + d.einheit + ", 0 bis 30)";
+      var lab = f.appendChild(el("label", null, beschriftung));
+      var inp = document.createElement("input");
+      inp.type = "number"; inp.min = "0"; inp.max = "30"; inp.step = "1";
+      inp.inputMode = "numeric";
+      inp.value = verzug[gewaehlt] || 0;
+      inp.setAttribute("aria-label", beschriftung);
+      var hinweis = el("p", "bp-hinweis");
+      hinweis.id = "bp-hinweis-" + Math.random().toString(36).slice(2, 8);
+      hinweis.setAttribute("aria-live", "polite");
+      inp.setAttribute("aria-describedby", hinweis.id);
+      inp.addEventListener("input", function () {
+        var roh = String(inp.value).trim();
+        var gueltig = /^\d+$/.test(roh) && Number(roh) <= 30;
+        inp.setAttribute("aria-invalid", gueltig || roh === "" ? "false" : "true");
+        hinweis.textContent = gueltig || roh === ""
+          ? "" : "Bitte eine ganze Zahl von 0 bis 30. Die Rechnung bleibt beim letzten gültigen Wert.";
+        // Nur gültige Werte rechnen; ein leeres Feld zählt als 0.
+        if (!gueltig && roh !== "") return;
+        verzug[gewaehlt] = roh === "" ? 0 : Number(roh);
+        gitterZeichnen();
+      });
+      f.appendChild(inp);
+      f.appendChild(hinweis);
+      verbinde(lab, inp);
+      steuer.appendChild(f);
+    }
+
+    function zeichne(fokusId) {
+      gitterZeichnen();
+      steuerZeichnen();
+      if (fokusId) {
+        var b = gitter.querySelector('.bp-name[data-id="' + fokusId + '"]');
+        if (b) b.focus({ preventScroll: true });
+      }
+    }
+
+    // Eine bedienbare Gruppe, kein Bild: Die Vorgänge sind Schaltflächen (IT14).
+    gitter.setAttribute("role", "group");
+    ende.setAttribute("aria-live", "polite");
     zeichne();
   }
 

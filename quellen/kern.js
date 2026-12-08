@@ -1063,19 +1063,54 @@ window.AP = (function () {
   /* Breite Tabellen scrollen seitlich in ihrer Hülle. Wer nur die Tastatur
      benutzt, braucht dafür einen Fokus auf der Hülle – aber nur, wenn sie
      wirklich scrollt; sonst wäre es ein leerer Tab-Halt (Scan 13.10.2026). */
+  /* Dasselbe gilt für Grafikflächen, die breiter als der Bildschirm sind
+     (Lagerkurve, Liquidität, Gewinnschwelle; Review IT13). Sie entstehen erst
+     per Skript und ändern ihre Breite mit dem Fenster, deshalb wird nach
+     Änderungen im Inhalt und nach Größenänderungen neu bewertet. */
+  var SCROLLFLAECHEN = ".tab-huelle, .lager-buehne, .be-buehne, .liq-buehne";
   function tabellenFokus() {
-    var h = document.querySelectorAll(".tab-huelle");
+    var h = document.querySelectorAll(SCROLLFLAECHEN);
     for (var i = 0; i < h.length; i++) {
-      var scrollt = h[i].scrollWidth > h[i].clientWidth + 1;
-      if (scrollt) h[i].setAttribute("tabindex", "0");
-      else h[i].removeAttribute("tabindex");
+      var scrollt = h[i].scrollWidth > h[i].clientWidth;
+      if (scrollt) {
+        h[i].setAttribute("tabindex", "0");
+        if (!h[i].hasAttribute("role")) h[i].setAttribute("role", "region");
+        if (!h[i].hasAttribute("aria-label") && !h[i].hasAttribute("aria-labelledby")) {
+          h[i].setAttribute("aria-label", "Grafik, seitlich scrollbar");
+          h[i].setAttribute("data-auto-label", "1");
+        }
+      } else {
+        h[i].removeAttribute("tabindex");
+        if (h[i].getAttribute("data-auto-label")) {
+          h[i].removeAttribute("aria-label");
+          h[i].removeAttribute("data-auto-label");
+          if (h[i].getAttribute("role") === "region" && !h[i].classList.contains("tab-huelle")) h[i].removeAttribute("role");
+        }
+      }
     }
+  }
+  var fokusGeplant = false;
+  function fokusBald() {
+    if (fokusGeplant) return;
+    fokusGeplant = true;
+    (window.requestAnimationFrame || setTimeout)(function () { fokusGeplant = false; tabellenFokus(); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tabellenFokus);
   else tabellenFokus();
-  window.addEventListener("resize", tabellenFokus);
+  window.addEventListener("resize", fokusBald);
   window.addEventListener("hashchange", function () { setTimeout(tabellenFokus, 50); });
   window.addEventListener("load", tabellenFokus);
+  try {
+    var beobachter = new MutationObserver(function (liste) {
+      for (var i = 0; i < liste.length; i++) {
+        var z = liste[i].target;
+        if (z.nodeType === 1 && (z.matches(SCROLLFLAECHEN) || z.querySelector(SCROLLFLAECHEN)
+            || (z.closest && z.closest(SCROLLFLAECHEN)))) { fokusBald(); return; }
+      }
+    });
+    var start = function () { beobachter.observe(document.body, { childList: true, subtree: true }); };
+    if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+  } catch (e) {}
 
   /* ================================================== Leiste unten */
 

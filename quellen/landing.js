@@ -324,8 +324,14 @@
 
   /* ============================================ Countdown */
   var cd = document.getElementById("cdTage");
-  var termin = new Date((window.AZUBIPASS || {}).pruefung || "2027-02-25");
-  var tage = Math.max(0, Math.ceil((termin - new Date()) / 86400000));
+  /* Lokale Kalendertage zählen, nicht Millisekunden ab UTC-Mitternacht:
+     Am Prüfungstag steht ab 00:00 Uhr Ortszeit 0 (Review IT18). Mittags
+     gemessen, damit Zeitumstellungen keinen Tag verschieben. */
+  var t = String((window.AZUBIPASS || {}).pruefung || "2027-02-25").split("-").map(Number);
+  var jetzt = new Date();
+  var zielTag = new Date(t[0], t[1] - 1, t[2], 12);
+  var heuteTag = new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate(), 12);
+  var tage = Math.max(0, Math.round((zielTag - heuteTag) / 86400000));
   var start = performance.now();
   function zaehle(t) {
     var p = Math.min((t - start) / 1100, 1);

@@ -11,7 +11,7 @@
    Bewusst ohne skipWaiting: Eine neue Fassung übernimmt nicht mitten im Lesen,
    sondern meldet sich in der App und wartet, bis jemand sie anfordert. */
 
-var SPEICHER = "azubipass-df59788ea216e18a";
+var SPEICHER = "azubipass-18515a92e5f92768";
 var VORRAT = {
   "./": "4a6fb745b3dc7cdaa6104f6669d576cb6b92146262b0b8743424c7bf27b0dbd9",
   "app.html": "4a6fb745b3dc7cdaa6104f6669d576cb6b92146262b0b8743424c7bf27b0dbd9",
@@ -48,11 +48,11 @@ var VORRAT = {
   "manifest.webmanifest": "2494f22d045fc9647f6b1ae68a6b9cf0c029572ab26dc09f90778f9e42d7ca0a",
   "mittel/app.js": "46011fa8dbff17e252955525edc26b927a7a3effc93ea6df595e20a1897d3c84",
   "mittel/aufgaben.js": "5f899d4739673a7c7e70d9ec8705aafbb0b0fdf63092b3fe2916722c1712fcaf",
-  "mittel/aufgaben.json": "05c6c4c5cc6f09e50b1f59fdcfcfdeacdabe74aa77f45da8873af7ba290fd41a",
+  "mittel/aufgaben.json": "b792384f240c9b1a9a5c75be390636a4b67bff4d37014195ab8cfa2a15f3902c",
   "mittel/azubipass-logo.png": "6fbfaa65da67de20b628b6d5415a8a46c95ceeaa5c6638492e2860e7d6e98973",
   "mittel/azubipass-symbol.png": "82cddbb695cbba0a09d3b933eb4b178e221463e015b962d8013cdff580d4a692",
-  "mittel/azubipass.css": "5c47c7201e4d56826af233e0db874c2fae1e91f032ecb26cfb5c7e468465f23c",
-  "mittel/azubipass.js": "1d91509e2699442630be8cf6a0c90af38cba748ab67f0fe965782df2dc72ac80",
+  "mittel/azubipass.css": "4ba19916f67d6a2a8690310e2b33f0b0807fa576794336d108b22c2e7f7a911c",
+  "mittel/azubipass.js": "936eab2c0d74444f0212d11b14b1807c7f3a2a65066870a0821562628b741685",
   "mittel/community-ansicht.js": "00e3cbae412cc79188537f71b3edbc4ff78741ea60c17e2358157f65ea98a781",
   "mittel/community-beitraege.js": "3b5e08ef5991386cc473798cb3d53c86d37a9e19375d87ec948924e7b06f15ab",
   "mittel/community-gruppen.js": "a519bc6fbcc8b66019c4cdecbb14f8472d77f9bccf3e65493c24f4d7389cbe7a",
@@ -68,10 +68,10 @@ var VORRAT = {
   "mittel/ibm-plex-sans-500-latin.woff2": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
   "mittel/ibm-plex-sans-600-latin-ext.woff2": "d160e20920ae4d6556518d352d3af27a74e9b0de3d8fe17b1c1044fc75aa2f81",
   "mittel/ibm-plex-sans-600-latin.woff2": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
-  "mittel/inhalt.json": "26e54e01fc94d21e6b7672643639c5748ee44f005089a6bd2e9674f8153a5d35",
-  "mittel/kern.js": "585ee3c5728e63a646347ae4f2c17c3b5adde6273880d23d2830bb000d59eb28",
+  "mittel/inhalt.json": "59346b8f372bde1cff7e6b16e97a55aa05857112fba3ea6fb98c02b78b6d0343",
+  "mittel/kern.js": "1c8be54334db2225ef62dc88d2bc1f149df1906a68f6434b5ec2d91849404ba8",
   "mittel/landing.css": "0b218989082f9941e5f807495966220cdc95af123fff9cf95f2206acaff37e68",
-  "mittel/landing.js": "a6ee550d8353967e0219710a4bed6f927f2deaa36bd4d113e5bf2eb92d1a4e30",
+  "mittel/landing.js": "45f3e408fe449b93d167187b302d8198af2c7f9192fa87f1632224718c88f194",
   "mittel/lernstand-sync.js": "dd5ccafff9424a58f6a9d211b6f6950db3b1f1a1d87b485c5810accebf126fa9",
   "mittel/schriften.css": "751fec1c351de1ff2d2d9274f9d5fa1ef3578751b4ad664489fbed92144a69b1",
   "mittel/source-serif-4-400-latin-ext.woff2": "155f6e701097cc269cf8d5d7ac86795f263f1afbeb47c14d1d747108c9335389",
