@@ -243,6 +243,9 @@ def _vokabelblock_lesen(quelle, standard, ids):
                 "hinweis": wort.get("hinweis", ""),
                 "alternativen": [str(x).strip() for x in wort.get("alternativen", [])
                                   if str(x).strip()],
+                # Deutsche Synonyme und Vollformen für Englisch → Deutsch (Review GP06)
+                "alternativen_de": [str(x).strip() for x in wort.get("alternativen_de", [])
+                                     if str(x).strip()],
             })
         if eintrag["vokabeln"]:
             bloecke.append(eintrag)

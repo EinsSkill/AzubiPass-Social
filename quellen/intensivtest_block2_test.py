@@ -299,7 +299,16 @@ def main():
                           ("woche-1-unit-1", "to include", "einschließen", True),
                           ("woche-2", "to advise", "benachrichtigen", True),
                           ("woche-4", "private limited company", "die vergleichbar mit der deutschen GmbH ist", False),
-                          ("woche-4", "brand", "Handelsmarke", True)]
+                          ("woche-4", "brand", "Handelsmarke", True),
+                          # Lukes 08.12.: Kontextbedeutung behalten, Synonyme und Vollformen zulassen
+                          ("grund-personal", "trainee", "Auszubildende", True),
+                          ("grund-personal", "trainee", "Azubi", True),
+                          ("grund-marketing", "competitor", "Konkurrentin", True),
+                          ("woche-5", "competitor", "Wettbewerberin", True),
+                          ("grund-kunden", "supplier", "Lieferantin", True),
+                          ("grund-marketing", "promotion", "Beförderung", False),
+                          ("woche-2", "promotion", "Verkaufsförderung", False),
+                          ("woche-2", "promotion", "Beförderung", True)]
                 for bereich, frage, eingabe, soll in faelle:
                     k = kontext()
                     pg = k.new_page()

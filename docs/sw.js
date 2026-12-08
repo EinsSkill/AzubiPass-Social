@@ -11,7 +11,7 @@
    Bewusst ohne skipWaiting: Eine neue Fassung übernimmt nicht mitten im Lesen,
    sondern meldet sich in der App und wartet, bis jemand sie anfordert. */
 
-var SPEICHER = "azubipass-18515a92e5f92768";
+var SPEICHER = "azubipass-df73b25a96d6775a";
 var VORRAT = {
   "./": "4a6fb745b3dc7cdaa6104f6669d576cb6b92146262b0b8743424c7bf27b0dbd9",
   "app.html": "4a6fb745b3dc7cdaa6104f6669d576cb6b92146262b0b8743424c7bf27b0dbd9",
@@ -48,7 +48,7 @@ var VORRAT = {
   "manifest.webmanifest": "2494f22d045fc9647f6b1ae68a6b9cf0c029572ab26dc09f90778f9e42d7ca0a",
   "mittel/app.js": "46011fa8dbff17e252955525edc26b927a7a3effc93ea6df595e20a1897d3c84",
   "mittel/aufgaben.js": "5f899d4739673a7c7e70d9ec8705aafbb0b0fdf63092b3fe2916722c1712fcaf",
-  "mittel/aufgaben.json": "b792384f240c9b1a9a5c75be390636a4b67bff4d37014195ab8cfa2a15f3902c",
+  "mittel/aufgaben.json": "eb9c3a026252ca0e0a836b944ab11f840c22a308ad88a49d54bb3d47ba301d6a",
   "mittel/azubipass-logo.png": "6fbfaa65da67de20b628b6d5415a8a46c95ceeaa5c6638492e2860e7d6e98973",
   "mittel/azubipass-symbol.png": "82cddbb695cbba0a09d3b933eb4b178e221463e015b962d8013cdff580d4a692",
   "mittel/azubipass.css": "4ba19916f67d6a2a8690310e2b33f0b0807fa576794336d108b22c2e7f7a911c",
@@ -68,7 +68,7 @@ var VORRAT = {
   "mittel/ibm-plex-sans-500-latin.woff2": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
   "mittel/ibm-plex-sans-600-latin-ext.woff2": "d160e20920ae4d6556518d352d3af27a74e9b0de3d8fe17b1c1044fc75aa2f81",
   "mittel/ibm-plex-sans-600-latin.woff2": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
-  "mittel/inhalt.json": "59346b8f372bde1cff7e6b16e97a55aa05857112fba3ea6fb98c02b78b6d0343",
+  "mittel/inhalt.json": "56ba72a5f11749997a6eab7b4af3c1ea3aecb0c586cc6951a760590e5895d63f",
   "mittel/kern.js": "1c8be54334db2225ef62dc88d2bc1f149df1906a68f6434b5ec2d91849404ba8",
   "mittel/landing.css": "0b218989082f9941e5f807495966220cdc95af123fff9cf95f2206acaff37e68",
   "mittel/landing.js": "45f3e408fe449b93d167187b302d8198af2c7f9192fa87f1632224718c88f194",
