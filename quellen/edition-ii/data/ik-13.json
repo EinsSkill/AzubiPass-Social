@@ -1,0 +1,1004 @@
+{
+ "id": "ik2024-lf13",
+ "beruf": "ik",
+ "lehrjahr": 3,
+ "titel": "Betriebliche Problemlösungsprozesse innovativ durchführen",
+ "nummer": 13,
+ "kurz": "LF13",
+ "seite": "ik2024-lf13.html",
+ "minuten": 115,
+ "kapitel": [
+  {
+   "id": "k01",
+   "nummer": 1,
+   "titel": "Ein betriebliches Problem untersuchen",
+   "minuten": 30,
+   "key": "ik2024-lf13.html#k01",
+   "summary": "<ul><li>Auftrag und Systemgrenze zuerst klären.</li><li>Problemfrage prüfbar formulieren.</li><li>Ist-Prozess mit Schnittstellen aufnehmen.</li><li>Symptom, Ursache und Datenlücke unterscheiden.</li><li>Häufigkeiten belegen keine alleinige Ursache.</li><li>Messbare Ziele und Rahmenbedingungen festlegen.</li></ul>",
+   "tip": "Trenne in jeder Analyse sichtbar: Was ist belegt (Zahlen), was ist Vermutung (Hypothese), was fehlt (Datenlücke)? Diese drei Spalten überzeugen Prüfende mehr als jede schnelle Schuldzuweisung.",
+   "parts": [
+    {
+     "title": "Auftrag und Systemgrenze",
+     "body": "<p><b>Ziel</b> · Du grenzt ein komplexes betriebliches Problem mit Auftrag, Systemgrenze, Zeitraum und Ziel ein, trennst es von einer vorschnellen Lösung und formulierst eine prüfbare Problemfrage.</p><p>Yuki Bergmann sagt: „Wir liefern zu oft zu spät. Wir brauchen eine neue Software.\" Ob das stimmt, ist noch offen.</p><h4>Erst das Problem, dann die Lösung</h4><p>Ein betriebliches Problem wird zuerst eingegrenzt, bevor über Lösungen gesprochen wird. Dazu gehört ein klarer <strong>Auftrag</strong>: Wer will was wissen, bis wann? Die <strong>Systemgrenze</strong> legt fest, was untersucht wird und was nicht. Der <strong>Zeitraum</strong> bestimmt, welche Daten betrachtet werden. Daraus entsteht eine <strong>prüfbare Problemfrage</strong>, die sich mit Daten beantworten lässt. Wer mit einer Lösung beginnt, etwa „neue Software\", übersieht vielleicht die eigentliche Ursache.</p><h4>Von der Lösungsidee zur Problemfrage</h4><div class=\"scroll\"><table><thead><tr><th>Stufe</th><th>Formulierung</th></tr></thead><tbody><tr><td>vorschnelle Lösung</td><td>„Wir brauchen eine neue Software.\"</td></tr><tr><td>Symptom</td><td>Firmenkunden beschweren sich über verspätete Lieferungen.</td></tr><tr><td>eingegrenzte Problemfrage</td><td>An welchen Schritten und unter welchen Bedingungen verlängert sich die Durchlaufzeit von Firmenaufträgen zwischen Auftragseingang und Übergabe an den Paketdienst im 3. Quartal?</td></tr><tr><td>Erfolgskriterium für die Untersuchung</td><td>Ursachen sind mit Daten belegt, nicht nur vermutet</td></tr><tr><td>Erfolgskriterium für die spätere Lösung</td><td>Verspätungsquote sinkt messbar</td></tr></tbody></table></div><p>Die Problemfrage nennt Gegenstand, Zeitraum und Grenze. Ob eine neue Software nötig ist, zeigt erst die Untersuchung.</p><p>Die Eingrenzung schützt vor zwei Fehlern. Ohne Systemgrenze wird die Untersuchung uferlos: Paketdienst, Lieferanten, Onlineshop, alles scheint beteiligt. Ohne prüfbare Frage bleibt am Ende nur ein Gefühl. Die Grenze kann später erweitert werden, wenn sich zeigt, dass eine Ursache außerhalb liegt. Wichtig ist, sie bewusst zu ziehen und mit der Auftraggeberin abzustimmen.</p><details><summary>Grundlagen nachlesen: Problemlösungsprozess</summary><p>Systematische Problemlösung folgt typischen Phasen: Problem erkennen und eingrenzen, Ursachen analysieren, Lösungen entwickeln, bewerten und auswählen, umsetzen und Wirkung prüfen. Wer Phasen überspringt, löst oft das falsche Problem.</p></details><h4>Zum Weiterdenken</h4><p>Warum beginnt die Problemlösung nicht mit einer Lösungsidee?</p><details><summary>Antwort anzeigen</summary><p>Weil die Ursache noch unbekannt ist. Eine vorschnelle Lösung kann am eigentlichen Problem vorbeigehen.</p></details><p>Was gehört zu einer prüfbaren Problemfrage?</p><details><summary>Antwort anzeigen</summary><p>Gegenstand, Zeitraum, Systemgrenze und ein Ziel, das sich mit Daten beantworten lässt.</p></details><button class=\"smallLink\" data-do=\"same:0:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Baustein</th><th>Verspätete Lieferungen bei MAKEL</th></tr></thead><tbody><tr><td>Auftraggeberin</td><td>Yuki Bergmann</td></tr><tr><td>Gegenstand</td><td>Firmenaufträge vom Eingang bis zur Übergabe an den Paketdienst</td></tr><tr><td>Nicht untersucht</td><td>Paketdienst, Store-Verkäufe</td></tr><tr><td>Zeitraum</td><td>Juli bis September</td></tr><tr><td>Ergebnis bis</td><td>Ende November</td></tr></tbody></table></div>"
+      ],
+      [
+       "merke",
+       0
+      ]
+     ],
+     "short": ""
+    },
+    {
+     "title": "Prozess- und Schnittstellenbild",
+     "body": "<p><b>Ziel</b> · Du nimmst einen Ist-Prozess mit Zuständigkeiten und Übergaben auf, erkennst kritische Schnittstellen und Medienbrüche und misst, wo Wartezeiten entstehen.</p><p>Ein Firmenauftrag läuft bei MAKEL Studio durch vier Bereiche. Irgendwo dazwischen geht Zeit verloren.</p><h4>Den Weg eines Auftrags verfolgen</h4><p>Um ein Prozessproblem zu verstehen, wird der <strong>Ist-Prozess</strong> aufgenommen: Welche Schritte gibt es, wer ist zuständig, welche Informationen werden übergeben? Besonderes Augenmerk liegt auf den <strong>Schnittstellen</strong>, an denen ein Auftrag von einem Bereich in den nächsten wechselt. Dort entstehen oft Wartezeiten, weil Informationen fehlen, zu spät kommen oder in einem anderen Medium stecken. Gemessen wird, wie lange ein Auftrag in jedem Schritt und zwischen den Schritten liegt.</p><h4>Durchlaufzeit nach Schritten (Stichprobe 20 Firmenaufträge, Mittelwerte)</h4><div class=\"scroll\"><table><thead><tr><th>Schritt</th><th>Bearbeitung</th><th>Wartezeit davor</th><th>Bemerkung</th></tr></thead><tbody><tr><td>Auftrag erfassen</td><td>0,5 Tage</td><td>—</td><td>—</td></tr><tr><td>Druckdatei freigeben</td><td>0,5 Tage</td><td>2,5 Tage</td><td>Freigabe kommt per E-Mail, wird nicht im System vermerkt</td></tr><tr><td>einplanen</td><td>0,5 Tage</td><td>1,5 Tage</td><td>Produktion plant nur Aufträge mit Freigabevermerk</td></tr><tr><td>drucken oder sticken</td><td>2,0 Tage</td><td>1,0 Tag</td><td>—</td></tr><tr><td>versenden</td><td>0,5 Tage</td><td>1,0 Tag</td><td>Fertigmeldung fehlt manchmal</td></tr><tr><td>Summe</td><td>4,0 Tage</td><td>6,0 Tage</td><td>Durchlaufzeit 10 Tage</td></tr></tbody></table></div><p>Sechs der zehn Tage sind Wartezeit, der größte Teil an den Schnittstellen Freigabe und Einplanung. Die eigentliche Bearbeitung dauert nur vier Tage.</p><p>Das Bild verschiebt den Blick. Wer nur auf die Veredelung schaut, sieht zwei Tage Arbeit und denkt vielleicht an eine schnellere Maschine. Der Prozessblick zeigt, dass die meiste Zeit verloren geht, bevor der Auftrag überhaupt in die Veredelung kommt. Die Freigabe per E-Mail ist ein Medienbruch: Die Information steckt im Postfach des Vertriebs, nicht im System, auf das die Produktion schaut.</p><details><summary>Grundlagen nachlesen: Bearbeitungs- und Liegezeit</summary><p>Die Durchlaufzeit besteht aus Bearbeitungszeit, in der am Auftrag gearbeitet wird, und Liegezeit, in der er wartet. In vielen Büro- und Auftragsprozessen ist die Liegezeit deutlich länger als die Bearbeitungszeit. Dort liegt das größte Verbesserungspotenzial.</p></details><h4>Zum Weiterdenken</h4><p>Warum entstehen Wartezeiten oft an Schnittstellen?</p><details><summary>Antwort anzeigen</summary><p>Weil dort Informationen den Bereich wechseln und fehlen, zu spät kommen oder in einem anderen Medium stecken.</p></details><p>Wie lange ist die Liegezeit im Beispiel, und wie lange die Bearbeitungszeit?</p><details><summary>Antwort anzeigen</summary><p>Sechs Tage Liegezeit, vier Tage Bearbeitung bei zehn Tagen Durchlaufzeit.</p></details>",
+     "blocks": [
+      [
+       "grafik",
+       {
+        "typ": "grafik",
+        "variante": "kette",
+        "kopf": "Ist-Prozess",
+        "titel": "Ein Firmenauftrag bei MAKEL",
+        "lead": "Wo bleibt der Auftrag liegen? Achte auf die Übergaben.",
+        "schritte": [
+         {
+          "nr": "1",
+          "titel": "Vertrieb",
+          "satz": "Auftrag erfassen",
+          "text": "Marlene erfasst Menge, Motiv und Wunschtermin im Warenwirtschaftssystem."
+         },
+         {
+          "nr": "2",
+          "titel": "Vertrieb ↔ Kunde",
+          "satz": "Druckdatei freigeben",
+          "text": "Freigabe per E-Mail — wird aber nicht im System vermerkt. Erste kritische Schnittstelle."
+         },
+         {
+          "nr": "3",
+          "titel": "Produktion",
+          "satz": "Einplanen",
+          "text": "Deniz plant nur Aufträge mit Freigabevermerk ein und erfährt von E-Mail-Freigaben oft verspätet."
+         },
+         {
+          "nr": "4",
+          "titel": "Veredelung",
+          "satz": "Druck oder Stick",
+          "text": "Fertigung und Qualitätsprüfung."
+         },
+         {
+          "nr": "5",
+          "titel": "Lager",
+          "satz": "Versand",
+          "text": "Jonas verpackt und übergibt an den Paketdienst. Zweite kritische Schnittstelle: Fertigmeldung fehlt manchmal."
+         }
+        ],
+        "regel": "Wartezeiten entstehen fast immer an Übergaben — dort, wo Information den Bereich wechselt."
+       }
+      ],
+      [
+       "merke",
+       1
+      ]
+     ],
+     "short": ""
+    },
+    {
+     "title": "Daten und Ursachenhypothesen",
+     "body": "<p><b>Ziel</b> · Du unterscheidest Symptome, Ursachenhypothesen und Datenlücken, berechnest belegbare Häufigkeiten und prüfst, ob eine Hypothese alle Fälle erklärt oder weitere Ursachen wirken.</p><p>Die Vermutung liegt nahe, dass die E-Mail-Freigabe schuld ist. Die Daten zeigen, ob das stimmt und ob es die einzige Ursache ist.</p><h4>Was belegt ist und was vermutet wird</h4><p>Ein <strong>Symptom</strong> ist das, was man bemerkt, etwa Beschwerden über späte Lieferungen. Eine <strong>Ursachenhypothese</strong> ist eine Vermutung, warum es dazu kommt, etwa „Freigaben per E-Mail erreichen die Produktion zu spät\". Eine <strong>Datenlücke</strong> ist eine Information, die für die Prüfung fehlt, etwa fehlende Zeitstempel. Hypothesen werden mit Daten geprüft. Eine hohe Häufigkeit zeigt einen Zusammenhang, beweist aber nicht, dass eine Ursache allein alle Fälle erklärt.</p><h4>Die verspäteten Aufträge genauer betrachtet</h4><div class=\"scroll\"><table><thead><tr><th>Gruppe</th><th>Anzahl</th><th>Freigabe im System dokumentiert?</th><th>weitere Auffälligkeit</th></tr></thead><tbody><tr><td>verspätete Aufträge</td><td>10 von 50</td><td>4 ja, 6 nein</td><td>—</td></tr><tr><td>davon ohne dokumentierte Freigabe</td><td>6</td><td>nein</td><td>Freigabe kam per E-Mail, Einplanung im Schnitt 2 Tage später</td></tr><tr><td>davon mit dokumentierter Freigabe</td><td>4</td><td>ja</td><td>3 im September mit Überlastung der Veredelung, 1 mit fehlenden XXL-Rohlingen</td></tr><tr><td>pünktliche Aufträge ohne dokumentierte Freigabe</td><td>5 von 40</td><td>nein</td><td>Kunde gab früh frei, Puffer reichte</td></tr><tr><td>Datenlücke</td><td>August</td><td>Zeitstempel der Fertigmeldungen fehlen</td><td>Analyse für August nur eingeschränkt möglich</td></tr></tbody></table></div><p>Die fehlende Freigabe ist eine wichtige, aber nicht die einzige Ursache. Überlastung im September und Materialmangel erklären die übrigen Fälle.</p><p>Die Analyse verhindert eine einseitige Lösung. Würde MAKEL Studio nur die Freigabe ins System holen, blieben die Verspätungen durch Überlastung und Materialmangel bestehen. Gleichzeitig zeigen die fünf pünktlichen Aufträge ohne dokumentierte Freigabe, dass die fehlende Dokumentation nicht automatisch zu Verspätung führt; entscheidend ist, wie viel Puffer bleibt. Die Datenlücke im August wird benannt, statt sie zu verschweigen.</p><details><summary>Sonderfall verstehen: Korrelation und Ursache</summary><p>Treten zwei Dinge häufig zusammen auf, heißt das nicht, dass das eine das andere verursacht. Beide können von einem dritten Faktor abhängen. Deshalb wird geprüft, ob es einen plausiblen Wirkungsweg gibt und ob die Ursache auch in anderen Fällen wirkt.</p></details><h4>Zum Weiterdenken</h4><p>Von 50 Aufträgen sind 10 verspätet, bei 6 davon fehlt die Freigabe. Was ist belegt?</p><details><summary>Antwort anzeigen</summary><p>Verspätungsquote 20 %; bei 60 % der verspäteten Fälle fehlt der Freigabeschritt. Dass er die alleinige Ursache ist, ist nicht belegt.</p></details><p>Warum wird eine Datenlücke offen benannt?</p><details><summary>Antwort anzeigen</summary><p>Weil sonst Schlussfolgerungen auf unvollständigen Daten beruhen, ohne dass es jemand merkt.</p></details>",
+     "blocks": [
+      [
+       "check",
+       0
+      ],
+      [
+       "zuordnen",
+       1
+      ],
+      [
+       "merke",
+       2
+      ]
+     ],
+     "short": ""
+    },
+    {
+     "title": "Ziele und Rahmenbedingungen",
+     "body": "<p><b>Ziel</b> · Du legst für die Problemlösung ein messbares Ziel, Nebenbedingungen und Rahmenbedingungen fest und benennst Zielkonflikte, die bei der Lösungssuche beachtet werden müssen.</p><p>Die Ursachen sind analysiert. Bevor Lösungen gesucht werden, muss feststehen, was erreicht werden soll und welche Grenzen gelten.</p><h4>Ziel und Rahmen vor der Lösung</h4><p>Ein <strong>Ziel</strong> beschreibt den gewünschten Zustand messbar und mit Termin. <strong>Nebenbedingungen</strong> legen fest, was dabei nicht schlechter werden darf, etwa Lagerbestand oder Qualität. <strong>Rahmenbedingungen</strong> sind feste Grenzen wie Budget, vorhandene Technik oder rechtliche Vorgaben. Zusammen bilden sie die Grundlage, an der später Lösungsvorschläge gemessen werden. <strong>Zielkonflikte</strong> werden offen benannt, damit sie nicht erst bei der Umsetzung auffallen.</p><h4>Ziel, Bedingungen und Zielkonflikte</h4><div class=\"scroll\"><table><thead><tr><th>Element</th><th>Festlegung</th><th>möglicher Konflikt</th></tr></thead><tbody><tr><td>Ziel</td><td>Verspätungsquote Firmenaufträge von 20 % auf höchstens 10 % bis 31. März</td><td>—</td></tr><tr><td>Nebenbedingung Bestand</td><td>Lagerbestand steigt höchstens um 5 %</td><td>mehr Rohlinge auf Vorrat würden Materialmangel verhindern, aber Bestand erhöhen</td></tr><tr><td>Nebenbedingung Qualität</td><td>Reklamationsquote bleibt unter 2 %</td><td>schnellere Bearbeitung darf nicht zu Fehlern führen</td></tr><tr><td>Budget</td><td>3.000 €</td><td>eine neue Software wäre deutlich teurer</td></tr><tr><td>Technik</td><td>vorhandenes Warenwirtschaftssystem</td><td>Lösung muss darin abbildbar sein</td></tr><tr><td>Recht</td><td>Datenschutz bei Kundendateien</td><td>Druckdateien enthalten teils Namen von Personen</td></tr></tbody></table></div><p>Das Ziel ist messbar, die Grenzen sind klar. Die Zielkonflikte zeigen, wo Lösungen besonders sorgfältig geprüft werden müssen.</p><p>Das Budget von 3.000 € beantwortet bereits die Frage vom Anfang: Eine neue Software ist im Rahmen nicht möglich und nach der Analyse auch nicht nötig. Die Lösung muss im vorhandenen System funktionieren. Der Konflikt zwischen Materialverfügbarkeit und Lagerbestand wird nicht durch eine Entscheidung „mehr Lager\" aufgelöst, sondern als Bedingung mitgenommen: Vielleicht reicht ein kleiner Sicherheitsbestand nur für XXL-Rohlinge.</p><details><summary>Zusammenhang entdecken: Vom Ziel zur Lösungssuche</summary><p>Mit Problemfrage, Ursachen, Ziel und Bedingungen ist die Grundlage für die Lösungssuche gelegt. Im nächsten Schritt werden Lösungsideen gesammelt, ohne sie sofort zu bewerten, und danach an diesen Zielen und Bedingungen gemessen.</p></details><h4>Zum Weiterdenken</h4><p>Was unterscheidet eine Nebenbedingung von einem Ziel?</p><details><summary>Antwort anzeigen</summary><p>Das Ziel beschreibt, was erreicht werden soll; die Nebenbedingung, was dabei nicht schlechter werden darf.</p></details><p>Warum werden Zielkonflikte vor der Lösungssuche benannt?</p><details><summary>Antwort anzeigen</summary><p>Damit sie bei der Bewertung der Lösungen berücksichtigt werden und nicht erst bei der Umsetzung überraschen.</p></details><button class=\"smallLink\" data-do=\"same:3:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Element</th><th>Festlegung</th></tr></thead><tbody><tr><td>Ziel</td><td>Verspätungsquote Firmenaufträge ≤ 10 % bis 31. März</td></tr><tr><td>Nebenbedingung</td><td>Lagerbestand steigt höchstens um 5 %</td></tr><tr><td>Budget</td><td>3.000 €</td></tr><tr><td>Technik</td><td>Vorhandenes Warenwirtschaftssystem</td></tr><tr><td>Recht</td><td>Datenschutz bei Kundendateien</td></tr></tbody></table></div>"
+      ],
+      [
+       "merke",
+       3
+      ]
+     ],
+     "short": ""
+    }
+   ],
+   "intro": "Eine komplexe Fragestellung eingrenzen, Prozesse und Schnittstellen vernetzt analysieren und Ursache, Symptom und Datenlücke auseinanderhalten.",
+   "quiz": [
+    {
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K1 · Ein betriebliches Problem untersuchen",
+     "zu": "ik2024-lf13.html#k01",
+     "art": "check",
+     "id": "ik2024-lf13-k01-a3-c1",
+     "frage": "Von 50 Aufträgen sind 10 verspätet; bei 6 davon fehlt der dokumentierte Freigabeschritt. Welche Aussage ist belegt?",
+     "optionen": [
+      {
+       "id": "ik2024-lf13-k01-a3-c1-o26ed1d9db47e",
+       "text": "Die fehlende Freigabe verursacht alle Verspätungen",
+       "richtig": false,
+       "echo": "Bei 4 verspäteten Aufträgen war die Freigabe dokumentiert — es gibt weitere Ursachen."
+      },
+      {
+       "id": "ik2024-lf13-k01-a3-c1-o73b15bf8bfe7",
+       "text": "Verspätungsquote 20 %; bei 60 % der verspäteten Fälle fehlt der Freigabeschritt",
+       "richtig": true,
+       "echo": "Richtig: Das sind die belegbaren Häufigkeiten. Ob der fehlende Schritt die Ursache war, ist eine Hypothese."
+      },
+      {
+       "id": "ik2024-lf13-k01-a3-c1-o9c1e8dcdb9fc",
+       "text": "60 % aller Aufträge haben keine Freigabe",
+       "richtig": false,
+       "echo": "Die 60 % beziehen sich auf die 10 verspäteten Aufträge, nicht auf alle 50."
+      }
+     ],
+     "beruf": "ik"
+    },
+    {
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K1 · Ein betriebliches Problem untersuchen",
+     "zu": "ik2024-lf13.html#k01",
+     "art": "zuordnen",
+     "id": "ik2024-lf13-k01-a3-z1",
+     "frage": "Symptom, Ursachenhypothese oder Datenlücke?",
+     "kategorien": [
+      "Symptom",
+      "Ursachenhypothese",
+      "Datenlücke"
+     ],
+     "aufgaben": [
+      {
+       "text": "Kunden beschweren sich über späte Lieferungen",
+       "loesung": "Symptom"
+      },
+      {
+       "text": "Freigaben per E-Mail erreichen die Produktion zu spät",
+       "loesung": "Ursachenhypothese"
+      },
+      {
+       "text": "Für August fehlen die Zeitstempel der Fertigmeldungen",
+       "loesung": "Datenlücke"
+      },
+      {
+       "text": "Die Veredelung ist im September überlastet",
+       "loesung": "Ursachenhypothese"
+      }
+     ],
+     "beruf": "ik"
+    }
+   ],
+   "cards": [
+    {
+     "id": "ik2024-lf13-k01-a1-m1",
+     "frage": "Wie grenzt du ein komplexes betriebliches Problem ein?",
+     "antwort": "Auftrag klären, Systemgrenze ziehen, Problemfrage prüfbar formulieren (Gegenstand, Zeitraum, Grenze, Ziel).",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K1 · Ein betriebliches Problem untersuchen",
+     "zu": "ik2024-lf13.html#k01",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf13-k01-a2-m1",
+     "frage": "Warum lohnt sich bei Prozessproblemen der Blick auf Schnittstellen?",
+     "antwort": "Ist-Prozess mit Zuständigkeiten aufnehmen — die Probleme stecken meist an den Schnittstellen.",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K1 · Ein betriebliches Problem untersuchen",
+     "zu": "ik2024-lf13.html#k01",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf13-k01-a3-m1",
+     "frage": "Wie unterscheidest du Symptom, Ursachenhypothese und Datenlücke?",
+     "antwort": "Symptom ≠ Ursache; Ursachen als Hypothesen mit Daten prüfen; Datenlücken benennen; Häufigkeit ist kein Beweis für alleinige Ursache.",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K1 · Ein betriebliches Problem untersuchen",
+     "zu": "ik2024-lf13.html#k01",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf13-k01-a4-m1",
+     "frage": "Was gehört zu den Zielen und Rahmenbedingungen einer Problemlösung?",
+     "antwort": "SMART-Ziel + Rahmenbedingungen + offen benannte Zielkonflikte = Grundlage für die Lösungssuche.",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K1 · Ein betriebliches Problem untersuchen",
+     "zu": "ik2024-lf13.html#k01",
+     "beruf": "ik"
+    }
+   ],
+   "tests": [
+    {
+     "id": "ik2024-lf13-k01-t1",
+     "frage": "Von 50 Aufträgen sind zehn verspätet. Bei sechs davon fehlt ein dokumentierter Freigabeschritt. Was ist sicher belegbar?",
+     "typ": "Rechnen",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K1 · Ein betriebliches Problem untersuchen",
+     "zu": "ik2024-lf13.html#k01",
+     "beruf": "ik",
+     "antwort": "20 % Verspätungsquote; bei 60 % der verspäteten Fälle fehlt dieser Schritt. Eine alleinige Ursache aller Verzögerungen ist damit nicht bewiesen."
+    },
+    {
+     "id": "ik2024-lf13-k01-t2",
+     "frage": "Formuliere eine prüfbare Problemfrage zu den Verspätungen.",
+     "typ": "Formulieren",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K1 · Ein betriebliches Problem untersuchen",
+     "zu": "ik2024-lf13.html#k01",
+     "beruf": "ik",
+     "antwort": "Zum Beispiel: An welcher Schnittstelle und unter welchen Bedingungen verlängert sich die Durchlaufzeit von Firmenaufträgen im dritten Quartal? Zeitraum, Prozessgrenze und Datenbedarf nennen."
+    },
+    {
+     "id": "ik2024-lf13-k01-t3",
+     "frage": "Warum werden Ursachen zunächst als Hypothesen formuliert?",
+     "typ": "Wissen",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K1 · Ein betriebliches Problem untersuchen",
+     "zu": "ik2024-lf13.html#k01",
+     "beruf": "ik",
+     "antwort": "Weil sie erst mit Daten geprüft werden müssen; eine Vermutung ist noch kein Beleg."
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "nummer": 2,
+   "titel": "Informationen sammeln und neue Lösungen entwickeln",
+   "minuten": 30,
+   "key": "ik2024-lf13.html#k02",
+   "summary": "<ul><li>Interne und externe Quellen nutzen, auch englische.</li><li>Quellen auf Herkunft, Aktualität und Belege prüfen.</li><li>Trends am konkreten Problem messen.</li><li>Kreativitätstechniken: erst sammeln, dann bewerten.</li><li>Ausschlusskriterien vor der Nutzwertanalyse prüfen.</li><li>Gewichtung, Skala und Kosten offenlegen.</li></ul>",
+   "tip": "Lege in jeder Nutzwertanalyse offen, wie gewichtet wurde und ob höhere Punkte besser sind. Prüfe vorher die Ausschlusskriterien — eine Variante, die das Budget sprengt, braucht keine Punkte.",
+   "parts": [
+    {
+     "title": "Recherche — auch in fremder Sprache",
+     "body": "<p><b>Ziel</b> · Du wählst interne und externe Quellen für eine betriebliche Problemlösung aus, recherchierst mit zweisprachigen Suchbegriffen und hältst Quelle, Datum und Kernaussage nachvollziehbar fest.</p><p>Wie lösen andere Unternehmen das Problem verzögerter Freigaben? Dazu gibt es Material, oft auf Englisch.</p><h4>Intern und extern, deutsch und englisch</h4><p>Die Recherche beginnt <strong>intern</strong>: Welche Daten hat MAKEL Studio selbst, wer im Betrieb kennt das Problem, gibt es frühere Lösungsversuche? Dann folgt die <strong>externe</strong> Recherche: Fachartikel, Branchenverbände, Anbieterinformationen, Erfahrungsberichte anderer Unternehmen. Viele Fachbeiträge zu Prozessverbesserung sind auf Englisch; deshalb werden Suchbegriffe in beiden Sprachen verwendet. Zu jeder Quelle werden Herkunft, Datum und Kernaussage in eigenen Worten festgehalten.</p><h4>Rechercheprotokoll</h4><div class=\"scroll\"><table><thead><tr><th>Quelle</th><th>Art</th><th>Datum</th><th>Kernaussage in eigenen Worten</th></tr></thead><tbody><tr><td>Auswertung von 50 Firmenaufträgen</td><td>intern, eigene Daten</td><td>3. Quartal 2026</td><td>60 % der verspäteten Aufträge ohne dokumentierte Freigabe</td></tr><tr><td>Gespräch mit Deniz Aydın</td><td>intern, Erfahrung</td><td>Oktober 2026</td><td>Produktion erfährt von E-Mail-Freigaben oft erst am nächsten Tag</td></tr><tr><td>Fachartikel „Reducing artwork approval delays\"</td><td>extern, englisch</td><td>2025</td><td>Freigabe-Links mit automatischer Statusmeldung verkürzen Wartezeiten</td></tr><tr><td>Informationsseite eines Softwareanbieters</td><td>extern, Werbung</td><td>2026</td><td>verspricht 50 % kürzere Durchlaufzeiten, ohne Angaben zur Bezugsgröße</td></tr><tr><td>Erfahrungsbericht einer Druckerei beim Branchenverband</td><td>extern</td><td>2024</td><td>feste Verantwortliche für Freigaben halbierte Rückfragen</td></tr></tbody></table></div><p>Die internen Quellen beschreiben das Problem genau, die externen liefern Lösungsansätze. Die Anbieterseite wird als Werbung gekennzeichnet und nicht als Beleg verwendet.</p><p>Das Protokoll macht die Recherche überprüfbar. Wer später fragt, woher eine Idee stammt, findet Quelle und Datum. Die Kernaussage in eigenen Worten zeigt, dass die Quelle verstanden wurde, und vermeidet, Texte ungeprüft zu übernehmen. Englische Quellen werden nicht Wort für Wort übersetzt, sondern sinngemäß zusammengefasst; Fachbegriffe wie „lead time\" oder „bottleneck\" werden einheitlich übersetzt.</p><details><summary>Grundlagen nachlesen: Methoden der Informationsgewinnung</summary><p>Neben Recherche in Texten gibt es Befragung, Beobachtung und Messung. Für Prozessprobleme ist die Beobachtung oft besonders ergiebig: Wer einen Auftrag einen Tag lang begleitet, sieht Wartezeiten, die in keiner Statistik auftauchen.</p></details><h4>Zum Weiterdenken</h4><p>Warum werden Suchbegriffe auch auf Englisch verwendet?</p><details><summary>Antwort anzeigen</summary><p>Weil viele Fachbeiträge zu Prozessverbesserung auf Englisch erscheinen.</p></details><p>Was wird zu jeder Quelle festgehalten?</p><details><summary>Antwort anzeigen</summary><p>Herkunft, Datum und die Kernaussage in eigenen Worten.</p></details><button class=\"smallLink\" data-do=\"same:0:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Deutsch</th><th>English</th></tr></thead><tbody><tr><td>Druckfreigabe</td><td>artwork approval</td></tr><tr><td>Durchlaufzeit</td><td>lead time / throughput time</td></tr><tr><td>Schnittstelle</td><td>interface / handover</td></tr><tr><td>Engpass</td><td>bottleneck</td></tr><tr><td>Lieferverzug</td><td>delivery delay</td></tr></tbody></table></div>"
+      ],
+      [
+       "merke",
+       0
+      ]
+     ],
+     "short": ""
+    },
+    {
+     "title": "Datenqualität und Trends",
+     "body": "<p><b>Ziel</b> · Du prüfst Informationen auf Herkunft, Aktualität, Belege und Bestätigung, erkennst Werbeaussagen ohne Bezugsgröße und beurteilst, ob ein Trend das konkrete Problem lösen kann.</p><p>Ein Softwareanbieter verspricht: „KI spart 50 Prozent.\" Klingt gut, sagt aber wenig.</p><h4>Wer, wann, belegt, bestätigt</h4><p>Nicht jede Information ist gleich verlässlich. Vier Fragen helfen bei der Prüfung: <strong>Wer</strong> hat die Information veröffentlicht, und welches Interesse hat die Person? <strong>Wann</strong> wurde sie veröffentlicht, ist sie noch aktuell? Ist sie <strong>belegt</strong>, etwa mit Daten und Methode? Wird sie von anderen, unabhängigen Quellen <strong>bestätigt</strong>? Neue <strong>Trends</strong> wie künstliche Intelligenz werden daran gemessen, ob sie das konkrete Problem lösen, nicht daran, wie neu sie sind.</p><h4>Drei Informationen geprüft</h4><div class=\"scroll\"><table><thead><tr><th>Information</th><th>Wer?</th><th>Belegt?</th><th>Bestätigt?</th><th>Bewertung</th></tr></thead><tbody><tr><td>„KI spart 50 Prozent\"</td><td>Softwareanbieter, Verkaufsinteresse</td><td>nein, keine Bezugsgröße</td><td>nein</td><td>Werbeaussage, kein Beleg</td></tr><tr><td>Freigabe-Links verkürzen Wartezeiten</td><td>Fachartikel 2025, Methode beschrieben</td><td>ja, Fallstudie mit drei Betrieben</td><td>teilweise durch Verbandsbericht</td><td>brauchbarer Hinweis</td></tr><tr><td>Verantwortliche für Freigaben halbieren Rückfragen</td><td>Druckerei, eigener Bericht</td><td>eigene Zahlen</td><td>nicht unabhängig</td><td>Hinweis, auf MAKEL übertragen prüfen</td></tr></tbody></table></div><p>Die Werbeaussage wird nicht verwendet. Die beiden anderen Informationen liefern Ansätze, die bei MAKEL Studio getestet werden können.</p><p>Ein Trend ist nur dann relevant, wenn er zum Problem passt. Die Analyse hat gezeigt, dass Freigaben zu spät im System ankommen. Eine KI-Lösung, die Druckmotive automatisch erstellt, würde daran nichts ändern. Eine einfache Freigabefunktion mit Statusmeldung dagegen setzt genau an der Ursache an, auch wenn sie weniger modern klingt. Vor dem Einsatz neuer Technik fragt MAKEL Studio außerdem nach Kosten, Einarbeitung und Datenschutz.</p><details><summary>Sonderfall verstehen: Datenschutz bei neuen Werkzeugen</summary><p>Werden Druckdateien oder Kundendaten in ein externes Werkzeug hochgeladen, verarbeitet ein Dienstleister personenbezogene Daten. Dafür braucht es in der Regel einen Vertrag zur Auftragsverarbeitung und eine Prüfung, wo die Daten gespeichert werden.</p></details><h4>Zum Weiterdenken</h4><p>Welche vier Fragen helfen bei der Prüfung einer Information?</p><details><summary>Antwort anzeigen</summary><p>Wer hat sie veröffentlicht, wann, ist sie belegt und wird sie unabhängig bestätigt?</p></details><p>Woran wird ein neuer Trend gemessen?</p><details><summary>Antwort anzeigen</summary><p>Daran, ob er das konkrete Problem löst, nicht daran, wie neu er ist.</p></details>",
+     "blocks": [
+      [
+       "check",
+       0
+      ],
+      [
+       "merke",
+       1
+      ]
+     ],
+     "short": ""
+    },
+    {
+     "title": "Kreative Lösungsvarianten",
+     "body": "<p><b>Ziel</b> · Du entwickelst mit Kreativitätstechniken mehrere Lösungsvarianten für das Freigabeproblem, trennst Ideensammlung und Bewertung und kombinierst Teillösungen mit einem morphologischen Kasten zu Gesamtlösungen.</p><p>Die Ursachen sind bekannt, die Recherche hat Ansätze geliefert. Jetzt soll das Team nicht bei der ersten Idee stehen bleiben.</p><h4>Erst sammeln, dann bewerten</h4><p>Kreativitätstechniken helfen, viele und unterschiedliche Ideen zu finden. Beim <strong>Brainstorming</strong> nennen alle spontan Ideen; Kritik ist verboten. Beim <strong>Brainwriting 6-3-5</strong> schreiben sechs Personen je drei Ideen und geben das Blatt weiter, sodass Ideen weiterentwickelt werden. Eine <strong>Mindmap</strong> ordnet Gedanken um ein zentrales Problem. Der <strong>morphologische Kasten</strong> zerlegt das Problem in Teilprobleme und kombiniert für jedes Teilproblem eine Lösung zu Gesamtlösungen. Allen gemeinsam ist die Regel: erst sammeln, dann bewerten.</p><h4>Morphologischer Kasten für das Freigabeproblem</h4><div class=\"scroll\"><table><thead><tr><th>Teilproblem</th><th>Lösung 1</th><th>Lösung 2</th><th>Lösung 3</th></tr></thead><tbody><tr><td>Wie gibt der Kunde frei?</td><td>Antwort per E-Mail</td><td>Freigabe-Link mit Klick</td><td>Unterschrift auf PDF</td></tr><tr><td>Wie kommt die Freigabe ins System?</td><td>Vertrieb trägt sie manuell ein</td><td>Link setzt Status automatisch</td><td>Produktion fragt täglich nach</td></tr><tr><td>Wer ist verantwortlich?</td><td>jeweilige Vertriebsperson</td><td>feste Freigabeverantwortliche</td><td>Produktion</td></tr><tr><td>Wie werden Verzögerungen erkannt?</td><td>gar nicht</td><td>Erinnerung nach 24 Stunden</td><td>tägliche Liste offener Freigaben</td></tr></tbody></table></div><p>Aus dem Kasten entstehen mehrere Gesamtlösungen, etwa Variante A „Freigabe-Link mit automatischem Status und Erinnerung\" oder Variante B „E-Mail bleibt, aber feste Verantwortliche trägt täglich ein und prüft die Liste offener Freigaben\".</p><p>Der morphologische Kasten verhindert, dass das Team nur eine Lösung im Kopf hat. Er zeigt, dass es nicht nur um Technik geht, sondern auch um Verantwortung und Kontrolle. Variante A setzt auf Technik, Variante B auf Organisation; denkbar ist auch eine Kombination. In dieser Phase wird bewusst noch nicht bewertet, auch wenn manche Kombination auf den ersten Blick ungewöhnlich wirkt. Die Bewertung folgt im nächsten Schritt nach festgelegten Kriterien.</p><details><summary>Fälle vergleichen: Brainstorming und Brainwriting</summary><p>Beim Brainstorming kommen schnell viele Ideen, aber laute Teammitglieder dominieren leicht. Beim Brainwriting schreibt jede Person für sich; auch ruhigere Kolleginnen und Kollegen bringen ihre Ideen ein. Für ein gemischtes Team wie bei MAKEL Studio kann Brainwriting deshalb ergiebiger sein.</p></details><h4>Zum Weiterdenken</h4><p>Was ist die gemeinsame Grundregel der Kreativitätstechniken?</p><details><summary>Antwort anzeigen</summary><p>Erst Ideen sammeln, dann bewerten.</p></details><p>Wie funktioniert ein morphologischer Kasten?</p><details><summary>Antwort anzeigen</summary><p>Das Problem wird in Teilprobleme zerlegt, für jedes werden Lösungen gesammelt und zu Gesamtlösungen kombiniert.</p></details>",
+     "blocks": [
+      [
+       "grafik",
+       {
+        "typ": "grafik",
+        "variante": "stufen",
+        "kopf": "Kreativitätstechniken",
+        "titel": "Vier Wege zu Ideen",
+        "lead": "Klick dich durch die Methoden.",
+        "stufen": [
+         {
+          "name": "Brainstorming",
+          "text": "Alle nennen spontan Ideen, eine Person notiert. Regel: keine Kritik, Menge vor Qualität, Ideen anderer aufgreifen."
+         },
+         {
+          "name": "Brainwriting 6-3-5",
+          "text": "Sechs Personen schreiben je drei Ideen in fünf Minuten und geben das Blatt weiter. Gut für ruhigere Teammitglieder."
+         },
+         {
+          "name": "Mindmap",
+          "text": "Das Problem steht in der Mitte, Ursachen und Ideen verzweigen sich. Ordnet Gedanken und zeigt Zusammenhänge."
+         },
+         {
+          "name": "Morphologischer Kasten",
+          "text": "Teilprobleme in Zeilen, Lösungen in Spalten. Durch Kombination entstehen neue Gesamtlösungen."
+         }
+        ]
+       }
+      ],
+      [
+       "merke",
+       2
+      ]
+     ],
+     "short": ""
+    },
+    {
+     "title": "Bewertung und Auswahl",
+     "body": "<p><b>Ziel</b> · Du prüfst Lösungsvarianten zuerst auf Ausschlusskriterien, bewertest die verbleibenden mit einer Nutzwertanalyse mit offengelegter Gewichtung und Skala und prüfst die Wirtschaftlichkeit gesondert.</p><p>Zwei Varianten stehen zur Wahl: ein digitaler Freigabe-Link und eine organisatorische Lösung mit fester Verantwortung. Welche passt besser?</p><h4>Ausschluss vor Bewertung</h4><p>Zuerst werden die <strong>Ausschlusskriterien</strong> geprüft: Bedingungen, die eine Lösung unbedingt erfüllen muss, etwa das Budget von 3.000 € oder die Grenze für den Lagerbestand. Eine Variante, die ein Ausschlusskriterium verfehlt, scheidet aus. Die übrigen werden mit der <button class=\"term\" data-info=\"Verfahren für den qualitativen Angebotsvergleich. Kriterien wie Qualität, Liefertreue oder Service werden gewichtet, jedes Angebot bekommt Punkte, und Punkte mal Gewichtung ergibt den Nutzwert.\">Nutzwertanalyse</button> bewertet: Kriterien gewichten, nach einheitlicher Skala bewerten, gewichtet addieren. Gewichtung und Skala werden offengelegt. Die <strong>Wirtschaftlichkeit</strong> wird gesondert geprüft, weil ein hoher Nutzwert noch nichts über Kosten und Nutzen in Euro sagt.</p><h4>Ausschluss, Bewertung, Wirtschaftlichkeit</h4><div class=\"scroll\"><table><thead><tr><th>Prüfschritt</th><th>Variante A digital</th><th>Variante B Verantwortung</th><th>Variante C neue Software</th></tr></thead><tbody><tr><td>Ausschluss: Budget höchstens 3.000 €</td><td>2.400 € Einrichtung, erfüllt</td><td>0 € Investition, erfüllt</td><td>18.000 €, scheidet aus</td></tr><tr><td>Ausschluss: Datenschutz geklärt</td><td>Auftragsverarbeitung nötig, lösbar</td><td>erfüllt</td><td>—</td></tr><tr><td>Nutzwert (Zuverlässigkeit 50 %, Aufwandseignung 50 %)</td><td>3,0</td><td>3,5</td><td>—</td></tr><tr><td>laufende Kosten pro Jahr</td><td>600 € Lizenz</td><td>ca. 2 Stunden pro Woche, rund 2.900 € Arbeitszeit</td><td>—</td></tr><tr><td>erwartete Wirkung</td><td>Wartezeit Freigabe von 2,5 auf 0,5 Tage</td><td>Wartezeit von 2,5 auf 1,0 Tag</td><td>—</td></tr></tbody></table></div><p>Variante C scheidet am Budget aus. B liegt im Nutzwert vorn und kommt ohne Investition aus, A wirkt stärker und kostet laufend weniger. Eine Kombination aus fester Verantwortung jetzt und Freigabe-Link in einem zweiten Schritt ist eine begründete Empfehlung.</p><p>Die Bewertung zeigt, warum die Wirtschaftlichkeit gesondert betrachtet wird. Variante B gewinnt im Nutzwert, weil sie leichter umzusetzen ist. Über ein Jahr kostet sie aber mehr Arbeitszeit als Variante A an Lizenz, und sie verkürzt die Wartezeit weniger. Die Empfehlung nutzt beide Stärken: B lässt sich sofort umsetzen und bringt schnell Wirkung, A wird nach Klärung des Datenschutzes eingeführt. So wird aus der Bewertung eine Entscheidung, die Kosten, Wirkung und Umsetzbarkeit berücksichtigt.</p><details><summary>Grundlagen nachlesen: Gewichte begründen</summary><p>Die Gewichte einer Nutzwertanalyse sind Entscheidungen. Werden Zuverlässigkeit und Aufwandseignung gleich gewichtet, ist das eine Aussage über die Prioritäten. Wer die Gewichte offenlegt und begründet, macht die Bewertung für andere nachvollziehbar und angreifbar, und genau das ist gewollt.</p></details><h4>Zum Weiterdenken</h4><p>Warum werden Ausschlusskriterien vor der Nutzwertanalyse geprüft?</p><details><summary>Antwort anzeigen</summary><p>Damit Varianten, die eine zwingende Bedingung verfehlen, gar nicht erst bewertet werden.</p></details><p>Warum wird die Wirtschaftlichkeit gesondert geprüft?</p><details><summary>Antwort anzeigen</summary><p>Weil ein hoher Nutzwert nichts über Kosten und Nutzen in Euro aussagt.</p></details><button class=\"smallLink\" data-do=\"same:3:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Kriterium</th><th>Gewicht</th><th>A digital</th><th>B Verantwortung</th></tr></thead><tbody><tr><td>Zuverlässigkeit</td><td>50 %</td><td>4</td><td>3</td></tr><tr><td>Aufwandseignung</td><td>50 %</td><td>2</td><td>4</td></tr><tr><td>Nutzwert</td><td></td><td>3,0</td><td>3,5</td></tr><tr><td colspan=\"4\">A: 0,5 × 4 + 0,5 × 2 = 3,0. B: 0,5 × 3 + 0,5 × 4 = 3,5. Skala 1–5, höher ist besser.</td></tr></tbody></table></div>"
+      ],
+      [
+       "zuordnen",
+       1
+      ],
+      [
+       "merke",
+       3
+      ]
+     ],
+     "short": "<p>Die <button class=\"term\" data-info=\"Verfahren für den qualitativen Angebotsvergleich. Kriterien wie Qualität, Liefertreue oder Service werden gewichtet, jedes Angebot bekommt Punkte, und Punkte mal Gewichtung ergibt den Nutzwert.\">Nutzwertanalyse</button> macht die Auswahl nachvollziehbar.</p>"
+    }
+   ],
+   "intro": "Geeignete Quellen auch in fremder Sprache nutzen, Datenqualität und Trends kritisch prüfen, Lösungsvarianten kreativ entwickeln und transparent bewerten.",
+   "quiz": [
+    {
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K2 · Informationen sammeln und neue Lösungen entwickeln",
+     "zu": "ik2024-lf13.html#k02",
+     "art": "check",
+     "id": "ik2024-lf13-k02-a2-c1",
+     "frage": "Ein Anbieter verspricht: „KI spart 50 Prozent.“ Was ist die beste Reaktion?",
+     "optionen": [
+      {
+       "id": "ik2024-lf13-k02-a2-c1-oe0a4fae704a4",
+       "text": "Übernehmen — die Zahl ist eindrucksvoll",
+       "richtig": false,
+       "echo": "Eine Werbeaussage ist kein Beleg. Ohne Bezugsgröße lässt sich nichts vergleichen."
+      },
+      {
+       "id": "ik2024-lf13-k02-a2-c1-o366d86278cad",
+       "text": "Nach Bezugsgröße, Vergleich, Testbedingungen, Kosten und Datenschutz fragen",
+       "richtig": true,
+       "echo": "Richtig: Erst mit diesen Angaben lässt sich prüfen, ob die Lösung zum Problem passt."
+      },
+      {
+       "id": "ik2024-lf13-k02-a2-c1-o7efb8c1c8c2b",
+       "text": "Grundsätzlich ablehnen, KI ist unzuverlässig",
+       "richtig": false,
+       "echo": "Pauschale Ablehnung ist genauso unbegründet wie pauschale Zustimmung."
+      }
+     ],
+     "beruf": "ik"
+    },
+    {
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K2 · Informationen sammeln und neue Lösungen entwickeln",
+     "zu": "ik2024-lf13.html#k02",
+     "art": "zuordnen",
+     "id": "ik2024-lf13-k02-a4-z1",
+     "frage": "Ausschlusskriterium oder Bewertungskriterium?",
+     "kategorien": [
+      "Ausschlusskriterium",
+      "Bewertungskriterium"
+     ],
+     "aufgaben": [
+      {
+       "text": "Budget höchstens 3.000 €",
+       "loesung": "Ausschlusskriterium"
+      },
+      {
+       "text": "Akzeptanz im Team",
+       "loesung": "Bewertungskriterium"
+      },
+      {
+       "text": "Lagerbestand steigt höchstens um 5 %",
+       "loesung": "Ausschlusskriterium"
+      },
+      {
+       "text": "Zuverlässigkeit der Freigabe",
+       "loesung": "Bewertungskriterium"
+      }
+     ],
+     "beruf": "ik"
+    }
+   ],
+   "cards": [
+    {
+     "id": "ik2024-lf13-k02-a1-m1",
+     "frage": "Wie gehst du bei der Recherche für eine betriebliche Problemlösung vor?",
+     "antwort": "Intern und extern recherchieren, Suchbegriffe zweisprachig, Quelle mit Datum notieren, Kern in eigenen Worten festhalten.",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K2 · Informationen sammeln und neue Lösungen entwickeln",
+     "zu": "ik2024-lf13.html#k02",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf13-k02-a2-m1",
+     "frage": "Wie prüfst du die Qualität einer Information, und wie ordnest du neue Trends ein?",
+     "antwort": "Quellen prüfen: Wer? Wann? Belegt? Bestätigt? — Trends nur dann, wenn sie das konkrete Problem lösen.",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K2 · Informationen sammeln und neue Lösungen entwickeln",
+     "zu": "ik2024-lf13.html#k02",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf13-k02-a3-m1",
+     "frage": "Welche Kreativitätstechniken kennst du, und was ist ihre gemeinsame Grundregel?",
+     "antwort": "Erst sammeln, dann bewerten: Brainstorming, Brainwriting 6-3-5, Mindmap, morphologischer Kasten.",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K2 · Informationen sammeln und neue Lösungen entwickeln",
+     "zu": "ik2024-lf13.html#k02",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf13-k02-a4-m1",
+     "frage": "Wie bewertest du Lösungsvarianten transparent?",
+     "antwort": "Ausschlusskriterien zuerst, dann gewichtete Bewertung mit offener Gewichtung und Skala — Wirtschaftlichkeit gesondert prüfen.",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K2 · Informationen sammeln und neue Lösungen entwickeln",
+     "zu": "ik2024-lf13.html#k02",
+     "beruf": "ik"
+    }
+   ],
+   "tests": [
+    {
+     "id": "ik2024-lf13-k02-t1",
+     "frage": "Zuverlässigkeit 50 %, Aufwandseignung 50 %. A erhält 4/2, B 3/4 Punkte (höher = besser). Ergebnis?",
+     "typ": "Rechnen",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K2 · Informationen sammeln und neue Lösungen entwickeln",
+     "zu": "ik2024-lf13.html#k02",
+     "beruf": "ik",
+     "antwort": "A: 3,0; B: 3,5 Punkte. Gewichtung und Skalenrichtung offenlegen; wirtschaftliche Machbarkeit gesondert prüfen."
+    },
+    {
+     "id": "ik2024-lf13-k02-t2",
+     "frage": "Welche Informationen fehlen bei einem Anbietertext, der nur „KI spart 50 Prozent“ verspricht?",
+     "typ": "Prüfen",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K2 · Informationen sammeln und neue Lösungen entwickeln",
+     "zu": "ik2024-lf13.html#k02",
+     "beruf": "ik",
+     "antwort": "Bezugsgröße, Testbedingungen, Vergleich, Datenbasis, Kosten und Datenschutzanforderungen. Die Werbeaussage ist kein Beleg."
+    },
+    {
+     "id": "ik2024-lf13-k02-t3",
+     "frage": "Was ist die Grundregel des Brainstormings?",
+     "typ": "Wissen",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K2 · Informationen sammeln und neue Lösungen entwickeln",
+     "zu": "ik2024-lf13.html#k02",
+     "beruf": "ik",
+     "antwort": "Ideen ohne Kritik sammeln; bewertet wird erst danach."
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "nummer": 3,
+   "titel": "Die Lösung planen und umsetzen",
+   "minuten": 30,
+   "key": "ik2024-lf13.html#k03",
+   "summary": "<ul><li>Umsetzungsauftrag mit Ziel, Verantwortung und Entscheidungsweg.</li><li>Arbeitspakete mit Abhängigkeiten planen.</li><li>Kritischer Pfad bestimmt die Mindestdauer.</li><li>Risiken früh mit Gegenmaßnahmen versehen.</li><li>Pilot mit vorher festgelegten Regeln und Rückfallweg.</li><li>Abweichungen analysieren, bewerten, dokumentieren.</li></ul>",
+   "tip": "Bei Terminaufgaben zuerst alle Abhängigkeiten aufschreiben, dann den längsten Weg suchen. Puffer gibt es nur abseits des kritischen Pfads.",
+   "parts": [
+    {
+     "title": "Lösungsauftrag und Ziele",
+     "body": "<p><b>Ziel</b> · Du übersetzt die gewählte Lösung in einen Umsetzungsauftrag mit messbarem Ziel, Verantwortung, Entscheidungsweg und Ressourcen und prüfst ihn auf Vollständigkeit.</p><p>Die Entscheidung ist gefallen: Zuerst wird die organisatorische Lösung umgesetzt. Ohne klaren Auftrag bleibt sie eine gute Idee.</p><h4>Vom Beschluss zum Auftrag</h4><p>Eine Lösung wird erst wirksam, wenn sie umgesetzt wird. Der <strong>Umsetzungsauftrag</strong> hält fest, was genau eingeführt wird, welches <strong>messbare Ziel</strong> erreicht werden soll, wer <strong>verantwortlich</strong> ist, wer bei Konflikten <strong>entscheidet</strong> und welche <strong>Ressourcen</strong> zur Verfügung stehen. Bei MAKEL Studio ist die erste Stufe ein Pflichtfeld im Warenwirtschaftssystem: Ohne eingetragenes Freigabedatum kann ein Firmenauftrag nicht zur Produktion freigegeben werden. Damit wird die Verantwortung für die Freigabe sichtbar, ohne neue Software zu kaufen.</p><h4>Den Auftrag auf Vollständigkeit prüfen</h4><div class=\"scroll\"><table><thead><tr><th>Prüffrage</th><th>Antwort im Auftrag</th><th>vollständig?</th></tr></thead><tbody><tr><td>Was wird eingeführt?</td><td>Pflichtfeld „Kundenfreigabe erteilt am\", Sperre für Produktionsstart</td><td>ja</td></tr><tr><td>Woran wird Erfolg gemessen?</td><td>Verspätungsquote der Pilotaufträge höchstens 10 %</td><td>ja</td></tr><tr><td>Wer setzt um?</td><td>Marlene Voß für den Vertrieb, IT-Dienstleisterin für die Einrichtung</td><td>ja</td></tr><tr><td>Wer entscheidet bei Konflikten?</td><td>Tobias Renner</td><td>ja</td></tr><tr><td>Welche Mittel gibt es?</td><td>500 €, drei Tage IT-Dienstleisterin</td><td>ja</td></tr><tr><td>Was gehört nicht dazu?</td><td>Freigabe-Link, Änderungen am Onlineshop</td><td>ergänzt</td></tr><tr><td>Bis wann?</td><td>Pilot abgeschlossen bis Ende Januar</td><td>ergänzt</td></tr></tbody></table></div><p>Zwei Punkte fehlten im ersten Entwurf: die Abgrenzung und der Termin. Erst mit ihnen ist der Auftrag vollständig.</p><p>Ein unvollständiger Auftrag führt zu Missverständnissen. Fehlt die Abgrenzung, beginnt die IT-Dienstleisterin vielleicht schon mit dem Freigabe-Link, der erst später kommen soll. Fehlt der Termin, zieht sich die Umsetzung. Fehlt der Entscheidungsweg, bleibt ein Konflikt zwischen Vertrieb und Produktion ungelöst liegen. Deshalb wird der Auftrag schriftlich festgehalten und von allen Beteiligten bestätigt.</p><details><summary>Grundlagen nachlesen: Kleine Schritte statt großer Wurf</summary><p>Eine Lösung in Stufen einzuführen, verringert das Risiko. Das Pflichtfeld ist schnell eingerichtet und zeigt früh, ob die Verantwortung für Freigaben funktioniert. Der Freigabe-Link folgt, wenn der Datenschutz geklärt ist. So lernt MAKEL Studio aus jeder Stufe für die nächste.</p></details><h4>Zum Weiterdenken</h4><p>Was gehört in einen Umsetzungsauftrag?</p><details><summary>Antwort anzeigen</summary><p>Lösung, messbares Ziel, Verantwortung, Entscheidungsweg, Ressourcen, Abgrenzung und Termin.</p></details><p>Warum wird festgelegt, wer bei Konflikten entscheidet?</p><details><summary>Antwort anzeigen</summary><p>Damit Streitfragen zwischen Abteilungen nicht liegen bleiben und die Umsetzung blockieren.</p></details><button class=\"smallLink\" data-do=\"same:0:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Baustein</th><th>Umsetzung bei MAKEL</th></tr></thead><tbody><tr><td>Lösung</td><td>Pflichtfeld „Kundenfreigabe erteilt am“, ohne Eintrag kein Produktionsstart</td></tr><tr><td>Ziel</td><td>Verspätungsquote der Pilotaufträge ≤ 10 %</td></tr><tr><td>Verantwortlich</td><td>Marlene Voss</td></tr><tr><td>Entscheidung bei Konflikten</td><td>Tobias Renner</td></tr><tr><td>Ressourcen</td><td>Budget 500 €, IT-Dienstleisterin 3 Tage</td></tr></tbody></table></div>"
+      ],
+      [
+       "merke",
+       0
+      ]
+     ],
+     "short": ""
+    },
+    {
+     "title": "Projektplan und Zuständigkeiten",
+     "body": "<p><b>Ziel</b> · Du planst die Umsetzung in Arbeitspaketen mit Ergebnis, Dauer, Verantwortung und Abhängigkeiten, bestimmst den kritischen Pfad und ordnest Risiken Gegenmaßnahmen zu.</p><p>Das Pflichtfeld muss konzipiert, eingerichtet, erklärt und erprobt werden. Was hängt wovon ab?</p><h4>Pakete, Pfad und Risiken</h4><p>Die Umsetzung wird in <strong>Arbeitspakete</strong> zerlegt. Jedes Paket hat ein Ergebnis, eine Dauer, eine verantwortliche Person und gegebenenfalls Voraussetzungen. Aus den Abhängigkeiten ergibt sich der <strong>kritische Pfad</strong>: die längste Kette, die die Mindestdauer des Projekts bestimmt. Pakete außerhalb haben Puffer. Zusätzlich werden <strong>Risiken</strong> gesammelt, nach Eintrittswahrscheinlichkeit und Auswirkung bewertet und mit Gegenmaßnahmen versehen.</p><h4>Risiken und Gegenmaßnahmen</h4><div class=\"scroll\"><table><thead><tr><th>Risiko</th><th>Wahrscheinlichkeit</th><th>Auswirkung</th><th>Gegenmaßnahme</th></tr></thead><tbody><tr><td>IT-Dienstleisterin hat erst eine Woche später Zeit</td><td>mittel</td><td>Pilot verschiebt sich, kritischer Pfad</td><td>Termin früh fest buchen</td></tr><tr><td>Vertrieb umgeht das Pflichtfeld mit Platzhalterdatum</td><td>mittel</td><td>Ziel wird verfehlt, Daten falsch</td><td>Schulung, Stichprobenprüfung durch Marlene Voß</td></tr><tr><td>eiliger Großauftrag ohne schriftliche Freigabe</td><td>gering</td><td>Produktion blockiert</td><td>Ausnahmeregel: Tobias Renner gibt im Einzelfall frei, Vermerk im System</td></tr><tr><td>Kunden verstehen nicht, warum Freigabe nötig ist</td><td>gering</td><td>Rückfragen, Verzögerung</td><td>Hinweis im Angebot und in der Auftragsbestätigung</td></tr></tbody></table></div><p>Die Risiken sind beherrschbar, wenn die Gegenmaßnahmen von Anfang an eingeplant werden. Das größte Risiko liegt auf dem kritischen Pfad bei der IT-Einrichtung.</p><p>Der kritische Pfad zeigt, wo Verzögerungen das Projekt verschieben. Dauert die Einrichtung im System einen Tag länger, verschiebt sich der Pilot. Dauert die Kurzanleitung einen Tag länger, passiert nichts, weil sie zwei Tage Puffer hat. Deshalb wird die IT-Dienstleisterin früh gebucht, während die Kurzanleitung flexibel geschrieben werden kann. Die Ausnahmeregel für Eilaufträge ist wichtig, damit das Pflichtfeld nicht zur Blockade wird.</p><details><summary>Fälle vergleichen: Risiko und Problem</summary><p>Ein Risiko ist etwas, das eintreten könnte; ein Problem ist bereits eingetreten. Risikomanagement versucht, Risiken vorher zu erkennen und zu begrenzen. Ist ein Risiko eingetreten, wird es wie eine Abweichung bearbeitet.</p></details><h4>Zum Weiterdenken</h4><p>Was bestimmt der kritische Pfad?</p><details><summary>Antwort anzeigen</summary><p>Die Mindestdauer des Projekts, weil er die längste Kette abhängiger Pakete ist.</p></details><p>Warum braucht das Pflichtfeld eine Ausnahmeregel?</p><details><summary>Antwort anzeigen</summary><p>Damit eilige Aufträge nicht blockiert werden, wenn eine Freigabe im Einzelfall anders vorliegt.</p></details>",
+     "blocks": [
+      [
+       "grafik",
+       {
+        "typ": "grafik",
+        "variante": "balkenplan",
+        "kopf": "Der Terminplan",
+        "titel": "Vom Konzept bis zum Piloten",
+        "lead": "Vorgang anklicken und verzögern. Manche verschieben das Ende, andere nicht.",
+        "einheit": "Tage",
+        "einheit_eins": "Tag",
+        "plan": 12,
+        "vorgaenge": [
+         {
+          "id": "konzept",
+          "name": "Pflichtfeld konzipieren",
+          "dauer": 2,
+          "nach": []
+         },
+         {
+          "id": "einrichten",
+          "name": "Feld im System einrichten",
+          "dauer": 3,
+          "nach": [
+           "konzept"
+          ]
+         },
+         {
+          "id": "anleitung",
+          "name": "Kurzanleitung schreiben",
+          "dauer": 2,
+          "nach": [
+           "konzept"
+          ]
+         },
+         {
+          "id": "schulung",
+          "name": "Vertrieb schulen",
+          "dauer": 1,
+          "nach": [
+           "einrichten"
+          ]
+         },
+         {
+          "id": "pilot",
+          "name": "Pilot mit 30 Aufträgen",
+          "dauer": 5,
+          "nach": [
+           "schulung",
+           "anleitung"
+          ]
+         }
+        ],
+        "regel": "Der kritische Pfad läuft über Konzept, Einrichtung, Schulung und Pilot: elf Tage. Die Kurzanleitung hat zwei Tage Puffer."
+       }
+      ],
+      [
+       "merke",
+       1
+      ]
+     ],
+     "short": ""
+    },
+    {
+     "title": "Pilot und Umsetzung",
+     "body": "<p><b>Ziel</b> · Du führst einen Piloten mit vorher festgelegten Messgrößen, Grenzwerten, Entscheidern und Rückfallweg durch, dokumentierst Beobachtungen und entscheidest auf dieser Grundlage über die Einführung.</p><p>Das Pflichtfeld soll zuerst bei 30 Firmenaufträgen erprobt werden, bevor es für alle gilt.</p><h4>Begrenzt erproben, vorher Regeln festlegen</h4><p>Ein <strong>Pilot</strong> erprobt eine Lösung in begrenztem Umfang, bevor sie für alle eingeführt wird. Damit das Ergebnis aussagekräftig ist, werden vorher festgelegt: die <strong>Messgrößen</strong>, etwa Verspätungsquote und Wartezeit bis zur Einplanung; die <strong>Grenzwerte</strong>, ab denen der Pilot als erfolgreich gilt oder abgebrochen wird; wer <strong>entscheidet</strong>; und der <strong>Rückfallweg</strong>, falls etwas schiefgeht. Während des Piloten werden Beobachtungen dokumentiert, auch solche, die nicht in den Kennzahlen stehen.</p><h4>Pilotregeln und Ergebnis</h4><div class=\"scroll\"><table><thead><tr><th>Festlegung vorab</th><th>Wert</th><th>Ergebnis nach 30 Aufträgen</th></tr></thead><tbody><tr><td>Verspätungsquote Ziel</td><td>höchstens 10 %</td><td>3 von 30 = 10 %</td></tr><tr><td>Wartezeit Freigabe bis Einplanung</td><td>höchstens 1 Tag</td><td>durchschnittlich 0,8 Tage</td></tr><tr><td>Abbruchgrenze</td><td>mehr als 3 blockierte Eilaufträge</td><td>1 Eilauftrag, über Ausnahmeregel gelöst</td></tr><tr><td>Entscheider</td><td>Tobias Renner</td><td>Einführung für alle Firmenaufträge freigegeben</td></tr><tr><td>Rückfallweg</td><td>Pflichtfeld deaktivieren, bisheriger Ablauf</td><td>nicht nötig</td></tr><tr><td>Beobachtung</td><td>—</td><td>zwei Vertriebskräfte trugen zunächst Platzhalterdaten ein, nach Hinweis korrigiert</td></tr></tbody></table></div><p>Der Pilot hat die Ziele knapp erreicht, ohne die Abbruchgrenze zu berühren. Die Beobachtung zu Platzhalterdaten zeigt, wo die Stichprobenprüfung weiter nötig ist.</p><p>Die vorher festgelegten Regeln machen die Entscheidung einfach und fair. Niemand kann das Ergebnis im Nachhinein schönreden oder schlechtreden, weil die Maßstäbe feststanden. Gleichzeitig zeigt die Beobachtung zu den Platzhalterdaten, dass Kennzahlen nicht alles erfassen: Ohne die Stichprobe von Marlene Voß wäre aufgefallen, dass das Feld ausgefüllt war, aber nicht, dass die Daten falsch waren. Bei der Einführung für alle wird die Stichprobe deshalb beibehalten.</p><details><summary>Grundlagen nachlesen: Vergleichbarkeit des Piloten</summary><p>Ein Pilot ist nur dann aussagekräftig, wenn die Pilotaufträge mit den bisherigen vergleichbar sind. Werden nur einfache Aufträge ausgewählt, sieht das Ergebnis besser aus, als es im Alltag wäre. Deshalb werden die 30 Aufträge nacheinander so genommen, wie sie hereinkommen.</p></details><h4>Zum Weiterdenken</h4><p>Was wird vor einem Pilotversuch festgelegt?</p><details><summary>Antwort anzeigen</summary><p>Messgrößen, Grenzwerte, Entscheider und ein Rückfallweg.</p></details><p>Warum werden auch Beobachtungen dokumentiert, die nicht in den Kennzahlen stehen?</p><details><summary>Antwort anzeigen</summary><p>Weil Kennzahlen nicht alles erfassen, etwa ob eingetragene Daten richtig sind.</p></details>",
+     "blocks": [
+      [
+       "check",
+       0
+      ],
+      [
+       "merke",
+       2
+      ]
+     ],
+     "short": ""
+    },
+    {
+     "title": "Kontrolle und Anpassung",
+     "body": "<p><b>Ziel</b> · Du bearbeitest Abweichungen im Projekt methodisch von Soll-Ist-Vergleich über Ursache und Auswirkung bis zu Maßnahme oder Eskalation und verankerst die Lösung mit dem PDCA-Zyklus als dauerhafte Verbesserung.</p><p>Während der Umsetzung läuft nicht alles nach Plan. Die Einrichtung im System dauert länger als geplant.</p><h4>Abweichung erkennen und bearbeiten</h4><p>Eine Abweichung wird in festen Schritten bearbeitet. Der <strong>Soll-Ist-Vergleich</strong> zeigt, wo das Projekt vom Plan abweicht. Dann wird die <strong>Ursache</strong> geklärt und die <strong>Auswirkung</strong> bewertet: Liegt das Paket auf dem kritischen Pfad, verschiebt sich das Projektende? Daraus folgt eine <strong>Maßnahme</strong> oder, wenn die eigenen Befugnisse nicht reichen, eine <strong>Eskalation</strong> an die entscheidende Person. Alles wird <strong>dokumentiert</strong>. Nach dem Projekt sorgt der <strong>PDCA-Zyklus</strong> aus Planen, Umsetzen, Prüfen und Handeln dafür, dass die Verbesserung dauerhaft bleibt und weiterentwickelt wird.</p><h4>Eine Abweichung bearbeitet</h4><div class=\"scroll\"><table><thead><tr><th>Schritt</th><th>Inhalt</th></tr></thead><tbody><tr><td>Soll-Ist</td><td>Einrichtung im System: Soll 3 Tage, Ist 4 Tage</td></tr><tr><td>Ursache</td><td>Sperrlogik musste mit der bestehenden Auftragsfreigabe abgestimmt werden</td></tr><tr><td>Auswirkung</td><td>Paket liegt auf dem kritischen Pfad; Pilot startet einen Tag später</td></tr><tr><td>Maßnahme</td><td>Schulung am selben Nachmittag statt am nächsten Tag, Pilotende bleibt im Rahmen von 12 Tagen</td></tr><tr><td>Eskalation</td><td>nicht nötig, Planrahmen eingehalten</td></tr><tr><td>Dokumentation</td><td>im Projektprotokoll mit Datum und Begründung</td></tr></tbody></table></div><p>Die Verzögerung lag auf dem kritischen Pfad, konnte aber durch eine gestraffte Schulung aufgefangen werden. Das Projekt bleibt im Rahmen.</p><p>Mit der Einführung ist die Arbeit nicht beendet. Im PDCA-Zyklus wird die Verspätungsquote weiter monatlich geprüft. Steigt sie wieder, wird nach der Ursache gesucht: Werden Platzhalterdaten eingetragen? Sind neue Engpässe entstanden, etwa in der Veredelung? Der nächste Zyklus könnte der Freigabe-Link sein, sobald der Datenschutz geklärt ist. So wird aus einem Projekt ein Prozess der fortlaufenden Verbesserung.</p><details><summary>Sonderfall verstehen: Wann eskaliert wird</summary><p>Eskaliert wird, wenn eine Abweichung Ziel, Budget oder Termin gefährdet und die Projektverantwortliche sie nicht selbst lösen kann. Eine frühe Eskalation ist kein Versagen, sondern gibt der entscheidenden Person die Möglichkeit, rechtzeitig zu handeln.</p></details><h4>Zum Weiterdenken</h4><p>Welche Schritte gehören zur Bearbeitung einer Abweichung?</p><details><summary>Antwort anzeigen</summary><p>Soll-Ist-Vergleich, Ursache, Auswirkung, Maßnahme oder Eskalation und Dokumentation.</p></details><p>Wofür stehen die vier Schritte des PDCA-Zyklus?</p><details><summary>Antwort anzeigen</summary><p>Plan, Do, Check, Act: planen, umsetzen, prüfen, handeln.</p></details>",
+     "blocks": [
+      [
+       "zuordnen",
+       1
+      ],
+      [
+       "merke",
+       3
+      ]
+     ],
+     "short": ""
+    }
+   ],
+   "intro": "Ziele und Maßnahmen in Arbeitspakete übersetzen, Verantwortlichkeiten und Risiken koordinieren, einen Piloten mit klaren Regeln durchführen und Abweichungen bearbeiten.",
+   "quiz": [
+    {
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K3 · Die Lösung planen und umsetzen",
+     "zu": "ik2024-lf13.html#k03",
+     "art": "check",
+     "id": "ik2024-lf13-k03-a3-c1",
+     "frage": "Welche Regel ist für den Piloten am sinnvollsten?",
+     "optionen": [
+      {
+       "id": "ik2024-lf13-k03-a3-c1-oc2f059dc5704",
+       "text": "Wir schauen am Ende, ob es irgendwie besser geworden ist",
+       "richtig": false,
+       "echo": "Ohne vorher festgelegte Kriterien lässt sich jedes Ergebnis schönreden."
+      },
+      {
+       "id": "ik2024-lf13-k03-a3-c1-obcd3e80ec406",
+       "text": "Vorab: Grenzwert für Verspätungen, Entscheider, Rückfallweg",
+       "richtig": true,
+       "echo": "Richtig: Messbare Grenzen, klare Zuständigkeit und ein Weg zurück schützen Kunden und Betrieb."
+      },
+      {
+       "id": "ik2024-lf13-k03-a3-c1-o76177f252b63",
+       "text": "Läuft der erste Tag gut, sofort für alle Aufträge einführen",
+       "richtig": false,
+       "echo": "Ein Tag ist keine belastbare Grundlage für einen Rollout."
+      }
+     ],
+     "beruf": "ik"
+    },
+    {
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K3 · Die Lösung planen und umsetzen",
+     "zu": "ik2024-lf13.html#k03",
+     "art": "zuordnen",
+     "id": "ik2024-lf13-k03-a4-z1",
+     "frage": "Verschiebt die Verzögerung das Projektende?",
+     "kategorien": [
+      "ja, kritischer Pfad",
+      "nein, im Puffer"
+     ],
+     "aufgaben": [
+      {
+       "text": "Einrichtung im System dauert einen Tag länger",
+       "loesung": "ja, kritischer Pfad"
+      },
+      {
+       "text": "Kurzanleitung dauert einen Tag länger",
+       "loesung": "nein, im Puffer"
+      },
+      {
+       "text": "Schulung des Vertriebs verschiebt sich um einen Tag",
+       "loesung": "ja, kritischer Pfad"
+      },
+      {
+       "text": "Kurzanleitung dauert zwei Tage länger",
+       "loesung": "nein, im Puffer"
+      }
+     ],
+     "beruf": "ik"
+    }
+   ],
+   "cards": [
+    {
+     "id": "ik2024-lf13-k03-a1-m1",
+     "frage": "Was gehört in einen Umsetzungsauftrag?",
+     "antwort": "Umsetzungsauftrag = Lösung + messbares Ziel + Verantwortung + Entscheidungsweg + Ressourcen.",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K3 · Die Lösung planen und umsetzen",
+     "zu": "ik2024-lf13.html#k03",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf13-k03-a2-m1",
+     "frage": "Was ist der kritische Pfad, und was gehört zur Planung von Arbeitspaketen?",
+     "antwort": "Arbeitspakete mit Ergebnis, Dauer, Verantwortung und Abhängigkeit; kritischer Pfad = Mindestdauer; Risiken mit Gegenmaßnahmen planen.",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K3 · Die Lösung planen und umsetzen",
+     "zu": "ik2024-lf13.html#k03",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf13-k03-a3-m1",
+     "frage": "Was legst du vor einem Pilotversuch fest?",
+     "antwort": "Pilot = begrenzt erproben; vorher Messgrößen, Grenzwerte, Entscheider und Rückfallweg festlegen; Beobachtungen dokumentieren.",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K3 · Die Lösung planen und umsetzen",
+     "zu": "ik2024-lf13.html#k03",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf13-k03-a4-m1",
+     "frage": "Wie bearbeitest du eine Abweichung im Projekt?",
+     "antwort": "Soll-Ist vergleichen → Ursache → Auswirkung (kritischer Pfad?) → Maßnahme oder Eskalation → dokumentieren; PDCA als Dauerschleife.",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K3 · Die Lösung planen und umsetzen",
+     "zu": "ik2024-lf13.html#k03",
+     "beruf": "ik"
+    }
+   ],
+   "tests": [
+    {
+     "id": "ik2024-lf13-k03-t1",
+     "frage": "Drei zwingend aufeinanderfolgende Pakete dauern 2, 3 und 1 Arbeitstage, keine Wartezeit. Mindestdauer?",
+     "typ": "Rechnen",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K3 · Die Lösung planen und umsetzen",
+     "zu": "ik2024-lf13.html#k03",
+     "beruf": "ik",
+     "antwort": "6 Arbeitstage. Parallelisierung ist nur zulässig, wenn fachliche Abhängigkeiten es tatsächlich erlauben."
+    },
+    {
+     "id": "ik2024-lf13-k03-t2",
+     "frage": "Welche Abbruch- oder Anpassungsregel ist für einen Pilotversuch sinnvoll?",
+     "typ": "Planen",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K3 · Die Lösung planen und umsetzen",
+     "zu": "ik2024-lf13.html#k03",
+     "beruf": "ik",
+     "antwort": "Vorab messbare Qualitäts- bzw. Termingrenzen, Zuständigkeit und Rückfallweg definieren; nicht erst nach einem Fehlschlag Kriterien erfinden."
+    },
+    {
+     "id": "ik2024-lf13-k03-t3",
+     "frage": "Was bedeutet Puffer bei einem Arbeitspaket?",
+     "typ": "Wissen",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K3 · Die Lösung planen und umsetzen",
+     "zu": "ik2024-lf13.html#k03",
+     "beruf": "ik",
+     "antwort": "Die Zeit, um die es sich verzögern kann, ohne das Projektende zu verschieben."
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "nummer": 4,
+   "titel": "Ergebnis, Wirkung und Vorgehen beurteilen",
+   "minuten": 25,
+   "key": "ik2024-lf13.html#k04",
+   "summary": "<ul><li>Ergebnisse nachvollziehbar dokumentieren.</li><li>Zielerreichung mit gleicher Definition messen.</li><li>Prozentpunkte und relative Veränderung unterscheiden.</li><li>Nebenfolgen und Grenzen offen nennen.</li><li>Adressatengerecht und ehrlich präsentieren.</li><li>Vorgehen reflektieren und kontinuierlich verbessern.</li></ul>",
+   "tip": "Formuliere Ergebnisse immer mit Zahl, Definition und Grenze: „Verspätungen −10 Prozentpunkte (Pilot, Januar, 30 Aufträge)“. So wirkt deine Bewertung belastbar und ehrlich.",
+   "parts": [
+    {
+     "title": "Ergebnisdokumentation",
+     "body": "<p><b>Ziel</b> · Du dokumentierst Ausgangslage, Analyse, Lösung, Umsetzung und Ergebnis eines Problemlösungsprojekts so, dass Dritte jede Entscheidung mit Daten, Definitionen und Quellen nachvollziehen können.</p><p>Das Pflichtfeld ist eingeführt, der Pilot ausgewertet. Jetzt wird festgehalten, was gemacht wurde und warum.</p><h4>Ein Bericht, der Fragen beantwortet</h4><p>Eine <strong>Ergebnisdokumentation</strong> erzählt nicht die Chronik des Projekts, sondern beantwortet die Fragen, die ein Leser hat: Was war das Problem? Worauf stützt sich die Analyse? Welche Lösungen wurden erwogen, nach welchen Kriterien wurde entschieden? Wie lief die Umsetzung? Was wurde erreicht, und was ist offen? Dazu gehören die <strong>Definitionen</strong> der Kennzahlen, die <strong>Datenbasis</strong> mit ihren Lücken und die <strong>Quellen</strong> der Recherche. So kann jemand, der nicht dabei war, jede Entscheidung nachvollziehen.</p><h4>Kernaussagen des Berichts</h4><div class=\"scroll\"><table><thead><tr><th>Kapitel</th><th>Kernaussage</th><th>Beleg</th></tr></thead><tbody><tr><td>Ausgangslage</td><td>20 % der Firmenaufträge im 3. Quartal verspätet</td><td>Auswertung von 50 Aufträgen</td></tr><tr><td>Analyse</td><td>Wartezeit an der Freigabe Hauptursache, daneben Überlastung und Materialmangel; Datenlücke August</td><td>Durchlaufzeitmessung, Stichprobe</td></tr><tr><td>Lösung</td><td>Pflichtfeld mit fester Verantwortung zuerst, Freigabe-Link später</td><td>Nutzwertanalyse, Wirtschaftlichkeitsvergleich</td></tr><tr><td>Umsetzung</td><td>12 Tage bis Pilotende, eine Abweichung auf dem kritischen Pfad aufgefangen</td><td>Projektprotokoll</td></tr><tr><td>Ergebnis</td><td>Verspätungsquote im Pilot 10 %, Bestand + 4 %</td><td>Pilotauswertung mit gleicher Definition</td></tr><tr><td>offene Punkte</td><td>Freigabe-Link, Wirkung im Herbst</td><td>—</td></tr></tbody></table></div><p>Jede Kernaussage hat einen Beleg. Die offenen Punkte stehen ausdrücklich im Bericht, statt im Kleingedruckten zu verschwinden.</p><p>Die Definition der Kennzahl ist zentral. „Verspätet\" heißt im Bericht: Übergabe an den Paketdienst nach dem mit dem Kunden vereinbarten Termin. Wird diese Definition im Pilot anders angewendet, etwa nur Verspätungen über zwei Tage gezählt, ist der Vergleich wertlos. Deshalb steht sie am Anfang des Berichts und wird für Ausgangslage und Ergebnis gleich verwendet.</p><details><summary>Grundlagen nachlesen: Anlagen statt Fließtext</summary><p>Detaillierte Tabellen, das Rechercheprotokoll und die Nutzwertanalyse gehören in die Anlagen. Der Haupttext bleibt so kurz und lesbar; wer Details prüfen will, findet sie dort.</p></details><h4>Zum Weiterdenken</h4><p>Wie ist eine nachvollziehbare Ergebnisdokumentation aufgebaut?</p><details><summary>Antwort anzeigen</summary><p>Ausgangslage, Analyse, Lösung, Umsetzung, Ergebnis und offene Punkte, jeweils mit Belegen, Definitionen und Quellen.</p></details><p>Warum steht die Definition der Kennzahl am Anfang des Berichts?</p><details><summary>Antwort anzeigen</summary><p>Damit Ausgangslage und Ergebnis mit derselben Definition verglichen werden und der Vergleich aussagekräftig ist.</p></details><button class=\"smallLink\" data-do=\"same:0:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Kapitel des Berichts</th><th>Inhalt</th></tr></thead><tbody><tr><td>Ausgangslage</td><td>Problem, Auftrag, Systemgrenze, Problemfrage</td></tr><tr><td>Analyse</td><td>Datenbasis, Definitionen, Ursachenhypothesen, Datenlücken</td></tr><tr><td>Lösung</td><td>Varianten, Kriterien, Bewertung, Entscheidung</td></tr><tr><td>Umsetzung</td><td>Plan, Pilot, Abweichungen</td></tr><tr><td>Ergebnis</td><td>Zielerreichung, Nebenfolgen, offene Punkte, Empfehlung</td></tr></tbody></table></div>"
+      ],
+      [
+       "merke",
+       0
+      ]
+     ],
+     "short": ""
+    },
+    {
+     "title": "Ziel- und Wirkungsprüfung",
+     "body": "<p><b>Ziel</b> · Du prüfst die Zielerreichung mit gleicher Definition, beschreibst Veränderungen korrekt in Prozentpunkten und relativ und bewertest Nebenfolgen und Grenzen der Vergleichbarkeit.</p><p>Die Verspätungsquote ist gesunken. Wie groß ist der Erfolg wirklich, und was hat er gekostet?</p><h4>Wirkung ehrlich messen</h4><p>Die <strong>Zielerreichung</strong> wird mit derselben Definition gemessen wie die Ausgangslage. Veränderungen von Prozentwerten werden in <strong>Prozentpunkten</strong> und <strong>relativ</strong> angegeben: Sinkt eine Quote von 20 % auf 10 %, sind das 10 Prozentpunkte oder 50 % relativ. Daneben werden <strong>Nebenfolgen</strong> geprüft, also Wirkungen, die nicht beabsichtigt waren, und die <strong>Vergleichbarkeit</strong>: Waren die Bedingungen im Pilot ähnlich wie im Alltag?</p><h4>Bewertung des Piloten</h4><div class=\"scroll\"><table><thead><tr><th>Größe</th><th>vorher</th><th>Pilot</th><th>Bewertung</th></tr></thead><tbody><tr><td>Verspätungsquote</td><td>20 % (10 von 50)</td><td>10 % (3 von 30)</td><td>− 10 Prozentpunkte, − 50 % relativ; Ziel erreicht</td></tr><tr><td>Wartezeit Freigabe bis Einplanung</td><td>4,0 Tage</td><td>0,8 Tage</td><td>deutlich verkürzt</td></tr><tr><td>Lagerbestand</td><td>Basis</td><td>+ 4 %</td><td>Nebenfolge, innerhalb der Grenze von 5 %</td></tr><tr><td>Erfassungsaufwand im Vertrieb</td><td>—</td><td>+ 2 Minuten je Auftrag</td><td>Nebenfolge, gering</td></tr><tr><td>Vergleichbarkeit</td><td>3. Quartal mit Herbstspitze</td><td>Januar, ruhige Zeit</td><td>eingeschränkt</td></tr></tbody></table></div><p>Das Ziel ist erreicht, die Nebenfolgen sind gering. Weil der Pilot in einer ruhigen Zeit lief, ist offen, ob das Ergebnis im Herbst hält.</p><p>Die Einschränkung der Vergleichbarkeit gehört in die Bewertung. Im Januar gibt es weniger Eilaufträge und mehr Kapazität; ein Teil der Verbesserung könnte daran liegen. Ehrlich ist deshalb die Aussage: „Im Pilot wurde das Ziel erreicht; im Herbst wird erneut gemessen.\" Der Anstieg des Lagerbestands um 4 % wird beobachtet, weil er nahe an der Grenze liegt und mit vorsorglichen Bestellungen zusammenhängen könnte.</p><details><summary>Sonderfall verstehen: Kleine Stichproben</summary><p>Bei 30 Aufträgen verändert ein einziger verspäteter Auftrag die Quote um mehr als drei Prozentpunkte. Ein Ergebnis von genau 10 % kann deshalb auch Zufall sein. Längere Beobachtung macht die Aussage sicherer.</p></details><h4>Zum Weiterdenken</h4><p>Die Quote sinkt von 20 % auf 10 %. Wie beschreibst du die Veränderung korrekt?</p><details><summary>Antwort anzeigen</summary><p>Rückgang um 10 Prozentpunkte beziehungsweise 50 % relativ.</p></details><p>Warum ist die Vergleichbarkeit des Piloten eingeschränkt?</p><details><summary>Antwort anzeigen</summary><p>Weil er in einer ruhigen Zeit mit weniger Eilaufträgen lief als der Ausgangszeitraum.</p></details>",
+     "blocks": [
+      [
+       "grafik",
+       {
+        "typ": "grafik",
+        "variante": "vergleich",
+        "kopf": "Wirkungen",
+        "titel": "Was der Pilot gebracht hat",
+        "lead": "Tippe einen Punkt an, um mehr zu erfahren.",
+        "seiten": [
+         {
+          "name": "Zielwirkung",
+          "ton": "gruen",
+          "punkte": [
+           {
+            "text": "Verspätungsquote 20 % → 10 %",
+            "detail": "Minus 10 Prozentpunkte bzw. minus 50 % relativ; Ziel erreicht."
+           },
+           {
+            "text": "Freigabe in allen Pilotfällen vermerkt",
+            "detail": "Die Produktion startet nur noch mit dokumentierter Freigabe."
+           },
+           {
+            "text": "Geringe Kosten",
+            "detail": "Unter 500 € für Einrichtung und Schulung."
+           }
+          ]
+         },
+         {
+          "name": "Nebenfolgen und Grenzen",
+          "ton": "gold",
+          "punkte": [
+           {
+            "text": "Lagerbestand +4 %",
+            "detail": "Vorsorgliche Bestellungen; innerhalb der Grenze von 5 %, aber zu beobachten."
+           },
+           {
+            "text": "Mehraufwand im Vertrieb",
+            "detail": "Rund zwei Minuten mehr je Auftrag für die Erfassung."
+           },
+           {
+            "text": "Pilot im ruhigen Januar",
+            "detail": "Im Herbst mit vielen Eilaufträgen kann das Ergebnis anders aussehen."
+           }
+          ]
+         }
+        ],
+        "regel": "Eine ehrliche Bewertung zeigt beide Seiten — und sagt, was noch offen ist."
+       }
+      ],
+      [
+       "check",
+       0
+      ],
+      [
+       "merke",
+       1
+      ]
+     ],
+     "short": ""
+    },
+    {
+     "title": "Präsentation und Rückfragen",
+     "body": "<p><b>Ziel</b> · Du bereitest das Ergebnis adressatengerecht für die Geschäftsführung auf, stellst Erfolge, Kosten, Nebenfolgen und Grenzen ehrlich dar und bereitest dich auf typische Rückfragen vor.</p><p>Tobias Renner und Yuki Bergmann wollen in zehn Minuten wissen, ob sich das Projekt gelohnt hat und was als Nächstes kommt.</p><h4>Ehrlich statt Erfolgserzählung</h4><p>Eine Präsentation für die Geschäftsführung beginnt mit dem Ergebnis und der Empfehlung, nicht mit dem Projektverlauf. Sie zeigt die wichtigsten Zahlen, die Kosten, die Nebenfolgen und die Grenzen der Aussage. Eine <strong>Erfolgserzählung</strong>, die nur gute Zahlen zeigt, mag kurzfristig überzeugen, führt aber zu falschen Entscheidungen, wenn Probleme später auftauchen. Wer Rückfragen vorbereitet, kann sie sachlich beantworten, statt in der Präsentation ins Schwimmen zu geraten.</p><h4>Präsentation und vorbereitete Rückfragen</h4><div class=\"scroll\"><table><thead><tr><th>Teil</th><th>Inhalt</th></tr></thead><tbody><tr><td>Kernaussage</td><td>Verspätungen im Pilot halbiert, für unter 500 €; Empfehlung: für alle Firmenaufträge einführen, im Herbst erneut messen</td></tr><tr><td>Belege</td><td>20 % → 10 %, Wartezeit 4,0 → 0,8 Tage</td></tr><tr><td>Nebenfolgen</td><td>Bestand + 4 %, zwei Minuten mehr je Auftrag</td></tr><tr><td>Grenzen</td><td>Pilot im ruhigen Januar, 30 Aufträge</td></tr><tr><td>nächste Schritte</td><td>Freigabe-Link nach Datenschutzprüfung, monatliche Kontrolle</td></tr><tr><td>Rückfrage „Brauchen wir doch neue Software?\"</td><td>Nein, Ursache lag in der Organisation; Kosten 18.000 € wären nicht gerechtfertigt</td></tr><tr><td>Rückfrage „Warum steigt der Bestand?\"</td><td>vorsorgliche Bestellungen bei XXL-Rohlingen; wird beobachtet</td></tr></tbody></table></div><p>Die Präsentation beantwortet die Frage der Geschäftsführung direkt und nennt offen, was noch unsicher ist. Die vorbereiteten Antworten zeigen, dass die Analyse auch kritischen Fragen standhält.</p><p>Gerade die Frage nach der neuen Software vom Anfang des Projekts schließt den Kreis. Yuki Bergmann hatte sie als Lösung vorgeschlagen. Die Präsentation zeigt mit Daten, warum eine organisatorische Lösung gereicht hat, ohne die ursprüngliche Idee abzuwerten. Für die Geschäftsführung ist das wertvoll: Sie sieht, dass das Geld für die Software gespart wurde und warum.</p><details><summary>Fälle vergleichen: Präsentation für das Team</summary><p>Für das Vertriebsteam sähe dieselbe Präsentation anders aus. Dort zählen der Ablauf mit dem Pflichtfeld, die Ausnahmeregel und die Bitte, keine Platzhalterdaten einzutragen. Die Inhalte überschneiden sich, Auswahl und Reihenfolge richten sich nach den Zuhörenden.</p></details><h4>Zum Weiterdenken</h4><p>Womit beginnt eine Präsentation für die Geschäftsführung?</p><details><summary>Antwort anzeigen</summary><p>Mit dem Ergebnis und der Empfehlung, nicht mit dem Projektverlauf.</p></details><p>Warum gehören Nebenfolgen und Grenzen in die Präsentation?</p><details><summary>Antwort anzeigen</summary><p>Damit die Entscheidung auf einem vollständigen Bild beruht und später keine Überraschungen auftreten.</p></details>",
+     "blocks": [
+      [
+       "zuordnen",
+       1
+      ],
+      [
+       "merke",
+       2
+      ]
+     ],
+     "short": ""
+    },
+    {
+     "title": "Reflexion und kontinuierliche Verbesserung",
+     "body": "<p><b>Ziel</b> · Du reflektierst Ergebnis und Vorgehen eines Problemlösungsprojekts, formulierst Erkenntnisse mit Ursache und Maßnahme, legst Verantwortung und Messpunkte für die weitere Verbesserung fest und überträgst die Erfahrung auf die betriebliche Fachaufgabe.</p><p>Das Projekt ist abgeschlossen. Was nimmt das Team mit, und wer sorgt dafür, dass die Verbesserung bleibt?</p><h4>Aus dem Projekt lernen</h4><p>Am Ende wird nicht nur das <strong>Ergebnis</strong> reflektiert, sondern auch das <strong>Vorgehen</strong>: Was lief gut? Was würden wir beim nächsten Mal anders machen? Was hat gefehlt? Brauchbare Erkenntnisse nennen eine Ursache und eine Maßnahme, sogenannte <strong>Lessons Learned</strong>. Damit die Verbesserung bleibt, werden <strong>Verantwortung</strong> und <strong>Messpunkte</strong> für die Zeit nach dem Projekt festgelegt. So wird aus einem einmaligen Projekt eine kontinuierliche Verbesserung.</p><h4>Lessons Learned mit Ursache und Maßnahme</h4><div class=\"scroll\"><table><thead><tr><th>Erkenntnis</th><th>Ursache</th><th>Maßnahme für künftige Projekte</th></tr></thead><tbody><tr><td>Pilotkriterien wurden erst spät festgelegt</td><td>Team wollte schnell starten</td><td>Kriterien gehören in den Umsetzungsauftrag</td></tr><tr><td>Zeitstempel für August fehlten</td><td>Fertigmeldungen wurden nicht immer erfasst</td><td>Pflichtfeld auch für Fertigmeldung prüfen</td></tr><tr><td>frühe Einbindung aller Abteilungen half</td><td>gemeinsame Prozessaufnahme</td><td>als Standard für Prozessprojekte übernehmen</td></tr><tr><td>Platzhalterdaten im Pilot</td><td>Schulung zu kurz</td><td>Stichprobenprüfung dauerhaft, Schulung um ein Beispiel ergänzen</td></tr><tr><td>Verantwortung nach dem Projekt</td><td>—</td><td>Marlene Voß prüft monatlich die Verspätungsquote, Bericht an Tobias Renner</td></tr></tbody></table></div><p>Jede Erkenntnis führt zu einer konkreten Maßnahme. Die Verantwortung für die weitere Kontrolle ist geregelt.</p><p>Die Erfahrung aus diesem Projekt lässt sich auf die betriebliche Fachaufgabe in Teil 2 der Abschlussprüfung übertragen: ein betriebliches Problem eingrenzen, mit Daten analysieren, Lösungen begründet auswählen, umsetzen und die Wirkung prüfen. Ein Schulprojekt ersetzt die genehmigte Fachaufgabe aber nicht; dafür gelten eigene Regeln der Kammer. Wer die Schritte hier geübt hat, weiß jedoch, worauf es ankommt: Problem vor Lösung, Daten vor Vermutung, Kriterien vor Bewertung, ehrliche Bilanz am Ende.</p><details><summary>Zusammenhang entdecken: Kontinuierliche Verbesserung</summary><p>Kontinuierliche Verbesserung heißt, nicht auf das nächste große Projekt zu warten, sondern Abläufe in kleinen Schritten laufend zu verbessern. Der PDCA-Zyklus gibt dafür den Takt vor: planen, umsetzen, prüfen, handeln, und dann von vorn.</p></details><h4>Zum Weiterdenken</h4><p>Was sind Lessons Learned?</p><details><summary>Antwort anzeigen</summary><p>Festgehaltene Erkenntnisse aus dem Vorgehen mit Ursache und Maßnahme, die künftige Projekte verbessern.</p></details><p>Warum werden Verantwortung und Messpunkte nach dem Projekt festgelegt?</p><details><summary>Antwort anzeigen</summary><p>Damit die Verbesserung dauerhaft bleibt und ein erneuter Anstieg früh erkannt wird.</p></details><button class=\"smallLink\" data-do=\"same:3:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Frage</th><th>Erkenntnis im MAKEL-Projekt</th></tr></thead><tbody><tr><td>Was lief gut?</td><td>Frühe Einbindung aller Abteilungen</td></tr><tr><td>Was würden wir ändern?</td><td>Pilotkriterien früher festlegen</td></tr><tr><td>Was fehlte?</td><td>Zeitstempel für August</td></tr><tr><td>Wer bleibt dran?</td><td>Marlene Voss, monatliche Kontrolle der Verspätungsquote</td></tr></tbody></table></div>"
+      ],
+      [
+       "achtung",
+       "<p>Ein Schulprojekt ersetzt keine genehmigte betriebliche Fachaufgabe. Für Teil 2 der Abschlussprüfung beantragt der Prüfling vor der Durchführung die Genehmigung beim Prüfungsausschuss, erstellt eine drei- bis fünfseitige Dokumentation (höchstens drei Seiten Anlagen) und präsentiert in höchstens etwa 10 Minuten; Präsentation und Fachgespräch dauern zusammen 30 Minuten (§ 12 IndKflAusbV). Termine und Formulare legt die zuständige Kammer fest.</p>"
+      ],
+      [
+       "merke",
+       3
+      ]
+     ],
+     "short": ""
+    }
+   ],
+   "intro": "Ergebnisse nachvollziehbar dokumentieren, Zielerreichung und Nebenfolgen prüfen, adressatengerecht präsentieren und das Vorgehen reflektieren.",
+   "quiz": [
+    {
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K4 · Ergebnis, Wirkung und Vorgehen beurteilen",
+     "zu": "ik2024-lf13.html#k04",
+     "art": "check",
+     "id": "ik2024-lf13-k04-a2-c1",
+     "frage": "Die Verspätungsquote sinkt von 20 % auf 10 %. Welche Beschreibung ist korrekt?",
+     "optionen": [
+      {
+       "id": "ik2024-lf13-k04-a2-c1-obc11defde849",
+       "text": "Rückgang um 10 %",
+       "richtig": false,
+       "echo": "Das verwechselt Prozentpunkte mit Prozent."
+      },
+      {
+       "id": "ik2024-lf13-k04-a2-c1-o9252c65dfbd3",
+       "text": "Rückgang um 10 Prozentpunkte bzw. 50 % relativ",
+       "richtig": true,
+       "echo": "Richtig: absolut 10 Prozentpunkte, relativ die Hälfte."
+      },
+      {
+       "id": "ik2024-lf13-k04-a2-c1-o91a79843e5da",
+       "text": "Rückgang um 20 Prozentpunkte",
+       "richtig": false,
+       "echo": "Die Differenz zwischen 20 % und 10 % beträgt 10 Prozentpunkte."
+      }
+     ],
+     "beruf": "ik"
+    },
+    {
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K4 · Ergebnis, Wirkung und Vorgehen beurteilen",
+     "zu": "ik2024-lf13.html#k04",
+     "art": "zuordnen",
+     "id": "ik2024-lf13-k04-a3-z1",
+     "frage": "Gehört der Punkt in eine ehrliche Präsentation für die Geschäftsführung?",
+     "kategorien": [
+      "gehört hinein",
+      "gehört nicht hinein"
+     ],
+     "aufgaben": [
+      {
+       "text": "Verspätungen halbiert, Bestand +4 %",
+       "loesung": "gehört hinein"
+      },
+      {
+       "text": "Nur die gute Zahl zeigen, damit die Entscheidung leichtfällt",
+       "loesung": "gehört nicht hinein"
+      },
+      {
+       "text": "Hinweis, dass der Pilot im ruhigen Januar lief",
+       "loesung": "gehört hinein"
+      },
+      {
+       "text": "Kosten und Empfehlung mit nächsten Schritten",
+       "loesung": "gehört hinein"
+      }
+     ],
+     "beruf": "ik"
+    }
+   ],
+   "cards": [
+    {
+     "id": "ik2024-lf13-k04-a1-m1",
+     "frage": "Wie ist eine nachvollziehbare Ergebnisdokumentation aufgebaut?",
+     "antwort": "Dokumentation = Problem → Daten → Varianten → Entscheidung → Umsetzung → Ergebnis → offene Punkte, mit Definitionen und Quellen.",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K4 · Ergebnis, Wirkung und Vorgehen beurteilen",
+     "zu": "ik2024-lf13.html#k04",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf13-k04-a2-m1",
+     "frage": "Worauf achtest du bei der Prüfung von Zielerreichung und Wirkung?",
+     "antwort": "Gleiche Definition, korrekte Veränderung (Prozentpunkte vs. relativ), Nebenfolgen und Vergleichbarkeit prüfen.",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K4 · Ergebnis, Wirkung und Vorgehen beurteilen",
+     "zu": "ik2024-lf13.html#k04",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf13-k04-a3-m1",
+     "frage": "Was gehört in eine adressatengerechte Ergebnispräsentation?",
+     "antwort": "Adressatengerecht: Ergebnis, Kosten, Risiken, Zielkonflikte, Empfehlung — ehrlich statt Erfolgserzählung.",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K4 · Ergebnis, Wirkung und Vorgehen beurteilen",
+     "zu": "ik2024-lf13.html#k04",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf13-k04-a4-m1",
+     "frage": "Was gehört zur Reflexion am Ende eines Problemlösungsprojekts?",
+     "antwort": "Ergebnis und Vorgehen reflektieren, Lessons Learned festhalten, Lösung mit Messpunkten und Verantwortung weiter verbessern.",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K4 · Ergebnis, Wirkung und Vorgehen beurteilen",
+     "zu": "ik2024-lf13.html#k04",
+     "beruf": "ik"
+    }
+   ],
+   "tests": [
+    {
+     "id": "ik2024-lf13-k04-t1",
+     "frage": "Verspätete Aufträge sinken in einer vergleichbar definierten Stichprobe von 20 auf 10 Prozent. Beschreibe absolute und relative Veränderung.",
+     "typ": "Rechnen",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K4 · Ergebnis, Wirkung und Vorgehen beurteilen",
+     "zu": "ik2024-lf13.html#k04",
+     "beruf": "ik",
+     "antwort": "10 Prozentpunkte Rückgang bzw. 50 % relative Verringerung. Vergleichbarkeit und andere Einflüsse gesondert prüfen."
+    },
+    {
+     "id": "ik2024-lf13-k04-t2",
+     "frage": "Was gehört in die Vorstellung einer Lösung, wenn Liefertermine besser, aber Bestände höher geworden sind?",
+     "typ": "Präsentieren",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K4 · Ergebnis, Wirkung und Vorgehen beurteilen",
+     "zu": "ik2024-lf13.html#k04",
+     "beruf": "ik",
+     "antwort": "Beide Wirkungen, Kosten, Zielkonflikt, Datenbasis, Grenzen und eine begründete Empfehlung; keine reine Erfolgserzählung."
+    },
+    {
+     "id": "ik2024-lf13-k04-t3",
+     "frage": "Was sind Lessons Learned?",
+     "typ": "Wissen",
+     "lernfeld": "ik2024-lf13",
+     "kapitel": "K4 · Ergebnis, Wirkung und Vorgehen beurteilen",
+     "zu": "ik2024-lf13.html#k04",
+     "beruf": "ik",
+     "antwort": "Festgehaltene Erkenntnisse aus dem Vorgehen, die künftige Projekte verbessern."
+    }
+   ]
+  }
+ ]
+}

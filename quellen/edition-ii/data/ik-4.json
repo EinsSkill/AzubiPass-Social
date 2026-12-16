@@ -1,0 +1,1360 @@
+{
+ "id": "ik2024-lf04",
+ "beruf": "ik",
+ "lehrjahr": 1,
+ "titel": "Beschaffungsprozesse planen und steuern",
+ "nummer": 4,
+ "kurz": "LF4",
+ "seite": "ik2024-lf04.html",
+ "minuten": 155,
+ "kapitel": [
+  {
+   "id": "k01",
+   "nummer": 1,
+   "titel": "Materialbedarf und Versorgung",
+   "minuten": 25,
+   "key": "ik2024-lf04.html#k01",
+   "summary": "<ul><li>Bruttobedarf = Stückzahl × Verbrauch je Stück (+ Ausschusszuschlag, falls vorgegeben).</li><li>Nettobedarf = Bruttobedarf − verfügbarer Bestand.</li><li>Verfügbar: Lager minus Reservierungen und Sicherheitsbestand, plus sichere offene Bestellungen.</li><li>Bedarf für eigene Veredelung und externe Serie getrennt führen.</li><li>ABC = Wertanteil, XYZ = Verbrauchsregelmäßigkeit.</li><li>Vorrat, Einzelbeschaffung und Just in Time je nach Material, Kosten und Risiko wählen.</li></ul>",
+   "tip": "Bedarfsrechnungen verlieren Punkte an zwei Stellen: Einheiten und Reservierungen. Und bei ABC/XYZ: Die Analysen nie vermischen, Klassengrenzen nur verwenden, wenn sie gegeben sind.",
+   "parts": [
+    {
+     "title": "Welches Material wird benötigt?",
+     "body": "<p><b>Ziel</b> · Du leitest aus einem Produktionsauftrag den Bruttobedarf je Material ab, gleichst Einheiten vor dem Rechnen an und berücksichtigst einen vorgegebenen Ausschusszuschlag.</p><p>Die Veredelung soll 500 Shirts bedrucken. Der Einkauf muss wissen, wie viel Material dafür gebraucht wird.</p><h4>Vom Auftrag zum Material</h4><p>Die <button class=\"term\" data-info=\"Die Feststellung, welches Material in welcher Menge zu welchem Zeitpunkt gebraucht wird. Deterministisch heißt: aus dem konkreten Auftrag gerechnet. Stochastisch heißt: aus dem Verbrauch der Vergangenheit geschätzt.\">Bedarfsermittlung</button> beginnt beim Produktionsauftrag. Für jedes Material wird der <strong>Bruttobedarf</strong> berechnet: Stückzahl mal Verbrauch je Stück. Die Verbrauchsmengen stehen in der Stückliste oder Rezeptur. Einheiten werden vor dem Rechnen angeglichen, damit Gramm nicht mit Kilogramm verrechnet werden. Ist ein Ausschusszuschlag vorgegeben, weil beim Drucken erfahrungsgemäß ein Teil fehlerhaft wird, wird er auf den Bedarf aufgeschlagen.</p><h4>Mit Ausschusszuschlag für den Vereinsauftrag</h4><div class=\"scroll\"><table><thead><tr><th>Material</th><th>Verbrauch je Hoodie</th><th>400 Hoodies</th><th>+ 2 % Ausschuss</th><th>Bruttobedarf</th></tr></thead><tbody><tr><td>Rohling</td><td>1 Stück</td><td>400 Stück</td><td>8 Stück</td><td>408 Stück</td></tr><tr><td>Druckfarbe</td><td>25 g</td><td>10.000 g</td><td>200 g</td><td>10,2 kg</td></tr><tr><td>Etikett</td><td>1 Stück</td><td>400 Stück</td><td>8 Stück</td><td>408 Stück</td></tr><tr><td>Versandkarton (20 Hoodies je Karton)</td><td>0,05 Stück</td><td>20 Stück</td><td>—</td><td>20 Stück</td></tr></tbody></table></div><p>Für 400 Hoodies werden 408 Rohlinge und 10,2 kg Farbe gebraucht. Kartons erhalten keinen Ausschusszuschlag, weil sie erst nach der Prüfung verwendet werden.</p><p>Wo der Bedarf herkommt, ist für die Planung wichtig. Bei MAKEL Studio entsteht Materialbedarf für die eigene Veredelung, etwa Rohlinge und Farben, und für die externe Serienfertigung, etwa Stoffe, die MAKEL dem Lohnfertiger beistellt. Beides wird getrennt geführt, weil es unterschiedliche Lieferwege und Termine hat. Wer beides vermischt, bestellt Stoff in die Veredelung oder Rohlinge zum Lohnfertiger.</p><details><summary>Grundlagen nachlesen: Stückliste als Grundlage</summary><p>Die Stückliste nennt für ein Erzeugnis alle Materialien mit Menge je Stück. Ändert sich das Produkt, etwa durch ein größeres Motiv, muss auch die Stückliste angepasst werden, sonst stimmt jede Bedarfsrechnung danach nicht mehr.</p></details><h4>Zum Weiterdenken</h4><p>500 Shirts, 20 g Druckmaterial je Shirt. Wie hoch ist der Bruttobedarf in Kilogramm?</p><details><summary>Antwort anzeigen</summary><p>500 × 20 g = 10.000 g = 10 kg.</p></details><p>Warum werden Einheiten vor dem Rechnen angeglichen?</p><details><summary>Antwort anzeigen</summary><p>Damit nicht Gramm und Kilogramm vermischt werden. Sonst entstehen Fehler um den Faktor tausend.</p></details><button class=\"smallLink\" data-do=\"same:0:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Material</th><th>je Shirt</th><th>500 Shirts</th></tr></thead><tbody><tr><td>Rohling</td><td>1 Stück</td><td>500 Stück</td></tr><tr><td>Druckmaterial</td><td>20 g</td><td>10.000 g = 10 kg</td></tr><tr><td>Verpackung</td><td>1 Stück</td><td>500 Stück</td></tr></tbody></table></div>"
+      ],
+      [
+       "merke",
+       0
+      ]
+     ],
+     "short": "<p>Die <button class=\"term\" data-info=\"Die Feststellung, welches Material in welcher Menge zu welchem Zeitpunkt gebraucht wird. Deterministisch heißt: aus dem konkreten Auftrag gerechnet. Stochastisch heißt: aus dem Verbrauch der Vergangenheit geschätzt.\">Bedarfsermittlung</button> beginnt beim Auftrag. Stückzahl mal Verbrauch je Stück ergibt den Bruttobedarf. <mark>Einheiten werden vor dem Rechnen angeglichen.</mark></p>"
+    },
+    {
+     "title": "Bedarf, Bestand und Reservierungen",
+     "body": "<p><b>Ziel</b> · Du bestimmst den Nettobedarf aus Bruttobedarf, Lagerbestand, Reservierungen, Sicherheitsbestand und sicheren offenen Bestellungen und erklärst, warum nur verfügbarer Bestand zählt.</p><p>Im Lager liegen 600 Rohlinge. Trotzdem müssen vielleicht welche bestellt werden.</p><h4>Was wirklich verfügbar ist</h4><p>Zusätzlich beschafft werden muss nur der <strong>Nettobedarf</strong>: Bruttobedarf minus verfügbarer Bestand. Verfügbar ist nicht alles, was im Lager liegt. Abgezogen werden <strong>Reservierungen</strong> für andere Aufträge und der <strong>Sicherheitsbestand</strong>, der für Störungen vorgehalten wird und nicht verplant werden soll. Hinzugerechnet werden <strong>offene Bestellungen</strong>, die sicher vor dem Bedarfstermin eintreffen.</p><h4>Nettobedarf mit allen Bausteinen</h4><div class=\"scroll\"><table><thead><tr><th>Rechenschritt</th><th>Rohlinge schwarz M</th></tr></thead><tbody><tr><td>Bruttobedarf für den Auftrag</td><td>408 Stück</td></tr><tr><td>Lagerbestand</td><td>600 Stück</td></tr><tr><td>− reserviert für andere Aufträge</td><td>250 Stück</td></tr><tr><td>− Sicherheitsbestand</td><td>100 Stück</td></tr><tr><td>+ offene Bestellung, Eingang zwei Tage vor Bedarf</td><td>50 Stück</td></tr><tr><td>= verfügbar</td><td>300 Stück</td></tr><tr><td>Nettobedarf</td><td>108 Stück</td></tr></tbody></table></div><p>Obwohl 600 Rohlinge im Lager liegen, müssen 108 bestellt werden. Reservierungen und Sicherheitsbestand stehen für diesen Auftrag nicht zur Verfügung.</p><p>Der Fehler „Es liegt doch genug im Lager\" ist häufig. Werden reservierte Rohlinge für einen neuen Auftrag verbraucht, fehlen sie beim Auftrag, für den sie reserviert waren, und der Engpass verschiebt sich nur. Wird der Sicherheitsbestand verplant, ist MAKEL Studio bei der nächsten Lieferverzögerung ohne Puffer. Deshalb rechnet der Einkauf mit dem verfügbaren Bestand und nicht mit dem Lagerbestand.</p><details><summary>Sonderfall verstehen: Unsichere offene Bestellungen</summary><p>Eine offene Bestellung wird nur angerechnet, wenn sie sicher rechtzeitig eintrifft. Hat der Lieferant bereits Verzögerungen gemeldet oder liegt der Liefertermin nach dem Bedarfstermin, bleibt sie außen vor. Sonst plant MAKEL mit Material, das am Drucktag noch unterwegs ist.</p></details><h4>Zum Weiterdenken</h4><p>Warum zählt der Sicherheitsbestand nicht zum verfügbaren Bestand?</p><details><summary>Antwort anzeigen</summary><p>Weil er für Störungen vorgehalten wird und nicht für reguläre Aufträge verplant werden soll.</p></details><p>Bruttobedarf 10 kg, Bestand 5 kg, davon 2 kg reserviert. Wie hoch ist der Nettobedarf?</p><details><summary>Antwort anzeigen</summary><p>Verfügbar 3 kg; Nettobedarf 10 − 3 = 7 kg.</p></details><button class=\"smallLink\" data-do=\"same:1:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Rechenschritt</th><th>Druckmaterial</th><th>Rohlinge</th></tr></thead><tbody><tr><td>Bruttobedarf</td><td>10 kg</td><td>500 Stück</td></tr><tr><td>Lagerbestand</td><td>5 kg</td><td>600 Stück</td></tr><tr><td>− reserviert für andere Aufträge</td><td>2 kg</td><td>250 Stück</td></tr><tr><td>= verfügbar</td><td>3 kg</td><td>350 Stück</td></tr><tr><td>Nettobedarf</td><td>7 kg</td><td>150 Stück</td></tr><tr><td colspan=\"3\">Bereits bestellte, sicher eintreffende Mengen würden den Nettobedarf weiter senken. Ein Sicherheitsbestand würde ihn erhöhen, weil er nicht verbraucht werden soll.</td></tr></tbody></table></div>"
+      ],
+      [
+       "merke",
+       1
+      ]
+     ],
+     "short": "<p>Zusätzlich beschafft werden muss nur der Nettobedarf: Bruttobedarf minus verfügbarer Bestand.</p>"
+    },
+    {
+     "title": "Welches Material verdient besondere Aufmerksamkeit?",
+     "body": "<p><b>Ziel</b> · Du ordnest Materialien mit der ABC-Analyse nach ihrem Wertanteil und mit der XYZ-Analyse nach der Regelmäßigkeit ihres Verbrauchs und leitest daraus unterschiedliche Beschaffungsstrategien ab.</p><p>MAKEL Studio kauft Dutzende Materialien. Nicht alle verdienen dieselbe Aufmerksamkeit.</p><h4>Wert und Regelmäßigkeit</h4><p>Die <button class=\"term\" data-info=\"Ordnet Materialien nach ihrem wertmäßigen Anteil am Gesamtverbrauch. A-Güter machen wenig Menge, aber viel Wert aus und werden genau geplant. C-Güter sind viele Teile mit geringem Wert — dort lohnt sich der Planungsaufwand nicht.\">ABC-Analyse</button> ordnet Materialien nach ihrem Anteil am jährlichen Beschaffungswert. Wenige A-Materialien binden meist den größten Teil des Werts, viele C-Materialien nur einen kleinen. Die <button class=\"term\" data-info=\"Ordnet Materialien nach der Regelmäßigkeit ihres Verbrauchs: X-Güter werden gleichmäßig verbraucht und sind gut planbar, Y-Güter schwankend, Z-Güter unregelmäßig. Sie ergänzt die ABC-Analyse, die nach dem Wertanteil ordnet.\">XYZ-Analyse</button> ordnet nach der Regelmäßigkeit des Verbrauchs: X gleichmäßig, Y schwankend, Z unregelmäßig. Beide beantworten verschiedene Fragen und werden oft kombiniert.</p><h4>ABC-Analyse für fünf Materialien (Übungsauszug)</h4><div class=\"scroll\"><table><thead><tr><th>Material</th><th>Jahresmenge</th><th>Preis je Einheit</th><th>Jahreswert</th><th>Anteil</th><th>Klasse</th></tr></thead><tbody><tr><td>Hoodie-Rohlinge</td><td>12.000 Stück</td><td>14,00 €</td><td>168.000 €</td><td>64,0 %</td><td>A</td></tr><tr><td>Shirt-Rohlinge</td><td>15.000 Stück</td><td>4,00 €</td><td>60.000 €</td><td>22,9 %</td><td>B</td></tr><tr><td>Druckfarben</td><td>600 kg</td><td>40,00 €</td><td>24.000 €</td><td>9,1 %</td><td>C</td></tr><tr><td>Etiketten</td><td>30.000 Stück</td><td>0,20 €</td><td>6.000 €</td><td>2,3 %</td><td>C</td></tr><tr><td>Versandkartons</td><td>4.500 Stück</td><td>1,00 €</td><td>4.500 €</td><td>1,7 %</td><td>C</td></tr><tr><td>Summe</td><td></td><td></td><td>262.500 €</td><td>100 %</td><td></td></tr></tbody></table></div><p>Die Hoodie-Rohlinge binden fast zwei Drittel des Werts. Hier lohnen sich Preisverhandlungen und genaue Bestandsplanung am meisten; bei Etiketten und Kartons reicht eine einfache Nachbestellung.</p><p>Die Kombination zeigt, wie beschafft werden sollte. Schwarze Hoodie-Rohlinge sind A-Material mit gleichmäßigem Verbrauch, also AX: Hier lohnen sich Rahmenverträge mit festen Abrufen. Rohlinge in Saisonfarben sind ebenfalls wertvoll, werden aber unregelmäßig gebraucht, also AZ: Sie werden auftragsbezogen beschafft. Etiketten sind CX: Sie können in größeren Mengen bestellt und verbrauchsgesteuert nachgefüllt werden. Die Klassengrenzen legt jedes Unternehmen selbst fest; hier gilt A ab 50 %, B ab 15 % Wertanteil.</p><details><summary>Fälle vergleichen: Wertanteil und Mengenanteil</summary><p>Bei der ABC-Analyse wird oft auch der Mengenanteil betrachtet. Die Hoodie-Rohlinge machen hier rund 19 % der Mengeneinheiten aus, aber 64 % des Werts. Dieser Unterschied zeigt, wo sich Aufwand lohnt. Mengeneinheiten unterschiedlicher Art wie Stück und Kilogramm lassen sich allerdings nur eingeschränkt vergleichen.</p></details><h4>Zum Weiterdenken</h4><p>Welche Frage beantwortet die XYZ-Analyse?</p><details><summary>Antwort anzeigen</summary><p>Wie regelmäßig ein Material verbraucht wird.</p></details><p>Warum lohnt sich bei A-Materialien besonders intensives Verhandeln?</p><details><summary>Antwort anzeigen</summary><p>Weil sie den größten Teil des Beschaffungswerts binden. Schon ein kleiner Preisnachlass spart viel Geld.</p></details>",
+     "blocks": [
+      [
+       "zuordnen",
+       0
+      ],
+      [
+       "merke",
+       2
+      ]
+     ],
+     "short": "<p>Die <button class=\"term\" data-info=\"Ordnet Materialien nach ihrem wertmäßigen Anteil am Gesamtverbrauch. A-Güter machen wenig Menge, aber viel Wert aus und werden genau geplant. C-Güter sind viele Teile mit geringem Wert — dort lohnt sich der Planungsaufwand nicht.\">ABC-Analyse</button> ordnet nach Wertanteil, die <button class=\"term\" data-info=\"Ordnet Materialien nach der Regelmäßigkeit ihres Verbrauchs: X-Güter werden gleichmäßig verbraucht und sind gut planbar, Y-Güter schwankend, Z-Güter unregelmäßig. Sie ergänzt die ABC-Analyse, die nach dem Wertanteil ordnet.\">XYZ-Analyse</button> nach Regelmäßigkeit des Verbrauchs. Beide beantworten verschiedene Fragen.</p>"
+    },
+    {
+     "title": "Bereitstellung mit und ohne Vorrat",
+     "body": "<p><b>Ziel</b> · Du vergleichst Vorratsbeschaffung, Einzelbeschaffung und fertigungssynchrone Beschaffung nach Verfügbarkeit, Kapitalbindung und Risiko und wählst für Materialien von MAKEL Studio das passende Verfahren.</p><p>Muss jedes Material auf Lager liegen? Die Antwort hängt davon ab, wie oft es gebraucht wird und was es kostet, es vorzuhalten.</p><h4>Drei Wege der Bereitstellung</h4><p>Bei der <strong>Vorratsbeschaffung</strong> liegt Material auf Lager und ist sofort verfügbar, bindet aber Kapital und Lagerplatz. Bei der <strong>Einzelbeschaffung</strong> wird erst nach Auftragseingang bestellt; es entsteht kein Lager, aber die Lieferzeit verlängert die Durchlaufzeit. Bei der <strong>fertigungssynchronen Beschaffung</strong>, auch <button class=\"term\" data-info=\"Beschaffung genau zum Zeitpunkt des Bedarfs, ohne nennenswerten Lagerbestand. Spart Kapital und Fläche, macht den Betrieb aber vollständig von der Zuverlässigkeit des Lieferers abhängig.\">Just in Time</button>, wird Material genau dann geliefert, wenn es gebraucht wird; das verlangt sehr verlässliche Lieferanten und gleichmäßige Abläufe.</p><h4>Das passende Verfahren je Material</h4><div class=\"scroll\"><table><thead><tr><th>Material</th><th>Klasse</th><th>Verfahren</th><th>Begründung</th></tr></thead><tbody><tr><td>schwarze Hoodie-Rohlinge</td><td>AX</td><td>Vorrat mit Rahmenvertrag und Abrufen</td><td>regelmäßiger Bedarf, Lieferfähigkeit wichtig</td></tr><tr><td>Rohlinge in Saisonfarben</td><td>AZ</td><td>Einzelbeschaffung je Auftrag</td><td>hoher Wert, unregelmäßiger Bedarf, Veraltungsrisiko</td></tr><tr><td>Etiketten</td><td>CX</td><td>Vorrat, große Bestellmengen</td><td>geringer Wert, gleichmäßiger Verbrauch</td></tr><tr><td>Sonderfarbe für ein einmaliges Motiv</td><td>CZ</td><td>Einzelbeschaffung</td><td>kein Wiederholbedarf</td></tr></tbody></table></div><p>Kein Verfahren passt für alles. Wert und Regelmäßigkeit des Verbrauchs entscheiden, ob Material auf Lager liegt oder erst bei Bedarf kommt.</p><p>Just in Time passt für MAKEL Studio kaum. Das Unternehmen ist dafür zu klein, die Nachfrage zu saisonal, und die Rohlinglieferanten sitzen teils im Ausland mit längeren Transportwegen. Ein Lieferausfall würde die Veredelung sofort stilllegen. Ein moderater Vorrat bei den wichtigsten Standardartikeln ist hier die sicherere Lösung, auch wenn er Kapital bindet.</p><details><summary>Zusammenhang entdecken: Kapitalbindung und Liquidität</summary><p>Jeder Rohling im Lager ist bezahltes Material, das noch kein Geld zurückgebracht hat. Hohe Bestände verlängern die Kapitalbindungsdauer und erhöhen den Kapitalbedarf. Deshalb wird bei Vorratsbeschaffung auch geprüft, wie viel Bestand wirklich nötig ist.</p></details><h4>Zum Weiterdenken</h4><p>Für welches Material passt Einzelbeschaffung?</p><details><summary>Antwort anzeigen</summary><p>Für Material mit unregelmäßigem oder einmaligem Bedarf, etwa eine Sonderfarbe für ein einziges Motiv.</p></details><p>Warum ist Just in Time für MAKEL Studio riskant?</p><details><summary>Antwort anzeigen</summary><p>Weil die Nachfrage saisonal schwankt und Lieferwege lang sind. Ein Lieferausfall würde die Veredelung sofort stoppen.</p></details><button class=\"smallLink\" data-do=\"same:3:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Verfahren</th><th>Vorteil</th><th>Nachteil</th><th>Passt bei MAKEL für …</th></tr></thead><tbody><tr><td>Vorratsbeschaffung</td><td>Sofort verfügbar</td><td>Kapitalbindung, Lagerkosten</td><td>Schwarze Standard-Rohlinge</td></tr><tr><td>Einzelbeschaffung</td><td>Kein Lager nötig</td><td>Längere Lieferzeit</td><td>Sonderfarbe für ein einmaliges Motiv</td></tr><tr><td>Just in Time</td><td>Minimale Bestände</td><td>Anfällig für Lieferstörungen</td><td>Kaum: MAKEL ist dafür zu klein und zu saisonal</td></tr></tbody></table></div>"
+      ],
+      [
+       "check",
+       1
+      ],
+      [
+       "merke",
+       3
+      ]
+     ],
+     "short": "<p>Material kann auf Vorrat liegen, nach Auftrag beschafft oder fertigungssynchron geliefert werden (<button class=\"term\" data-info=\"Beschaffung genau zum Zeitpunkt des Bedarfs, ohne nennenswerten Lagerbestand. Spart Kapital und Fläche, macht den Betrieb aber vollständig von der Zuverlässigkeit des Lieferers abhängig.\">Just in Time</button>).</p>"
+    }
+   ],
+   "intro": "Welches Material wird gebraucht, wie viel fehlt tatsächlich, welches Material verdient besondere Aufmerksamkeit — und muss es auf Lager liegen?",
+   "quiz": [
+    {
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K1 · Materialbedarf und Versorgung",
+     "zu": "ik2024-lf04.html#k01",
+     "art": "zuordnen",
+     "id": "ik2024-lf04-k01-a3-z1",
+     "frage": "Welche Analyse beantwortet die Frage?",
+     "kategorien": [
+      "ABC-Analyse",
+      "XYZ-Analyse"
+     ],
+     "aufgaben": [
+      {
+       "text": "Welche Materialien binden den größten Teil des Beschaffungswerts?",
+       "loesung": "ABC-Analyse"
+      },
+      {
+       "text": "Welche Materialien werden gleichmäßig verbraucht?",
+       "loesung": "XYZ-Analyse"
+      },
+      {
+       "text": "Wo lohnt sich intensives Verhandeln über den Preis am meisten?",
+       "loesung": "ABC-Analyse"
+      },
+      {
+       "text": "Für welche Materialien eignet sich eine verbrauchsgesteuerte Nachbestellung?",
+       "loesung": "XYZ-Analyse"
+      }
+     ],
+     "beruf": "ik"
+    },
+    {
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K1 · Materialbedarf und Versorgung",
+     "zu": "ik2024-lf04.html#k01",
+     "art": "check",
+     "id": "ik2024-lf04-k01-a4-c1",
+     "frage": "Ein Kunde bestellt 50 Shirts in einer Sonderfarbe, die MAKEL voraussichtlich nie wieder braucht. Welches Bereitstellungsverfahren passt?",
+     "optionen": [
+      {
+       "id": "ik2024-lf04-k01-a4-c1-o46cf789ac44a",
+       "text": "Vorratsbeschaffung, damit die Farbe künftig verfügbar ist",
+       "richtig": false,
+       "echo": "Ohne absehbaren Wiederholbedarf bindet ein Vorrat nur Kapital und Lagerplatz."
+      },
+      {
+       "id": "ik2024-lf04-k01-a4-c1-o3850b90fd407",
+       "text": "Einzelbeschaffung nach Auftragseingang, Lieferzeit im Angebot berücksichtigen",
+       "richtig": true,
+       "echo": "Richtig. Seltenes, auftragsbezogenes Material wird erst bei Bedarf beschafft."
+      },
+      {
+       "id": "ik2024-lf04-k01-a4-c1-o1d096c5dd2bf",
+       "text": "Just in Time mit täglicher Anlieferung",
+       "richtig": false,
+       "echo": "Für einen einmaligen kleinen Bedarf ist fertigungssynchrone Anlieferung unverhältnismäßig aufwendig."
+      }
+     ],
+     "beruf": "ik"
+    }
+   ],
+   "cards": [
+    {
+     "id": "ik2024-lf04-k01-a1-m1",
+     "frage": "Wie ermittelt man den Bruttobedarf an Material für einen Produktionsauftrag?",
+     "antwort": "Der Bruttobedarf ergibt sich aus Stückzahl mal Verbrauch je Stück; Einheiten werden vorher angeglichen.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K1 · Materialbedarf und Versorgung",
+     "zu": "ik2024-lf04.html#k01",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf04-k01-a2-m1",
+     "frage": "Wie berechnet man den Nettobedarf, und was zählt als verfügbarer Bestand?",
+     "antwort": "Nettobedarf = Bruttobedarf − verfügbarer Bestand; verfügbar ist nur, was weder reserviert noch als Sicherheit gebunden ist.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K1 · Materialbedarf und Versorgung",
+     "zu": "ik2024-lf04.html#k01",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf04-k01-a3-m1",
+     "frage": "Was unterscheidet die ABC-Analyse von der XYZ-Analyse?",
+     "antwort": "ABC ordnet nach Wertanteil, XYZ nach Verbrauchsregelmäßigkeit; ein hoher Wertanteil sagt nichts über gleichmäßigen Verbrauch.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K1 · Materialbedarf und Versorgung",
+     "zu": "ik2024-lf04.html#k01",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf04-k01-a4-m1",
+     "frage": "Welche Vor- und Nachteile haben Vorratsbeschaffung, Einzelbeschaffung und Just in Time?",
+     "antwort": "Vorrat sichert Verfügbarkeit gegen Kapitalbindung, Einzelbeschaffung spart Lager gegen längere Lieferzeit, Just in Time verlangt sehr verlässliche Lieferanten.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K1 · Materialbedarf und Versorgung",
+     "zu": "ik2024-lf04.html#k01",
+     "beruf": "ik"
+    }
+   ],
+   "tests": [
+    {
+     "id": "ik2024-lf04-k01-t1",
+     "frage": "Für 500 Shirts sind 20 g Druckmaterial je Shirt nötig. Verwendbarer, nicht reservierter Bestand: 3 kg. Kein Ausschusszuschlag, keine offenen Lieferungen. Berechne Brutto- und Nettobedarf.",
+     "typ": "Rechnung",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K1 · Materialbedarf und Versorgung",
+     "zu": "ik2024-lf04.html#k01",
+     "beruf": "ik",
+     "antwort": "Bruttobedarf: 500 × 20 g = 10.000 g = 10 kg. Nettobedarf: 10 kg − 3 kg = 7 kg. Die Einheiten werden vor der Subtraktion angeglichen."
+    },
+    {
+     "id": "ik2024-lf04-k01-t2",
+     "frage": "Ein Material bindet 60 % des jährlichen Beschaffungswerts, macht aber nur 10 % der Mengeneinheiten aus. Was folgt daraus?",
+     "typ": "Fall",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K1 · Materialbedarf und Versorgung",
+     "zu": "ik2024-lf04.html#k01",
+     "beruf": "ik",
+     "antwort": "Das Material hat hohe wertmäßige Bedeutung und sollte sorgfältig geplant, verhandelt und überwacht werden. Eine feste ABC-Klasse lässt sich ohne vorgegebene Klassengrenzen nicht sicher behaupten, und über die Regelmäßigkeit des Verbrauchs sagt der Wertanteil nichts — dafür bräuchte man eine XYZ-Betrachtung."
+    },
+    {
+     "id": "ik2024-lf04-k01-t3",
+     "frage": "Begründe, warum MAKEL schwarze Standard-Rohlinge auf Vorrat hält, eine Sonderfarbe aber erst nach Auftrag beschafft.",
+     "typ": "Anwendung",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K1 · Materialbedarf und Versorgung",
+     "zu": "ik2024-lf04.html#k01",
+     "beruf": "ik",
+     "antwort": "Schwarze Standard-Rohlinge werden regelmäßig gebraucht; ein Vorrat sichert schnelle Lieferfähigkeit, und das gebundene Kapital wird bald wieder frei. Die Sonderfarbe wird voraussichtlich nicht wieder gebraucht; ein Vorrat würde Kapital und Lagerplatz binden und könnte veralten. Die längere Lieferzeit wird im Angebot berücksichtigt."
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "nummer": 2,
+   "titel": "Wann und wie viel bestellen?",
+   "minuten": 30,
+   "key": "ik2024-lf04.html#k02",
+   "summary": "<ul><li>Bestellpunktverfahren: Meldebestand löst aus; Bestellrhythmusverfahren: fester Termin.</li><li>Meldebestand = Tagesverbrauch × Lieferzeit + Sicherheitsbestand.</li><li>Längere Lieferzeit oder höherer Verbrauch → höherer Meldebestand.</li><li>Bestellkosten sinken, Lagerkosten steigen mit der Bestellmenge.</li><li>q* = √(2 × Jahresbedarf × Bestellkosten ÷ Lagerkosten je Stück).</li><li>Das Modell nimmt gleichmäßigen Verbrauch, feste Preise und unbegrenztes Lager an; Rabatte und Gebinde gesondert prüfen.</li></ul>",
+   "tip": "Meldebestand und Andler-Formel sind sichere Rechenpunkte — Formel aufschreiben, Werte einsetzen, Einheit angeben. Für die volle Punktzahl bei der Andler-Formel eine Annahme oder Grenze des Modells nennen.",
+   "parts": [
+    {
+     "title": "Bestellpunkt oder fester Rhythmus",
+     "body": "<p><b>Ziel</b> · Du erklärst Bestellpunkt- und Bestellrhythmusverfahren, ordnest Materialien von MAKEL Studio begründet einem Verfahren zu und erkennst, welche Voraussetzungen jedes Verfahren braucht.</p><p>Wann soll nachbestellt werden? Darauf gibt es zwei grundsätzlich verschiedene Antworten.</p><h4>Bestand oder Kalender</h4><p>Beim <strong>Bestellpunktverfahren</strong> wird bestellt, sobald der Bestand den <button class=\"term\" data-info=\"Der Bestand, bei dessen Erreichen bestellt werden muss. Er berechnet sich aus Tagesverbrauch × Lieferzeit + Mindestbestand — also genau so viel, dass der Vorrat bis zur Ankunft der neuen Lieferung reicht.\">Meldebestand</button> erreicht. Dafür muss der Bestand laufend geführt werden, etwa im Warenwirtschaftssystem. Die Bestellmenge ist meist fest. Beim <strong>Bestellrhythmusverfahren</strong> wird zu festen Terminen bestellt, etwa jeden ersten Montag im Monat, und der Bestand wird bis zu einem Höchstbestand aufgefüllt. Die Bestellmenge schwankt dann je nach Verbrauch.</p><h4>Welches Verfahren passt?</h4><div class=\"scroll\"><table><thead><tr><th>Material</th><th>Verbrauch</th><th>Verfahren</th><th>Begründung</th></tr></thead><tbody><tr><td>schwarze Hoodie-Rohlinge</td><td>schwankend, saisonal</td><td>Bestellpunkt</td><td>reagiert auf Nachfragespitzen, Bestand wird ohnehin geführt</td></tr><tr><td>Versandkartons</td><td>gleichmäßig</td><td>Rhythmus, monatlich</td><td>Lieferant kommt an festen Tagen, Aufwand gering</td></tr><tr><td>Druckfarben Grundfarben</td><td>eher gleichmäßig</td><td>Rhythmus, zweiwöchentlich</td><td>Sammelbestellung beim Farblieferanten</td></tr><tr><td>Etiketten mit Logo</td><td>gleichmäßig, geringer Wert</td><td>Bestellpunkt mit großer Menge</td><td>selten bestellen, einfache Kontrolle</td></tr></tbody></table></div><p>Bei schwankendem Verbrauch reagiert das Bestellpunktverfahren besser. Bei gleichmäßigem Verbrauch und festen Liefertagen spart der Rhythmus Aufwand.</p><p>Beide Verfahren haben Schwächen. Das Bestellpunktverfahren funktioniert nur, wenn der Bestand im System stimmt; werden Entnahmen nicht gebucht, wird zu spät bestellt. Das Rhythmusverfahren reagiert träge: Steigt der Verbrauch zwischen zwei Terminen stark, kann das Material ausgehen, bevor der nächste Bestelltermin kommt. Viele Betriebe kombinieren deshalb: feste Termine, aber eine Sonderbestellung, wenn der Meldebestand vorher erreicht wird.</p><details><summary>Grundlagen nachlesen: Höchstbestand</summary><p>Der Höchstbestand begrenzt das Lager nach oben, etwa wegen des verfügbaren Platzes oder um die Kapitalbindung zu begrenzen. Beim Rhythmusverfahren ergibt sich die Bestellmenge aus Höchstbestand minus aktuellem Bestand, gegebenenfalls zuzüglich des Verbrauchs bis zur Lieferung.</p></details><h4>Zum Weiterdenken</h4><p>Was löst beim Bestellpunktverfahren die Bestellung aus?</p><details><summary>Antwort anzeigen</summary><p>Das Erreichen des Meldebestands.</p></details><p>Warum passt das Rhythmusverfahren schlecht zu stark schwankendem Verbrauch?</p><details><summary>Antwort anzeigen</summary><p>Weil zwischen zwei festen Terminen der Bestand ausgehen kann, wenn der Verbrauch plötzlich steigt.</p></details><button class=\"smallLink\" data-do=\"same:0:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th></th><th>Bestellpunktverfahren</th><th>Bestellrhythmusverfahren</th></tr></thead><tbody><tr><td>Auslöser</td><td>Bestand erreicht den Meldebestand</td><td>Fester Termin</td></tr><tr><td>Bestellmenge</td><td>meist fest</td><td>Auffüllen bis zum Höchstbestand</td></tr><tr><td>Passt bei</td><td>schwankendem Verbrauch, laufender Bestandsführung</td><td>gleichmäßigem Verbrauch, festen Liefertagen</td></tr><tr><td>MAKEL-Beispiel</td><td>Hoodie-Rohlinge</td><td>Versandkartons</td></tr></tbody></table></div>"
+      ],
+      [
+       "merke",
+       0
+      ]
+     ],
+     "short": "<p>Zwei Verfahren bestimmen den Bestellzeitpunkt: Der <button class=\"term\" data-info=\"Der Bestand, bei dessen Erreichen bestellt werden muss. Er berechnet sich aus Tagesverbrauch × Lieferzeit + Mindestbestand — also genau so viel, dass der Vorrat bis zur Ankunft der neuen Lieferung reicht.\">Meldebestand</button> löst aus — oder ein fester Termin.</p>"
+    },
+    {
+     "title": "Verbrauch, Lieferzeit und Sicherheitsbestand",
+     "body": "<p><b>Ziel</b> · Du berechnest den Meldebestand aus Tagesverbrauch, Lieferzeit und Sicherheitsbestand, erkennst die Wirkung veränderter Annahmen und begründest die Höhe des Sicherheitsbestands.</p><p>Bestellt MAKEL Studio zu spät, gehen die Rohlinge aus. Bestellt es zu früh, liegt unnötig viel im Lager.</p><h4>Den Verbrauch während der Lieferzeit abdecken</h4><p>Der Meldebestand muss so hoch sein, dass der Verbrauch während der Lieferzeit gedeckt ist und danach noch der <button class=\"term\" data-info=\"Der eiserne Bestand, der das Lager gegen Störungen absichert: verspätete Lieferung, höherer Verbrauch als geplant. Er soll im Normalfall nicht angetastet werden.\">Sicherheitsbestand</button> übrig bleibt. Daraus ergibt sich: Meldebestand gleich Tagesverbrauch mal Lieferzeit plus Sicherheitsbestand. Der Sicherheitsbestand puffert Störungen ab, etwa wenn der Lieferant später liefert oder der Verbrauch unerwartet steigt. Der <button class=\"term\" data-info=\"Die Obergrenze des Lagers, meist Mindestbestand plus Bestellmenge. Alles darüber bindet Kapital und Lagerfläche ohne Nutzen.\">Höchstbestand</button> begrenzt das Lager nach oben.</p><h4>Was passiert, wenn sich Annahmen ändern?</h4><div class=\"scroll\"><table><thead><tr><th>Situation</th><th>Tagesverbrauch</th><th>Lieferzeit</th><th>Sicherheitsbestand</th><th>Meldebestand</th></tr></thead><tbody><tr><td>Ausgangslage</td><td>40 Stück</td><td>5 Tage</td><td>100 Stück</td><td>300 Stück</td></tr><tr><td>Lieferant verlängert Lieferzeit</td><td>40 Stück</td><td>8 Tage</td><td>100 Stück</td><td>420 Stück</td></tr><tr><td>Weihnachtsgeschäft</td><td>70 Stück</td><td>5 Tage</td><td>150 Stück</td><td>500 Stück</td></tr><tr><td>neuer Lieferant mit kurzer, sicherer Lieferzeit</td><td>40 Stück</td><td>3 Tage</td><td>60 Stück</td><td>180 Stück</td></tr></tbody></table></div><p>Längere Lieferzeit oder höherer Verbrauch erhöhen den Meldebestand. Ein schneller, zuverlässiger Lieferant erlaubt einen niedrigeren Meldebestand und weniger Kapitalbindung.</p><p>Wie hoch der Sicherheitsbestand sein sollte, ist eine Abwägung. Ein hoher Puffer schützt vor Engpässen, bindet aber Kapital und Platz. Ein niedriger spart Kosten, riskiert aber Stillstand in der Veredelung. Maßstab sind die Erfahrungen: Wie oft und wie stark schwankten Verbrauch und Lieferzeit in der Vergangenheit? Und was kostet ein Engpass? Bei den schwarzen Hoodie-Rohlingen, ohne die kaum ein Auftrag läuft, ist ein höherer Puffer gerechtfertigt als bei einer selten genutzten Farbe.</p><details><summary>Sonderfall verstehen: Arbeitstage und Kalendertage</summary><p>Lieferzeit und Verbrauch müssen sich auf dieselben Tage beziehen. Wird an fünf Tagen pro Woche verbraucht und nennt der Lieferant eine Lieferzeit von 7 Kalendertagen, entspricht das 5 Arbeitstagen. Wer Kalendertage mit dem Verbrauch pro Arbeitstag multipliziert, bestellt zu früh.</p></details><h4>Zum Weiterdenken</h4><p>Tagesverbrauch 40 Stück, Lieferzeit 5 Tage, Sicherheitsbestand 100 Stück. Wie hoch ist der Meldebestand?</p><details><summary>Antwort anzeigen</summary><p>40 × 5 + 100 = 300 Stück.</p></details><p>Die Lieferzeit steigt von 5 auf 8 Tage. Wie ändert sich der Meldebestand bei sonst gleichen Werten?</p><details><summary>Antwort anzeigen</summary><p>Er steigt auf 40 × 8 + 100 = 420 Stück.</p></details>",
+     "blocks": [
+      [
+       "grafik",
+       {
+        "typ": "grafik",
+        "variante": "lagerkurve",
+        "kopf": "Der Sägezahn",
+        "titel": "Wann müssen Rohlinge bestellt werden?",
+        "lead": "Vier Zahlen, ein Bild. Schieb die Werte und sieh, wie die Meldelinie wandert.",
+        "eingaben": {
+         "verbrauch": {
+          "label": "Tagesverbrauch in Stück",
+          "start": 40,
+          "min": 5,
+          "max": 200,
+          "schritt": 5
+         },
+         "lieferzeit": {
+          "label": "Lieferzeit in Arbeitstagen",
+          "start": 5,
+          "min": 1,
+          "max": 20,
+          "schritt": 1
+         },
+         "mindest": {
+          "label": "Sicherheitsbestand in Stück",
+          "start": 100,
+          "min": 0,
+          "max": 800,
+          "schritt": 20
+         },
+         "menge": {
+          "label": "Bestellmenge in Stück",
+          "start": 700,
+          "min": 100,
+          "max": 3000,
+          "schritt": 50
+         }
+        },
+        "regel": "Meldebestand = Tagesverbrauch × Lieferzeit + Sicherheitsbestand. Mit den Startwerten: 40 × 5 + 100 = 300 Stück."
+       }
+      ],
+      [
+       "merke",
+       1
+      ]
+     ],
+     "short": "<p>Der Meldebestand deckt den Verbrauch während der Lieferzeit und lässt den <button class=\"term\" data-info=\"Der eiserne Bestand, der das Lager gegen Störungen absichert: verspätete Lieferung, höherer Verbrauch als geplant. Er soll im Normalfall nicht angetastet werden.\">Sicherheitsbestand</button> übrig. Der <button class=\"term\" data-info=\"Die Obergrenze des Lagers, meist Mindestbestand plus Bestellmenge. Alles darüber bindet Kapital und Lagerfläche ohne Nutzen.\">Höchstbestand</button> begrenzt das Lager nach oben.</p>"
+    },
+    {
+     "title": "Bestellkosten gegen Lagerkosten",
+     "body": "<p><b>Ziel</b> · Du stellst den Zielkonflikt zwischen Bestell- und Lagerkosten in einer Tabelle und im Diagramm mit beschrifteten Achsen dar, liest das Kostenminimum ab und nennst die Modellannahmen, unter denen es gilt.</p><p>Bestellt MAKEL Studio selten große Mengen oder oft kleine? Beides kostet, nur unterschiedlich.</p><h4>Zwei Kostenarten, die gegeneinander laufen</h4><p><strong>Bestellkosten</strong> entstehen mit jeder Bestellung: Angebot einholen, bestellen, Wareneingang prüfen, Rechnung buchen. Wer große Mengen bestellt, bestellt seltener und spart Bestellkosten. <strong>Lagerkosten</strong> entstehen für den Bestand: Zinsen auf das gebundene Kapital, Lagerplatz, Versicherung, Schwund. Wer große Mengen bestellt, hat im Durchschnitt mehr auf Lager und zahlt mehr Lagerkosten. Die optimale Menge minimiert die Summe aus beiden.</p><p>Im Diagramm zeigt die waagerechte Achse die Bestellmenge in Stück, die senkrechte die Kosten in Euro pro Jahr. Die Bestellkosten fallen mit wachsender Menge als Kurve ab, die Lagerkosten steigen als Gerade, die Gesamtkosten bilden eine Mulde. Ihr tiefster Punkt ist die optimale Bestellmenge.</p><h4>Die Kurven ablesen</h4><div class=\"scroll\"><table><thead><tr><th>Bestellmenge</th><th>Bestellungen pro Jahr</th><th>Bestellkosten</th><th>Lagerkosten</th><th>Gesamtkosten</th></tr></thead><tbody><tr><td>500 Stück</td><td>20</td><td>1.000 €</td><td>500 €</td><td>1.500 €</td></tr><tr><td>707 Stück</td><td>≈ 14,1</td><td>≈ 707 €</td><td>≈ 707 €</td><td>≈ 1.414 €</td></tr><tr><td>1.000 Stück</td><td>10</td><td>500 €</td><td>1.000 €</td><td>1.500 €</td></tr><tr><td>2.000 Stück</td><td>5</td><td>250 €</td><td>2.000 €</td><td>2.250 €</td></tr></tbody></table></div><p>Im Minimum sind Bestell- und Lagerkosten gleich hoch. Zwischen 500 und 1.000 Stück ändern sich die Gesamtkosten kaum; das Minimum ist flach.</p><p>Das flache Minimum ist eine wichtige Erkenntnis für die Praxis. Ob MAKEL Studio 700 oder 800 Rohlinge bestellt, macht kaum einen Unterschied in den Kosten. Deshalb kann die Bestellmenge an Kartongrößen, Lieferantenmindestmengen oder Lagerplatz angepasst werden, ohne viel zu verlieren. Teuer wird es erst bei deutlichen Abweichungen, etwa bei 2.000 Stück auf einmal.</p><details><summary>Grundlagen nachlesen: Was das Modell voraussetzt</summary><p>Das Diagramm gilt unter vereinfachten Annahmen: gleichmäßiger Verbrauch, fester Preis ohne Mengenrabatt, Lagerkosten auf den durchschnittlichen Bestand von der halben Bestellmenge, pünktliche vollständige Lieferung und unbegrenzter Lagerplatz. Trifft eine Annahme nicht zu, verschiebt sich das Optimum, und die Rechnung muss angepasst werden.</p></details><h4>Zum Weiterdenken</h4><p>Welche Kosten sinken mit größerer Bestellmenge, welche steigen?</p><details><summary>Antwort anzeigen</summary><p>Die Bestellkosten pro Jahr sinken, weil seltener bestellt wird. Die Lagerkosten steigen, weil der durchschnittliche Bestand größer ist.</p></details><p>Was zeigen die beiden Achsen im Diagramm der optimalen Bestellmenge?</p><details><summary>Antwort anzeigen</summary><p>Waagerecht die Bestellmenge in Stück, senkrecht die Kosten in Euro pro Jahr.</p></details><button class=\"smallLink\" data-do=\"same:2:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Bestellungen pro Jahr</th><th>Menge je Bestellung</th><th>Bestellkosten</th><th>Lagerkosten</th><th>Summe</th></tr></thead><tbody><tr><td>2</td><td>5.000</td><td>100 €</td><td>5.000 €</td><td>5.100 €</td></tr><tr><td>10</td><td>1.000</td><td>500 €</td><td>1.000 €</td><td>1.500 €</td></tr><tr><td>14</td><td>≈ 714</td><td>700 €</td><td>≈ 714 €</td><td>≈ 1.414 €</td></tr><tr><td>50</td><td>200</td><td>2.500 €</td><td>200 €</td><td>2.700 €</td></tr><tr><td colspan=\"5\">Annahmen: Jahresbedarf 10.000 Stück, Bestellkosten 50 € je Bestellung, Lagerkosten 2 € je Stück und Jahr auf den durchschnittlichen Bestand (halbe Bestellmenge).</td></tr></tbody></table></div>"
+      ],
+      [
+       "grafik",
+       {
+        "typ": "grafik",
+        "variante": "bestellmenge",
+        "kopf": "Das Modell",
+        "titel": "Wo die Gesamtkosten am niedrigsten sind",
+        "lead": "Drei Werte, drei Kurven. Ändere Bedarf oder Kosten und beobachte, wohin das Minimum wandert.",
+        "eingaben": {
+         "bedarf": {
+          "label": "Jahresbedarf in Stück",
+          "start": 10000,
+          "min": 100,
+          "max": 100000,
+          "schritt": 100
+         },
+         "bestellkosten": {
+          "label": "Kosten je Bestellung in €",
+          "start": 50,
+          "min": 1,
+          "max": 1000,
+          "schritt": 1
+         },
+         "lagerkosten": {
+          "label": "Lagerkosten je Stück und Jahr in €",
+          "start": 2,
+          "min": 0.1,
+          "max": 50,
+          "schritt": 0.1
+         }
+        },
+        "annahmen": [
+         "Der Verbrauch ist über das Jahr gleichmäßig.",
+         "Der Einkaufspreis ist fest, es gibt keinen Mengenrabatt.",
+         "Lagerkosten fallen auf den durchschnittlichen Bestand an, also die halbe Bestellmenge.",
+         "Jede Lieferung kommt vollständig und pünktlich; Lagerplatz und Kapital sind unbegrenzt."
+        ],
+        "regel": "Bestellkosten = Jahresbedarf ÷ Bestellmenge × Kosten je Bestellung; Lagerkosten = Bestellmenge ÷ 2 × Lagerkosten je Stück. Das Minimum der Summe liegt dort, wo beide gleich hoch sind."
+       }
+      ],
+      [
+       "merke",
+       2
+      ]
+     ],
+     "short": "<p>Große Mengen sparen Bestellkosten und erhöhen Lagerkosten. <mark>Die optimale Menge minimiert die Summe aus beiden.</mark></p>"
+    },
+    {
+     "title": "Optimale Menge und Grenzen des Modells",
+     "body": "<p><b>Ziel</b> · Du berechnest die optimale Bestellmenge mit der Andler-Formel, passt das Ergebnis an Gebinde an und prüfst mit einem Gesamtkostenvergleich, ob sich ein Mengenrabatt lohnt.</p><p>Die Formel liefert eine Zahl. Ob MAKEL Studio genau diese Menge bestellt, ist eine zweite Frage.</p><h4>Die Formel und ihr Ergebnis</h4><p>Die <button class=\"term\" data-info=\"Die Menge, bei der die Summe aus Bestellkosten und Lagerkosten am kleinsten ist. Große Mengen senken die Bestellkosten je Stück, treiben aber die Lagerkosten — die optimale Menge liegt dazwischen.\">optimale Bestellmenge</button> lässt sich im vereinfachten Modell mit der Andler-Formel berechnen: Wurzel aus zwei mal Jahresbedarf mal Kosten je Bestellung, geteilt durch Lagerkosten je Stück und Jahr. Für 10.000 Rohlinge, 50 € je Bestellung und 2 € Lagerkosten ergeben sich rund 707 Stück. Das Ergebnis ist ein Richtwert. In der Praxis wird es an Gebinde angepasst, und ein Mengenrabatt wird gesondert geprüft, weil die Formel konstante Preise annimmt.</p><h4>Lohnt sich der Rabatt ab 1.000 Stück?</h4><div class=\"scroll\"><table><thead><tr><th>Kostenart pro Jahr</th><th>700 Stück je Bestellung</th><th>1.000 Stück mit 3 % Rabatt</th></tr></thead><tbody><tr><td>Materialkosten 10.000 Shirt-Rohlinge × 4,00 € bzw. 3,88 €</td><td>40.000,00 €</td><td>38.800,00 €</td></tr><tr><td>Bestellkosten</td><td>10.000 ÷ 700 × 50 € ≈ 714,29 €</td><td>10 × 50 € = 500,00 €</td></tr><tr><td>Lagerkosten</td><td>700 ÷ 2 × 2 € = 700,00 €</td><td>1.000 ÷ 2 × 2 € = 1.000,00 €</td></tr><tr><td>Gesamtkosten</td><td>41.414,29 €</td><td>40.300,00 €</td></tr></tbody></table></div><p>Mit Rabatt spart MAKEL Studio rund 1.114 € pro Jahr. Der Rabatt auf das Material übersteigt die zusätzlichen Lagerkosten deutlich.</p><p>Der Vergleich zeigt, warum die Formel allein nicht reicht. Sie optimiert nur Bestell- und Lagerkosten und übersieht den Materialpreis, der hier mit 40.000 € um ein Vielfaches größer ist. Schon 3 % Rabatt darauf wiegen mehr als die 300 € höheren Lagerkosten. Vor der Entscheidung prüft der Einkauf aber noch, ob für 1.000 Rohlinge Platz ist und ob sie innerhalb der Saison verbraucht werden; Rohlinge in Modefarben können sonst veralten.</p><details><summary>Fälle vergleichen: Lagerkosten aus Zinsen</summary><p>Ein großer Teil der Lagerkosten sind Zinsen auf das gebundene Kapital. Steigen die Zinsen, steigen auch die Lagerkosten je Stück, und die optimale Bestellmenge sinkt. Bei niedrigen Zinsen lohnt es sich eher, größere Mengen auf Lager zu nehmen.</p></details><h4>Zum Weiterdenken</h4><p>Jahresbedarf 10.000 Stück, 50 € je Bestellung, 2 € Lagerkosten je Stück und Jahr. Wie hoch ist die optimale Bestellmenge?</p><details><summary>Antwort anzeigen</summary><p>√(2 × 10.000 × 50 ÷ 2) = √500.000 ≈ 707 Stück.</p></details><p>Warum muss ein Mengenrabatt gesondert geprüft werden?</p><details><summary>Antwort anzeigen</summary><p>Weil die Andler-Formel konstante Preise annimmt. Nur ein Gesamtkostenvergleich mit Material-, Bestell- und Lagerkosten zeigt, ob sich der Rabatt lohnt.</p></details><button class=\"smallLink\" data-do=\"same:3:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Schritt</th><th>Rohlinge bei MAKEL</th></tr></thead><tbody><tr><td>Formel</td><td>q* = √(2 × Jahresbedarf × Bestellkosten ÷ Lagerkosten je Stück)</td></tr><tr><td>Einsetzen</td><td>√(2 × 10.000 × 50 ÷ 2) = √500.000</td></tr><tr><td>Ergebnis</td><td>≈ 707 Stück</td></tr><tr><td>Praxis</td><td>Kartons zu 50 → 700 Stück; Mengenrabatt ab 1.000 gesondert prüfen</td></tr></tbody></table></div>"
+      ],
+      [
+       "check",
+       0
+      ],
+      [
+       "merke",
+       3
+      ]
+     ],
+     "short": "<p>Die <button class=\"term\" data-info=\"Die Menge, bei der die Summe aus Bestellkosten und Lagerkosten am kleinsten ist. Große Mengen senken die Bestellkosten je Stück, treiben aber die Lagerkosten — die optimale Menge liegt dazwischen.\">optimale Bestellmenge</button> lässt sich im vereinfachten Modell mit der Andler-Formel berechnen.</p>"
+    }
+   ],
+   "intro": "Bestellpunkt oder fester Rhythmus, Meldebestand und Sicherheitsbestand — und warum die optimale Bestellmenge ein Kompromiss ist.",
+   "quiz": [
+    {
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K2 · Wann und wie viel bestellen?",
+     "zu": "ik2024-lf04.html#k02",
+     "art": "check",
+     "id": "ik2024-lf04-k02-a4-c1",
+     "frage": "Der Lieferant gewährt ab 1.000 Stück 3 % Rabatt; die Andler-Formel ergibt 707 Stück. Was ist richtig?",
+     "optionen": [
+      {
+       "id": "ik2024-lf04-k02-a4-c1-ob27d397cb110",
+       "text": "707 Stück bestellen — die Formel ist optimal.",
+       "richtig": false,
+       "echo": "Die Formel nimmt konstante Preise an. Einen Mengenrabatt berücksichtigt sie nicht."
+      },
+      {
+       "id": "ik2024-lf04-k02-a4-c1-o14a8f1a575e0",
+       "text": "Beide Varianten mit Bestell-, Lager- und Materialkosten durchrechnen und vergleichen.",
+       "richtig": true,
+       "echo": "Richtig. Der Rabatt kann die höheren Lagerkosten ausgleichen — oder auch nicht. Nur der Gesamtvergleich zeigt es."
+      },
+      {
+       "id": "ik2024-lf04-k02-a4-c1-oe97eb14ec5e1",
+       "text": "Immer 1.000 Stück bestellen, weil Rabatt immer günstiger ist.",
+       "richtig": false,
+       "echo": "Höhere Lagerkosten und Kapitalbindung können den Rabatt aufzehren."
+      }
+     ],
+     "beruf": "ik"
+    }
+   ],
+   "cards": [
+    {
+     "id": "ik2024-lf04-k02-a1-m1",
+     "frage": "Was löst beim Bestellpunktverfahren und was beim Bestellrhythmusverfahren die Bestellung aus?",
+     "antwort": "Beim Bestellpunktverfahren löst der Meldebestand die Bestellung aus, beim Bestellrhythmusverfahren der feste Termin.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K2 · Wann und wie viel bestellen?",
+     "zu": "ik2024-lf04.html#k02",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf04-k02-a2-m1",
+     "frage": "Wie berechnet man den Meldebestand, und wozu dient der Sicherheitsbestand?",
+     "antwort": "Meldebestand = Tagesverbrauch × Lieferzeit + Sicherheitsbestand; der Sicherheitsbestand ist darin schon enthalten.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K2 · Wann und wie viel bestellen?",
+     "zu": "ik2024-lf04.html#k02",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf04-k02-a3-m1",
+     "frage": "Welcher Zielkonflikt steckt hinter der optimalen Bestellmenge?",
+     "antwort": "Große Mengen sparen Bestellkosten und erhöhen Lagerkosten, kleine Mengen umgekehrt — die optimale Bestellmenge minimiert die Summe.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K2 · Wann und wie viel bestellen?",
+     "zu": "ik2024-lf04.html#k02",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf04-k02-a4-m1",
+     "frage": "Wie lautet die vereinfachte Formel für die optimale Bestellmenge, und welche Grenzen hat sie?",
+     "antwort": "q* = √(2 × Jahresbedarf × Bestellkosten ÷ Lagerkosten je Stück) ist ein Richtwert unter vereinfachten Annahmen — Rabatte, Gebinde und Lagerplatz prüft man zusätzlich.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K2 · Wann und wie viel bestellen?",
+     "zu": "ik2024-lf04.html#k02",
+     "beruf": "ik"
+    }
+   ],
+   "tests": [
+    {
+     "id": "ik2024-lf04-k02-t1",
+     "frage": "Tagesverbrauch 40 Stück, Lieferzeit fünf Arbeitstage, Sicherheitsbestand 100 Stück; gleichmäßiger Verbrauch und sichere Lieferzeit. Berechne den Meldebestand.",
+     "typ": "Rechnung",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K2 · Wann und wie viel bestellen?",
+     "zu": "ik2024-lf04.html#k02",
+     "beruf": "ik",
+     "antwort": "40 × 5 + 100 = 300 Stück. Der Sicherheitsbestand ist darin bereits enthalten."
+    },
+    {
+     "id": "ik2024-lf04-k02-t2",
+     "frage": "Jahresbedarf 10.000 Stück, Kosten je Bestellung 50 €, jährliche Lagerkosten 2 € je Stück. Berechne die optimale Bestellmenge und nenne eine Modellannahme.",
+     "typ": "Rechnung",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K2 · Wann und wie viel bestellen?",
+     "zu": "ik2024-lf04.html#k02",
+     "beruf": "ik",
+     "antwort": "q* = √(2 × 10.000 × 50 ÷ 2) = √500.000 ≈ 707 Stück. Annahmen sind zum Beispiel gleichmäßiger Verbrauch, konstante Preise ohne Mengenrabatt und unbegrenzter Lagerplatz. Das Ergebnis ist ein Richtwert, keine Vorschrift."
+    },
+    {
+     "id": "ik2024-lf04-k02-t3",
+     "frage": "Der Lieferant verlängert die Lieferzeit von 5 auf 8 Arbeitstage. Was bedeutet das für den Meldebestand der Rohlinge (Tagesverbrauch 40, Sicherheitsbestand 100)?",
+     "typ": "Fall",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K2 · Wann und wie viel bestellen?",
+     "zu": "ik2024-lf04.html#k02",
+     "beruf": "ik",
+     "antwort": "Neuer Meldebestand: 40 × 8 + 100 = 420 Stück statt 300. Es muss früher bestellt werden, sonst wird der Sicherheitsbestand angegriffen."
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "nummer": 3,
+   "titel": "Lieferanten und Bezugsquellen",
+   "minuten": 20,
+   "key": "ik2024-lf04.html#k03",
+   "summary": "<ul><li>Bezugsquellen: intern (Lieferantendatei) und extern (Plattformen, Messen, Verbände).</li><li>Neue Lieferanten auf Existenz, Qualität und Zuverlässigkeit prüfen.</li><li>Ein Lieferant: Konditionen, wenig Aufwand, Abhängigkeit. Mehrere: weniger Risiko, mehr Aufwand.</li><li>International: oft günstiger, aber Lieferzeit, Kurs, Zoll und Kontrolle als Risiken.</li><li>Digitale B2B-Beschaffung beschleunigt, ersetzt aber keine Prüfung.</li><li>Anfrage: Spezifikation, Menge, Termin, Lieferort, erbetene Bedingungen, Frist — unverbindlich.</li></ul>",
+   "tip": "Bei Strategiefragen (ein oder mehrere Lieferanten, regional oder international) gibt es keine pauschal richtige Antwort — Punkte bringt die Abwägung mit konkreten Kriterien aus dem Fall.",
+   "parts": [
+    {
+     "title": "Bezugsquellen finden und prüfen",
+     "body": "<p><b>Ziel</b> · Du wählst interne und externe Bezugsquellen für einen Lieferantenbedarf aus und prüfst einen neuen Lieferanten auf Existenz, Qualität und Zuverlässigkeit, bevor er in die Lieferantendatei aufgenommen wird.</p><p>MAKEL Studio sucht einen zweiten Lieferanten für Hoodie-Rohlinge. Zuerst muss klar sein, wo man sucht und wem man vertrauen kann.</p><h4>Wo Lieferanten zu finden sind</h4><p>Die erste Quelle ist die eigene <strong>Lieferantendatei</strong>: Sie enthält bekannte Lieferanten mit Konditionen, Bewertungen und Erfahrungen. Reicht sie nicht, helfen <strong>externe Quellen</strong>: B2B-Plattformen und Branchenverzeichnisse für einen schnellen Überblick, Fachmessen, auf denen man Muster prüfen kann, Kammern und Verbände mit geprüften Kontakten. Neue Lieferanten werden geprüft, bevor sie in die Lieferantendatei kommen. Ein professioneller Internetauftritt beweist noch nicht, dass ein Unternehmen zuverlässig liefert.</p><h4>Prüfung eines neuen Rohlinglieferanten</h4><div class=\"scroll\"><table><thead><tr><th>Prüfschritt</th><th>Frage</th><th>Ergebnis bei „Textil Norte\" aus Portugal</th></tr></thead><tbody><tr><td>Existenz</td><td>Gibt es das Unternehmen, wer vertritt es?</td><td>im Handelsregister eingetragen, seit 2011 tätig</td></tr><tr><td>Qualität</td><td>Entsprechen die Rohlinge der Spezifikation?</td><td>Muster bestellt, Druckprobe in der Veredelung bestanden</td></tr><tr><td>Zuverlässigkeit</td><td>Liefert es pünktlich und vollständig?</td><td>zwei Referenzen von deutschen Labels, Probebestellung über 200 Stück</td></tr><tr><td>Nachweise</td><td>Welche Zertifikate liegen vor, wofür gelten sie?</td><td>Schadstoffprüfung für die Hoodie-Linie, Sozialaudit vom Vorjahr</td></tr></tbody></table></div><p>Textil Norte besteht die Prüfung und wird mit dem Vermerk „Probebestellung abwarten\" in die Lieferantendatei aufgenommen.</p><p>Die Prüfung schützt vor Ausfällen und Betrug. Gerade auf internationalen Plattformen gibt es Anbieter, die nicht existieren oder minderwertige Ware liefern. Eine kleine Probebestellung vor dem ersten großen Auftrag zeigt, ob Qualität, Lieferzeit und Kommunikation stimmen. Die Ergebnisse werden in der Lieferantendatei dokumentiert, damit spätere Bestellungen darauf aufbauen können.</p><details><summary>Grundlagen nachlesen: Lieferantenbewertung</summary><p>Bestehende Lieferanten werden regelmäßig bewertet, etwa nach Termintreue, Qualität, Preis und Kommunikation. Die Bewertung zeigt, ob ein Lieferant weiter bevorzugt wird oder ob Alternativen gesucht werden müssen.</p></details><h4>Zum Weiterdenken</h4><p>Welche internen und externen Bezugsquellen gibt es?</p><details><summary>Antwort anzeigen</summary><p>Intern die Lieferantendatei; extern B2B-Plattformen, Branchenverzeichnisse, Fachmessen, Kammern und Verbände.</p></details><p>Warum wird ein neuer Lieferant vor der ersten großen Bestellung geprüft?</p><details><summary>Antwort anzeigen</summary><p>Damit MAKEL Studio nicht auf einen Anbieter hereinfällt, der nicht existiert, schlecht liefert oder unzuverlässig ist.</p></details><button class=\"smallLink\" data-do=\"same:0:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Quelle</th><th>Art</th><th>Nutzen</th></tr></thead><tbody><tr><td>Lieferantendatei</td><td>intern</td><td>Erfahrungen, Bewertungen, Konditionen</td></tr><tr><td>B2B-Plattformen, Branchenverzeichnisse</td><td>extern</td><td>Schneller Überblick über Anbieter</td></tr><tr><td>Fachmessen</td><td>extern</td><td>Muster ansehen, Kontakte knüpfen</td></tr><tr><td>Kammern und Verbände</td><td>extern</td><td>Geprüfte Kontakte, Marktinformationen</td></tr></tbody></table></div>"
+      ],
+      [
+       "merke",
+       0
+      ]
+     ],
+     "short": "<p>Bezugsquellen liegen intern und extern. <mark>Neue Lieferanten werden geprüft, bevor sie in die Lieferantendatei kommen.</mark></p>"
+    },
+    {
+     "title": "Ein, zwei oder mehrere Lieferanten",
+     "body": "<p><b>Ziel</b> · Du vergleichst Single und Multiple Sourcing für ein Material nach Konditionen, Aufwand und Ausfallrisiko und begründest eine Aufteilung des Bedarfs auf Lieferanten.</p><p>Lieferant A bietet Rabatt, wenn MAKEL Studio alles bei ihm kauft. Im letzten Jahr hatte A aber eine dreiwöchige Lieferpause.</p><h4>Ein Lieferant oder mehrere</h4><p>Beim <strong>Single Sourcing</strong> bezieht MAKEL Studio ein Material nur von einem Lieferanten. Das bündelt das Volumen, bringt bessere Konditionen und wenig Abstimmungsaufwand, schafft aber Abhängigkeit. Beim <strong>Multiple Sourcing</strong> wird der Bedarf auf mehrere Lieferanten verteilt. Das senkt das Ausfallrisiko und erhält Wettbewerb, kostet aber mehr Aufwand, und die Ware zweier Hersteller kann sich unterscheiden. Wie viele Lieferanten ein Material braucht, ist eine Abwägung.</p><h4>Rechnung: Rabatt gegen Ausfallrisiko</h4><div class=\"scroll\"><table><thead><tr><th>Größe</th><th>alles bei A mit 2 % Rabatt</th><th>70 % bei A ohne Rabatt, 30 % bei B (+3 %)</th></tr></thead><tbody><tr><td>Rohlingkosten pro Jahr</td><td>168.000 € × 0,98 = 164.640 €</td><td>117.600 € + 51.912 € = 169.512 €</td></tr><tr><td>Mehrkosten gegenüber Variante A</td><td>—</td><td>4.872 €</td></tr><tr><td>Folgen einer dreiwöchigen Lieferpause</td><td>Veredelung steht, ca. 20 Aufträge verspätet</td><td>B liefert 30 %, wichtigste Aufträge laufen weiter</td></tr><tr><td>geschätzter Deckungsbeitragsverlust bei Lieferpause</td><td>15.000 € bis 25.000 €</td><td>5.000 € bis 8.000 €</td></tr></tbody></table></div><p>Die Aufteilung kostet rund 4.900 € pro Jahr. Tritt eine Lieferpause wie im Vorjahr auf, verhindert sie einen deutlich größeren Schaden.</p><p>Die Entscheidung hängt davon ab, wie wahrscheinlich ein Ausfall ist und wie teuer er wäre. Bei den schwarzen Hoodie-Rohlingen, ohne die kaum ein Auftrag läuft, spricht viel für zwei Lieferanten. Bei Etiketten, die leicht zu ersetzen sind und kaum etwas kosten, lohnt sich der Aufwand nicht. MAKEL Studio teilt deshalb nur die kritischen A-Materialien auf und prüft vorher, ob die Rohlinge von B beim Druck genauso reagieren wie die von A.</p><details><summary>Fälle vergleichen: Dual Sourcing</summary><p>Eine häufige Mittellösung ist das Dual Sourcing: ein Hauptlieferant mit dem größten Anteil und ein zweiter, der regelmäßig kleinere Mengen liefert. So bleibt der zweite Lieferant eingearbeitet und kann bei einem Ausfall schnell mehr übernehmen.</p></details><h4>Zum Weiterdenken</h4><p>Welchen Hauptnachteil hat Single Sourcing?</p><details><summary>Antwort anzeigen</summary><p>Die Abhängigkeit: Fällt der einzige Lieferant aus, steht die Produktion.</p></details><p>Warum lohnt sich Multiple Sourcing nicht für jedes Material?</p><details><summary>Antwort anzeigen</summary><p>Weil es Aufwand kostet. Bei günstigen, leicht ersetzbaren Materialien ist das Ausfallrisiko gering.</p></details>",
+     "blocks": [
+      [
+       "grafik",
+       {
+        "typ": "grafik",
+        "variante": "vergleich",
+        "kopf": "Abhängigkeit gegen Aufwand",
+        "titel": "Single oder Multiple Sourcing",
+        "lead": "Links ein Lieferant, rechts mehrere.",
+        "seiten": [
+         {
+          "name": "Ein Lieferant",
+          "ton": "gold",
+          "punkte": [
+           {
+            "text": "Bessere Konditionen durch Bündelung",
+            "detail": "Der Lieferant bekommt das ganze Volumen und gewährt eher Rabatte."
+           },
+           {
+            "text": "Wenig Abstimmungsaufwand",
+            "detail": "Ein Ansprechpartner, eine Qualität, ein Ablauf."
+           },
+           {
+            "text": "Hohe Abhängigkeit",
+            "detail": "Fällt der Lieferant aus, steht die Veredelung — wie bei der dreiwöchigen Lieferpause im letzten Jahr."
+           }
+          ]
+         },
+         {
+          "name": "Mehrere Lieferanten",
+          "ton": "gruen",
+          "punkte": [
+           {
+            "text": "Geringeres Ausfallrisiko",
+            "detail": "Fällt einer aus, kann der andere zumindest einen Teil liefern."
+           },
+           {
+            "text": "Wettbewerb zwischen den Lieferanten",
+            "detail": "Preise und Leistungen lassen sich vergleichen und verhandeln."
+           },
+           {
+            "text": "Mehr Aufwand, mögliche Qualitätsunterschiede",
+            "detail": "Zwei Abläufe, zwei Ansprechpartner; Rohlinge zweier Hersteller können sich beim Druck unterschiedlich verhalten."
+           }
+          ]
+         }
+        ],
+        "regel": "Keine Strategie ist generell besser. Entscheidend sind Material, Marktlage, Ausfallrisiko und Kosten."
+       }
+      ],
+      [
+       "merke",
+       1
+      ]
+     ],
+     "short": "<p>Wie viele Lieferanten ein Material braucht, ist eine Abwägung zwischen Konditionen und Risiko.</p>"
+    },
+    {
+     "title": "Regional, international und digital",
+     "body": "<p><b>Ziel</b> · Du wägst regionale, internationale und digitale Beschaffung nach Kosten, Lieferzeit und Risiken ab, vergleichst Lieferanten anhand belegbarer Sozial- und Umweltkriterien und benennst, was Zertifikate und Audits nachweisen und was nicht.</p><p>Ein Lieferant in Südasien bietet Hoodie-Rohlinge deutlich günstiger an als der portugiesische. Der Preis ist nur ein Teil der Entscheidung.</p><h4>Nah, fern und auf Plattformen</h4><p><strong>Regionale Beschaffung</strong> bringt kurze Lieferzeiten, einfache Kommunikation und die Möglichkeit, den Lieferanten zu besuchen. <strong>Internationale Beschaffung</strong> bietet oft günstigere Preise und Materialien, die es regional nicht gibt, bringt aber Risiken: lange Transportwege, Wechselkurse, Zoll, Sprache und schwer überprüfbare Arbeitsbedingungen. <strong>Digitale B2B-Plattformen</strong> machen Anbieter weltweit schnell vergleichbar, ersetzen aber keine Lieferantenprüfung. Die Beschaffung hat außerdem Folgen über MAKEL Studio hinaus: für die Menschen, die die Rohlinge herstellen, und für die Umwelt entlang der Lieferkette.</p><h4>Lieferantenvergleich mit Sozial- und Umweltkriterien</h4><div class=\"scroll\"><table><thead><tr><th>Kriterium</th><th>Textil Norte, Portugal</th><th>Anbieter aus Südasien</th><th>Was der Nachweis belegt</th></tr></thead><tbody><tr><td>Preis je Rohling</td><td>14,00 €</td><td>9,50 € zzgl. ca. 1,20 € Fracht und Zoll</td><td>—</td></tr><tr><td>Lieferzeit</td><td>5 Arbeitstage</td><td>6 bis 8 Wochen</td><td>—</td></tr><tr><td>Schadstoffe</td><td>Schadstoffprüfung für die Hoodie-Linie</td><td>Schadstoffprüfung vorgelegt</td><td>geprüfte Schadstoffgrenzen im Produkt, nichts über Löhne oder Arbeitsschutz</td></tr><tr><td>Arbeitsbedingungen</td><td>Sozialaudit vom Vorjahr, Besuch möglich</td><td>Sozialaudit vom Vorjahr, Näherei arbeitet mit Subunternehmen</td><td>Zustand am Audittag in der geprüften Fabrik, nicht bei Subunternehmen</td></tr><tr><td>Umwelt</td><td>Bio-Baumwolle mit Zertifizierung der Verarbeitungskette</td><td>keine Angaben</td><td>Herkunft und Verarbeitung nach Standard, nur für zertifizierte Ware</td></tr><tr><td>Transport</td><td>Lkw, ca. 2.000 km</td><td>Seefracht, ca. 15.000 km</td><td>—</td></tr></tbody></table></div><p>Der südasiatische Anbieter ist auch mit Fracht und Zoll günstiger. Für die Arbeitsbedingungen bei den Subunternehmen und für die Umweltwirkung fehlen aber Belege, und die lange Lieferzeit passt schlecht zum Saisongeschäft.</p><p>Nachweise sind wichtig, aber begrenzt. Eine Schadstoffprüfung sagt, dass die Ware keine schädlichen Stoffe über bestimmten Grenzwerten enthält, aber nichts über Löhne oder Arbeitsschutz. Ein Sozialaudit zeigt den Zustand an einem Tag in einer bestimmten Fabrik; angekündigte Audits und Subunternehmen, die nicht geprüft werden, sind bekannte Schwachstellen. Wer verantwortungsvoll beschaffen will, fragt deshalb genau nach: Wofür gilt das Zertifikat, wer hat geprüft, wann, und welche Produktionsstufen sind erfasst? Und er nimmt Lücken in die Entscheidung auf, statt sie mit einem Siegel zu überdecken.</p><details><summary>Zusammenhang entdecken: Anforderungen von Kunden und Gesetzgeber</summary><p>Gesetze zur Sorgfalt in Lieferketten verpflichten bisher vor allem große Unternehmen. MAKEL Studio mit 92 Beschäftigten fällt nicht direkt darunter. Große Firmenkunden geben ihre Anforderungen aber oft vertraglich an Zulieferer weiter, etwa mit einem Verhaltenskodex. Wer Belege für seine Lieferkette hat, kann solche Kunden leichter gewinnen.</p></details><h4>Zum Weiterdenken</h4><p>Was belegt eine Schadstoffprüfung für Textilien, und was nicht?</p><details><summary>Antwort anzeigen</summary><p>Dass bestimmte Schadstoffgrenzwerte im Produkt eingehalten sind. Über Arbeitsbedingungen und Löhne sagt sie nichts.</p></details><p>Warum ist ein Sozialaudit nur ein begrenzter Nachweis?</p><details><summary>Antwort anzeigen</summary><p>Weil es den Zustand an einem Tag in der geprüften Fabrik zeigt. Subunternehmen und spätere Veränderungen erfasst es nicht.</p></details>",
+     "blocks": [
+      [
+       "zuordnen",
+       0
+      ],
+      [
+       "merke",
+       2
+      ]
+     ],
+     "short": "<p>Regional heißt schnell und einfach, international oft günstiger — mit zusätzlichen Risiken.</p>"
+    },
+    {
+     "title": "Die vollständige Anfrage",
+     "body": "<p><b>Ziel</b> · Du formulierst eine vollständige, unverbindliche Anfrage an Lieferanten auf Deutsch und Englisch, die Spezifikation, Menge, Termin, Lieferort, erbetene Bedingungen und Nachweise nennt, und stellst sicher, dass alle Anbieter dieselbe Anfrage erhalten.</p><p>Damit sich Angebote vergleichen lassen, müssen alle Lieferanten auf dieselbe Frage antworten.</p><h4>Eine Anfrage, die Vergleiche möglich macht</h4><p>Eine <button class=\"term\" data-info=\"Die Bitte um ein Angebot. Sie ist rechtlich unverbindlich und noch keine Willenserklärung — sie löst keine Pflichten aus.\">Anfrage</button> ist unverbindlich. Je genauer sie ist, desto besser lassen sich die Angebote vergleichen. Sie nennt die <strong>Spezifikation</strong> der Ware, die <strong>Mengen</strong>, gerne mit Staffel, den <strong>Lieferort</strong>, den gewünschten <strong>Termin</strong>, die erbetenen Angaben zu Preisen, Lieferzeit, Liefer- und Zahlungsbedingungen und eine <strong>Frist</strong> für das Angebot. Wer Sozial- und Umweltkriterien vergleichen will, bittet gleich um die passenden <strong>Nachweise</strong>. Alle Anbieter erhalten dieselbe Anfrage, sonst antworten sie auf unterschiedliche Fragen.</p><h4>Die Anfrage auf Englisch</h4><div class=\"scroll\"><table><thead><tr><th>Baustein</th><th>Formulierung</th></tr></thead><tbody><tr><td>Anrede</td><td>Dear Sir or Madam,</td></tr><tr><td>Anlass</td><td>We are looking for a supplier of hoodie blanks for our textile finishing department.</td></tr><tr><td>Spezifikation und Menge</td><td>Please send us your quotation for black hoodie blanks, 100 % organic cotton, 380 g/m², sizes S–XL, for 1,000 and 2,000 pieces.</td></tr><tr><td>erbetene Angaben</td><td>Please include unit prices, delivery time to Düsseldorf, delivery terms and payment terms.</td></tr><tr><td>Nachweise</td><td>Please also provide copies of current certificates and audit reports, stating which products and production sites they cover.</td></tr><tr><td>Frist</td><td>We would appreciate your offer by 15 March 2026.</td></tr><tr><td>Gruß</td><td>Kind regards, Deniz Aydın, MAKEL Studio GmbH</td></tr></tbody></table></div><p>Die Anfrage ist vollständig und unverbindlich. Sie enthält keine Bestellformulierung und bittet ausdrücklich um Nachweise mit ihrem Geltungsbereich.</p><p>Typische Fehler sind leicht zu vermeiden. „Please deliver 1,000 pieces\" wäre eine Bestellung und damit ein Antrag, den der Lieferant annehmen könnte. Eine Anfrage ohne Staffel lässt nicht erkennen, ob es ab 2.000 Stück günstiger wird. Und eine Bitte um „certificates\" ohne Geltungsbereich führt oft zu Zertifikaten, die für andere Produkte oder Fabriken gelten. Die genaue Formulierung spart später viele Rückfragen.</p><details><summary>Sonderfall verstehen: Anfrage an mehrere Anbieter</summary><p>Wird dieselbe Anfrage an mehrere Lieferanten geschickt, setzt man sie in Blindkopie oder schreibt jeden einzeln an, damit kein Anbieter die anderen sieht. Die Antworten werden dann in einer Vergleichstabelle zusammengeführt.</p></details><h4>Zum Weiterdenken</h4><p>Welcher Satz würde aus einer Anfrage eine Bestellung machen?</p><details><summary>Antwort anzeigen</summary><p>Zum Beispiel „Bitte liefern Sie uns 1.000 Stück bis 15. April\" — damit gäbe MAKEL einen Antrag ab.</p></details><p>Warum bittet MAKEL Studio um Nachweise mit Angabe des Geltungsbereichs?</p><details><summary>Antwort anzeigen</summary><p>Damit klar ist, für welche Produkte und Fabriken ein Zertifikat gilt, und keine Nachweise für andere Ware vorgelegt werden.</p></details><button class=\"smallLink\" data-do=\"same:3:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Baustein</th><th>Deutsch</th><th>Englisch</th></tr></thead><tbody><tr><td>Spezifikation</td><td>Hoodie-Rohling, 100 % Baumwolle, 380 g/m², schwarz, S–XL</td><td>black hoodie blanks, 100 % cotton, 380 g/m², sizes S–XL</td></tr><tr><td>Menge</td><td>1.000 und 2.000 Stück</td><td>1,000 and 2,000 pieces</td></tr><tr><td>Erbetene Angaben</td><td>Preise, Lieferzeit, Liefer- und Zahlungsbedingungen</td><td>prices, delivery time, delivery terms and payment terms</td></tr><tr><td>Lieferort</td><td>Düsseldorf</td><td>delivery to Düsseldorf</td></tr><tr><td>Frist</td><td>bis 15. März</td><td>by 15 March</td></tr></tbody></table></div>"
+      ],
+      [
+       "check",
+       1
+      ],
+      [
+       "merke",
+       3
+      ]
+     ],
+     "short": "<p>Eine <button class=\"term\" data-info=\"Die Bitte um ein Angebot. Sie ist rechtlich unverbindlich und noch keine Willenserklärung — sie löst keine Pflichten aus.\">Anfrage</button> ist unverbindlich. Je genauer sie ist, desto besser lassen sich die Angebote vergleichen.</p>"
+    }
+   ],
+   "intro": "Wo man Lieferanten findet, wie viele man braucht, was regionale und internationale Beschaffung unterscheidet — und wie eine vollständige Anfrage aussieht.",
+   "quiz": [
+    {
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K3 · Lieferanten und Bezugsquellen",
+     "zu": "ik2024-lf04.html#k03",
+     "art": "zuordnen",
+     "id": "ik2024-lf04-k03-a3-z1",
+     "frage": "Eher Vorteil der regionalen oder der internationalen Beschaffung?",
+     "kategorien": [
+      "Regional",
+      "International"
+     ],
+     "aufgaben": [
+      {
+       "text": "Lieferung innerhalb von zwei Tagen",
+       "loesung": "Regional"
+      },
+      {
+       "text": "Niedrigerer Stückpreis bei großen Mengen",
+       "loesung": "International"
+      },
+      {
+       "text": "Arbeitsbedingungen vor Ort leicht überprüfbar",
+       "loesung": "Regional"
+      },
+      {
+       "text": "Zugang zu Materialien, die es regional nicht gibt",
+       "loesung": "International"
+      }
+     ],
+     "beruf": "ik"
+    },
+    {
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K3 · Lieferanten und Bezugsquellen",
+     "zu": "ik2024-lf04.html#k03",
+     "art": "check",
+     "id": "ik2024-lf04-k03-a4-c1",
+     "frage": "Welcher Satz gehört nicht in eine Anfrage?",
+     "optionen": [
+      {
+       "id": "ik2024-lf04-k03-a4-c1-o7b927ec373a1",
+       "text": "‚Bitte nennen Sie uns Ihre Preise für 1.000 und 2.000 Stück.‘",
+       "richtig": false,
+       "echo": "Gehört hinein: Bitte um Preise mit Mengenstaffel."
+      },
+      {
+       "id": "ik2024-lf04-k03-a4-c1-o334c9b7bcb09",
+       "text": "‚Bitte liefern Sie uns 1.000 Stück bis zum 15. April.‘",
+       "richtig": true,
+       "echo": "Richtig erkannt. Das ist eine Bestellung, keine Anfrage — damit würde MAKEL ungewollt einen Antrag abgeben."
+      },
+      {
+       "id": "ik2024-lf04-k03-a4-c1-of8137a2fa47a",
+       "text": "‚Bitte teilen Sie uns Ihre Liefer- und Zahlungsbedingungen mit.‘",
+       "richtig": false,
+       "echo": "Gehört hinein: Ohne Bedingungen lassen sich Angebote nicht vergleichen."
+      }
+     ],
+     "beruf": "ik"
+    }
+   ],
+   "cards": [
+    {
+     "id": "ik2024-lf04-k03-a1-m1",
+     "frage": "Welche Bezugsquellen gibt es, und wie prüft man einen neuen Lieferanten?",
+     "antwort": "Bezugsquellen liegen intern (Lieferantendatei) und extern (Plattformen, Messen, Verbände); neue Lieferanten werden auf Existenz, Qualität und Zuverlässigkeit geprüft.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K3 · Lieferanten und Bezugsquellen",
+     "zu": "ik2024-lf04.html#k03",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf04-k03-a2-m1",
+     "frage": "Welche Vor- und Nachteile haben ein einzelner und mehrere Lieferanten für dasselbe Material?",
+     "antwort": "Ein Lieferant bringt Konditionen und wenig Aufwand, aber Abhängigkeit; mehrere Lieferanten senken das Ausfallrisiko, erhöhen aber den Aufwand.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K3 · Lieferanten und Bezugsquellen",
+     "zu": "ik2024-lf04.html#k03",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf04-k03-a3-m1",
+     "frage": "Welche Chancen und Risiken bringt internationale Beschaffung im Vergleich zur regionalen?",
+     "antwort": "Regional heißt schnell und einfach, international oft günstiger, aber mit Lieferzeit-, Kurs-, Zoll- und Kontrollrisiken; digitale Plattformen ersetzen keine Lieferantenprüfung.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K3 · Lieferanten und Bezugsquellen",
+     "zu": "ik2024-lf04.html#k03",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf04-k03-a4-m1",
+     "frage": "Welche Angaben gehören in eine vollständige Anfrage an einen Lieferanten?",
+     "antwort": "Eine Anfrage nennt Spezifikation, Menge, Termin, Lieferort und erbetene Bedingungen — unverbindlich formuliert und an alle Anbieter gleich.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K3 · Lieferanten und Bezugsquellen",
+     "zu": "ik2024-lf04.html#k03",
+     "beruf": "ik"
+    }
+   ],
+   "tests": [
+    {
+     "id": "ik2024-lf04-k03-t1",
+     "frage": "Lieferant A bietet 2 % Rabatt, wenn MAKEL den gesamten Rohlingsbedarf bei ihm deckt. Im Vorjahr hatte A eine dreiwöchige Lieferpause. Lieferant B ist etwas teurer und könnte 30 % liefern. Wäge ab.",
+     "typ": "Fall",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K3 · Lieferanten und Bezugsquellen",
+     "zu": "ik2024-lf04.html#k03",
+     "beruf": "ik",
+     "antwort": "Für A spricht der Rabatt und der geringe Abstimmungsaufwand. Dagegen spricht die Abhängigkeit — die Lieferpause zeigt, dass das Ausfallrisiko real ist und die Veredelung stillstehen kann. Eine Aufteilung (etwa 70/30) senkt die Abhängigkeit bei begrenztem Mehrpreis. Welche Lösung besser ist, hängt davon ab, wie teuer ein Stillstand im Vergleich zur Ersparnis wäre."
+    },
+    {
+     "id": "ik2024-lf04-k03-t2",
+     "frage": "Entwirf eine kurze englische Anfrage für 1.000 schwarze Hoodie-Rohlinge (100 % Baumwolle, 380 g/m², S–XL), Lieferung nach Düsseldorf, Angebot bis 15. März.",
+     "typ": "Anwendung",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K3 · Lieferanten und Bezugsquellen",
+     "zu": "ik2024-lf04.html#k03",
+     "beruf": "ik",
+     "antwort": "Zum Beispiel: ‚Dear Sir or Madam, we are interested in black hoodie blanks (100 % cotton, 380 g/m², sizes S–XL). Please send us your quotation for 1,000 pieces, including price, delivery time to Düsseldorf, delivery terms and payment terms, by 15 March. Kind regards, Deniz Aydın, MAKEL Studio GmbH‘ — Wichtig: keine Bestellformulierung."
+    },
+    {
+     "id": "ik2024-lf04-k03-t3",
+     "frage": "Nenne drei Prüfschritte für einen neuen, im Internet gefundenen Lieferanten.",
+     "typ": "Wissen",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K3 · Lieferanten und Bezugsquellen",
+     "zu": "ik2024-lf04.html#k03",
+     "beruf": "ik",
+     "antwort": "Existenz prüfen (Handelsregister, Impressum), Qualität prüfen (Muster, Zertifikate) und Zuverlässigkeit prüfen (Referenzen, Auskünfte, gegebenenfalls Probebestellung)."
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "nummer": 4,
+   "titel": "Angebote nachvollziehbar vergleichen",
+   "minuten": 30,
+   "key": "ik2024-lf04.html#k04",
+   "summary": "<ul><li>Verglichen wird der Bezugspreis: gleiche Menge, gleiche Qualität, netto.</li><li>Listenpreis − Rabatt = Zielpreis − Skonto = Barpreis + Bezugskosten = Bezugspreis.</li><li>Skonto auf den rabattierten Betrag; Bezugskosten in der Regel nicht rabattiert.</li><li>Mengennotierung: Fremdwährung ÷ Kurs = Euro.</li><li>Wechselkursrisiko bis zur Zahlung; Absicherung durch Euro-Rechnung oder Kurssicherung.</li><li>Nutzwertanalyse: Kriterien, Gewichte (100 %), einheitliche Punkte, gewichtete Summe.</li></ul>",
+   "tip": "Angebotsvergleiche bringen viele Punkte: Schema der Bezugskalkulation sauber aufschreiben, Skonto auf den rabattierten Betrag, Bezugskosten am Ende. Bei Nutzwertanalysen Gewichte prüfen (100 %) und Rechenweg je Kriterium zeigen.",
+   "parts": [
+    {
+     "title": "Angebote auf dieselbe Grundlage bringen",
+     "body": "<p><b>Ziel</b> · Du prüfst, ob zwei Lieferantenangebote nach Menge, Qualität, Steuer und Nebenkosten vergleichbar sind, und bringst sie auf eine gemeinsame Vergleichsgrundlage.</p><p>Zwei Angebote liegen vor. Bevor gerechnet wird, muss klar sein, ob überhaupt dasselbe angeboten wird.</p><h4>Gleiches mit Gleichem vergleichen</h4><p>Verglichen wird der <strong>Bezugspreis</strong>: der Preis für dieselbe Menge in derselben Qualität, netto, nach allen Abzügen und mit allen Bezugskosten. Die <button class=\"term\" data-info=\"Die Umsatzsteuer, die ein Betrieb beim Einkauf an seinen Lieferanten zahlt. Er bekommt sie vom Finanzamt zurück — sie ist eine Forderung und steht auf der Aktivseite.\">Vorsteuer</button> bleibt außen vor, weil MAKEL Studio sie vom Finanzamt zurückerhält. Weicht ein Angebot in Menge, Qualität oder Leistungsumfang ab, wird es zuerst angepasst oder als nicht gleichwertig gekennzeichnet. Ein billigerer Rohling mit 280 statt 380 g/m² ist kein günstigeres Angebot, sondern ein anderes Produkt.</p><h4>Zwei Angebote auf dem Prüfstand</h4><div class=\"scroll\"><table><thead><tr><th>Merkmal</th><th>Angebot A</th><th>Angebot B</th><th>vergleichbar?</th></tr></thead><tbody><tr><td>Menge</td><td>100 Rohlinge</td><td>100 Rohlinge</td><td>ja</td></tr><tr><td>Qualität</td><td>380 g/m², 100 % Baumwolle</td><td>380 g/m², 100 % Baumwolle, Muster geprüft</td><td>ja</td></tr><tr><td>Preisangabe</td><td>1.000 € netto, ab Werk</td><td>1.106,70 € brutto frei Haus</td><td>erst netto rechnen: 930 €</td></tr><tr><td>Abzüge</td><td>10 % Rabatt, 2 % Skonto</td><td>keine</td><td>in Bezugskalkulation berücksichtigen</td></tr><tr><td>Bezugskosten</td><td>40 € Fracht</td><td>enthalten</td><td>in Bezugskalkulation berücksichtigen</td></tr></tbody></table></div><p>Beide Angebote betreffen dieselbe Ware. Angebot B muss aber zuerst auf netto umgerechnet werden, Angebot A braucht eine Bezugskalkulation.</p><p>Die Prüfung verhindert Scheinvorteile. Wer den Bruttopreis von B mit dem Nettopreis von A vergleicht, hält B fälschlich für 106,70 € teurer. Wer Rabatt und Skonto von A übersieht, hält A für teurer, als es ist. Erst wenn beide Angebote dieselbe Grundlage haben, sagt der Preisunterschied etwas aus.</p><details><summary>Grundlagen nachlesen: Netto aus brutto</summary><p>Enthält ein Bruttopreis 19 % Umsatzsteuer, wird durch 1,19 geteilt: 1.106,70 € ÷ 1,19 = 930,00 € netto. Die Umsatzsteuer ist für MAKEL Studio ein durchlaufender Posten, weil sie als Vorsteuer erstattet wird.</p></details><h4>Zum Weiterdenken</h4><p>Warum wird die Vorsteuer beim Angebotsvergleich nicht berücksichtigt?</p><details><summary>Antwort anzeigen</summary><p>Weil MAKEL Studio sie vom Finanzamt zurückerhält. Sie ist für das Unternehmen kein Kostenbestandteil.</p></details><p>Ein Rohling ist günstiger, aber dünner. Ist das Angebot vergleichbar?</p><details><summary>Antwort anzeigen</summary><p>Nein. Bei anderer Qualität liegt kein gleichwertiges Angebot vor.</p></details><button class=\"smallLink\" data-do=\"same:0:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Prüffrage</th><th>Warum</th></tr></thead><tbody><tr><td>Gleiche Menge?</td><td>Sonst sind Gesamtbeträge nicht vergleichbar</td></tr><tr><td>Gleiche Qualität?</td><td>Ein billigerer, dünnerer Rohling ist kein gleichwertiges Angebot</td></tr><tr><td>Netto?</td><td>Umsatzsteuer ist durchlaufender Posten</td></tr><tr><td>Alle Abzüge und Nebenkosten?</td><td>Rabatt, Skonto, Fracht, Verpackung verändern den Endpreis</td></tr></tbody></table></div>"
+      ],
+      [
+       "merke",
+       0
+      ]
+     ],
+     "short": "<p>Verglichen wird der Bezugspreis: gleiche Menge, gleiche Qualität, netto. Die <button class=\"term\" data-info=\"Die Umsatzsteuer, die ein Betrieb beim Einkauf an seinen Lieferanten zahlt. Er bekommt sie vom Finanzamt zurück — sie ist eine Forderung und steht auf der Aktivseite.\">Vorsteuer</button> bleibt außen vor, weil MAKEL sie zurückerhält.</p>"
+    },
+    {
+     "title": "Rabatt, Skonto und Bezugskosten",
+     "body": "<p><b>Ziel</b> · Du berechnest den Bezugspreis mit der Bezugskalkulation aus Listeneinkaufspreis, Rabatt, Skonto und Bezugskosten und beurteilst, unter welcher Bedingung ein Angebot günstiger ist.</p><p>Angebot A nennt 1.000 € Listenpreis mit Rabatt, Skonto und Fracht. Angebot B kostet 930 € frei Haus. Welches ist günstiger?</p><h4>Schritt für Schritt zum Bezugspreis</h4><p>Die <button class=\"term\" data-info=\"Der Rechenweg vom Listeneinkaufspreis zum Einstandspreis: Rabatt und Skonto abziehen, Bezugskosten addieren. Erst der Einstandspreis macht Angebote wirklich vergleichbar.\">Bezugskalkulation</button> führt in festen Schritten zum <button class=\"term\" data-info=\"Was die Ware den Betrieb tatsächlich gekostet hat — nach allen Nachlässen und einschließlich der Bezugskosten. Er ist die Basis jeder Kalkulation.\">Bezugspreis</button>. Vom <strong>Listeneinkaufspreis</strong> wird der Lieferrabatt abgezogen; es ergibt sich der <strong>Zieleinkaufspreis</strong>. Davon wird der Skonto abgezogen, wenn MAKEL Studio in der Skontofrist zahlt; das ergibt den <strong>Bareinkaufspreis</strong>. Hinzu kommen die <strong>Bezugskosten</strong> wie Fracht und Verpackung. Skonto wird auf den rabattierten Betrag berechnet, Bezugskosten werden in der Regel nicht rabattiert.</p><h4>Mit und ohne Skonto</h4><div class=\"scroll\"><table><thead><tr><th>Schritt</th><th>A mit Skonto</th><th>A ohne Skonto</th><th>B</th></tr></thead><tbody><tr><td>Listeneinkaufspreis</td><td>1.000,00 €</td><td>1.000,00 €</td><td>930,00 €</td></tr><tr><td>− 10 % Rabatt</td><td>100,00 €</td><td>100,00 €</td><td>—</td></tr><tr><td>= Zieleinkaufspreis</td><td>900,00 €</td><td>900,00 €</td><td>930,00 €</td></tr><tr><td>− 2 % Skonto</td><td>18,00 €</td><td>—</td><td>—</td></tr><tr><td>= Bareinkaufspreis</td><td>882,00 €</td><td>900,00 €</td><td>930,00 €</td></tr><tr><td>+ Bezugskosten</td><td>40,00 €</td><td>40,00 €</td><td>enthalten</td></tr><tr><td>= Bezugspreis</td><td>922,00 €</td><td>940,00 €</td><td>930,00 €</td></tr></tbody></table></div><p>Angebot A ist nur dann günstiger, wenn MAKEL Studio innerhalb der Skontofrist zahlt. Ohne Skonto ist B um 10 € günstiger.</p><p>Ob Skonto gezogen werden kann, hängt von der Liquidität ab. Hat MAKEL Studio genug Geld oder eine günstige Kreditlinie, lohnt sich der Skonto fast immer, weil ein Lieferantenkredit sehr teuer ist. Ist das Konto knapp, kann das scheinbar günstigere Angebot am Ende teurer sein. Deshalb gehört zur Bezugskalkulation immer die Frage: Unter welcher Bedingung gilt das Ergebnis?</p><details><summary>Sonderfall verstehen: Mindermengenzuschlag</summary><p>Manche Lieferanten berechnen einen Zuschlag, wenn eine Mindestbestellmenge unterschritten wird, etwa 25 € bei weniger als 200 Stück. Er gehört zu den Bezugskosten und kann ein Angebot für kleine Mengen deutlich verteuern.</p></details><h4>Zum Weiterdenken</h4><p>Worauf wird der Skonto in der Bezugskalkulation berechnet?</p><details><summary>Antwort anzeigen</summary><p>Auf den Zieleinkaufspreis, also den Betrag nach Abzug des Rabatts.</p></details><p>Listenpreis 1.000 €, 10 % Rabatt, 2 % Skonto, 40 € Fracht. Wie hoch ist der Bezugspreis?</p><details><summary>Antwort anzeigen</summary><p>1.000 × 0,90 × 0,98 + 40 = 922 €.</p></details>",
+     "blocks": [
+      [
+       "grafik",
+       {
+        "typ": "grafik",
+        "variante": "kalkulationsleiter",
+        "kopf": "Die Leiter",
+        "titel": "Angebot A bis zum Bezugspreis",
+        "lead": "Ändere Rabatt, Skonto und Fracht und vergleiche mit Angebot B (930 € frei Haus).",
+        "richtungen": [
+         "vorwaerts"
+        ],
+        "start": {
+         "id": "lep",
+         "name": "Listeneinkaufspreis",
+         "wert": 1000
+        },
+        "stufen": [
+         {
+          "id": "rabatt",
+          "name": "Lieferrabatt",
+          "art": "abzug",
+          "satz": 10,
+          "ergebnis": "Zieleinkaufspreis"
+         },
+         {
+          "id": "skonto",
+          "name": "Lieferskonto",
+          "art": "abzug",
+          "satz": 2,
+          "ergebnis": "Bareinkaufspreis"
+         },
+         {
+          "id": "fracht",
+          "name": "Bezugskosten",
+          "art": "zuschlag-absolut",
+          "betrag": 40,
+          "ergebnis": "Bezugspreis",
+          "marke": true
+         }
+        ],
+        "regel": "1.000 × 0,90 × 0,98 + 40 = 922 €. Angebot A ist 8 € günstiger als B — aber nur, wenn MAKEL innerhalb der Skontofrist zahlt.",
+        "einheit": "€"
+       }
+      ],
+      [
+       "merke",
+       1
+      ]
+     ],
+     "short": "<p>Die <button class=\"term\" data-info=\"Der Rechenweg vom Listeneinkaufspreis zum Einstandspreis: Rabatt und Skonto abziehen, Bezugskosten addieren. Erst der Einstandspreis macht Angebote wirklich vergleichbar.\">Bezugskalkulation</button> führt Schritt für Schritt zum <button class=\"term\" data-info=\"Was die Ware den Betrieb tatsächlich gekostet hat — nach allen Nachlässen und einschließlich der Bezugskosten. Er ist die Basis jeder Kalkulation.\">Bezugspreis</button>.</p>"
+    },
+    {
+     "title": "Währungen und Kursrisiko",
+     "body": "<p><b>Ziel</b> · Du rechnest Angebote in fremder Währung mit einem vorgegebenen Wechselkurs in Mengennotierung in Euro um, berechnest die Wirkung einer Kursänderung bis zur Zahlung und nennst Möglichkeiten, das Kursrisiko zu begrenzen.</p><p>Ein Lieferant aus den USA bietet Hoodie-Rohlinge in US-Dollar an. Um sie mit europäischen Angeboten zu vergleichen, braucht MAKEL Studio Euro-Beträge.</p><h4>Durch den Kurs teilen</h4><p>Wechselkurse werden im Euroraum als <strong>Mengennotierung</strong> angegeben: 1 € entspricht einer bestimmten Menge Fremdwährung, etwa 1 € = 1,10 USD. Fremdwährung in Euro: durch den Kurs teilen. Ein Angebot über 1.100 USD entspricht bei diesem Kurs 1.000 €. Weil zwischen Angebot und Zahlung oft Wochen liegen, kann sich der Kurs ändern. Fällt der Euro, wird dieselbe Dollar-Rechnung in Euro teurer; steigt er, wird sie günstiger.</p><h4>Angebot in Dollar mit allen Kosten (Übungskurs)</h4><div class=\"scroll\"><table><thead><tr><th>Schritt</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Angebot 1.000 Rohlinge</td><td>8.800 USD</td><td></td></tr><tr><td>in Euro bei Angebot</td><td>8.800 ÷ 1,10</td><td>8.000,00 €</td></tr><tr><td>+ Fracht und Zoll laut Spediteur</td><td></td><td>1.200,00 €</td></tr><tr><td>= Bezugspreis bei Angebot</td><td></td><td>9.200,00 €</td></tr><tr><td>in Euro bei Zahlung, Kurs 1,05</td><td>8.800 ÷ 1,05 + 1.200</td><td>9.580,95 €</td></tr><tr><td>Mehrkosten durch Kursänderung</td><td></td><td>380,95 €</td></tr></tbody></table></div><p>Sinkt der Euro bis zur Zahlung von 1,10 auf 1,05 USD, kostet dieselbe Lieferung rund 381 € mehr. Der Preisvorteil gegenüber einem Euro-Angebot kann so schrumpfen.</p><p>MAKEL Studio kann das Kursrisiko auf verschiedene Weise begrenzen. Am einfachsten ist es, die Rechnung in Euro zu vereinbaren; dann trägt der Lieferant das Risiko, wird aber vielleicht einen Aufschlag einrechnen. Alternativ kann MAKEL mit der Bank ein Devisentermingeschäft abschließen, bei dem der Kurs für den Zahlungstag schon heute festgelegt wird. Bei kleinen Beträgen nehmen viele Unternehmen das Risiko bewusst in Kauf und rechnen es in den Vergleich ein.</p><details><summary>Fälle vergleichen: Geld- und Briefkurs</summary><p>Banken nennen zwei Kurse: Zum einen Kurs kaufen sie Fremdwährung an, zum anderen verkaufen sie sie. Wer Dollar braucht, um eine Rechnung zu bezahlen, erhält für einen Euro etwas weniger Dollar als den Mittelkurs. In Übungsaufgaben ist der Kurs meist vorgegeben.</p></details><h4>Zum Weiterdenken</h4><p>Ein Angebot lautet auf 1.100 USD, Kurs 1 € = 1,10 USD. Wie viel Euro sind das?</p><details><summary>Antwort anzeigen</summary><p>1.100 ÷ 1,10 = 1.000 €.</p></details><p>Wie kann MAKEL Studio das Wechselkursrisiko vermeiden?</p><details><summary>Antwort anzeigen</summary><p>Mit einer Rechnung in Euro oder einer Kurssicherung über die Bank, etwa einem Devisentermingeschäft.</p></details><button class=\"smallLink\" data-do=\"same:2:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Angebot</th><th>Kurs</th><th>Rechnung</th><th>Euro</th></tr></thead><tbody><tr><td>1.100 USD</td><td>1 € = 1,10 USD</td><td>1.100 ÷ 1,10</td><td>1.000,00 €</td></tr><tr><td>8.800 USD</td><td>1 € = 1,10 USD</td><td>8.800 ÷ 1,10</td><td>8.000,00 €</td></tr><tr><td>8.800 USD</td><td>1 € = 1,05 USD</td><td>8.800 ÷ 1,05</td><td>8.380,95 €</td></tr><tr><td colspan=\"4\">Fällt der Euro bis zur Zahlung, wird dieselbe Dollar-Rechnung in Euro teurer. Rechnung in Euro oder eine Kurssicherung über die Bank begrenzen dieses Risiko.</td></tr></tbody></table></div>"
+      ],
+      [
+       "merke",
+       2
+      ]
+     ],
+     "short": "<p>Kurse werden als Mengennotierung angegeben: 1 € = x Fremdwährung. <mark>Fremdwährung in Euro: durch den Kurs teilen.</mark></p>"
+    },
+    {
+     "title": "Nutzwertanalyse mit Nachhaltigkeit",
+     "body": "<p><b>Ziel</b> · Du prüfst Angebote zuerst auf harte Mindestbedingungen, bewertest die verbleibenden mit einer Nutzwertanalyse mit transparenter Gewichtung und einheitlicher Skala und prüfst, wie stabil das Ergebnis bei veränderten Gewichten ist.</p><p>Der günstigste Preis ist nicht immer das beste Angebot. Lieferzuverlässigkeit und Nachhaltigkeit zählen ebenfalls.</p><h4>Erst Mindestbedingungen, dann Nutzwerte</h4><p>Bevor bewertet wird, werden die <strong>Mindestbedingungen</strong> geprüft: Kriterien, die unbedingt erfüllt sein müssen, etwa die geforderte Qualität oder ein Liefertermin vor dem Saisonstart. Ein Angebot, das eine Mindestbedingung verfehlt, scheidet aus, egal wie gut es sonst ist. Die übrigen Angebote bewertet die <button class=\"term\" data-info=\"Verfahren für den qualitativen Angebotsvergleich. Kriterien wie Qualität, Liefertreue oder Service werden gewichtet, jedes Angebot bekommt Punkte, und Punkte mal Gewichtung ergibt den Nutzwert.\">Nutzwertanalyse</button>: Kriterien festlegen, gewichten (zusammen 100 %), nach einer einheitlichen Punkteskala bewerten, Punkte mit Gewichten multiplizieren und addieren.</p><h4>Mindestbedingungen und Stabilitätsprüfung</h4><div class=\"scroll\"><table><thead><tr><th>Schritt</th><th>Angebot A</th><th>Angebot B</th><th>Angebot C (USA)</th></tr></thead><tbody><tr><td>Mindestbedingung Qualität 380 g/m²</td><td>erfüllt</td><td>erfüllt</td><td>erfüllt</td></tr><tr><td>Mindestbedingung Lieferung bis 1. September</td><td>erfüllt</td><td>erfüllt</td><td>nicht erfüllt, 8 Wochen Lieferzeit</td></tr><tr><td>Nutzwert mit Gewichten 40/30/20/10</td><td>7,1</td><td>7,8</td><td>scheidet aus</td></tr><tr><td>Nutzwert mit Gewichten 60/20/10/10, Preis stark gewichtet</td><td>7,7</td><td>7,5</td><td>—</td></tr></tbody></table></div><p>Angebot C scheidet trotz niedrigen Preises aus. Zwischen A und B entscheidet die Gewichtung: Steigt das Preisgewicht stark, liegt A knapp vorn.</p><p>Die Stabilitätsprüfung macht sichtbar, wie viel an der Gewichtung hängt. Liegt B bei vernünftigen Gewichten vorn und kippt das Ergebnis erst bei einem extremen Preisgewicht, ist die Empfehlung für B robust. Kippt es schon bei kleinen Änderungen, sollte die Entscheidung genauer begründet werden. Die Nutzwertanalyse macht die Entscheidung nachvollziehbar, nicht objektiv: Gewichte und Punkte bleiben Einschätzungen, die offen genannt werden.</p><details><summary>Grundlagen nachlesen: Woher die Punkte kommen</summary><p>Punkte sollten auf überprüfbaren Grundlagen beruhen, etwa die Lieferzuverlässigkeit auf der Termintreue der letzten zwölf Monate und die Nachhaltigkeit auf vorgelegten Nachweisen mit ihrem Geltungsbereich. Wer Punkte nach Gefühl vergibt, kann jedes gewünschte Ergebnis erzeugen.</p></details><h4>Zum Weiterdenken</h4><p>Was passiert mit einem Angebot, das eine Mindestbedingung nicht erfüllt?</p><details><summary>Antwort anzeigen</summary><p>Es scheidet aus und wird nicht weiter bewertet, auch wenn der Preis günstig ist.</p></details><p>Warum dürfen in einer Nutzwertanalyse keine unterschiedlichen Skalen gemischt werden?</p><details><summary>Antwort anzeigen</summary><p>Weil sich sonst die Wertung umkehren kann, etwa wenn bei Schulnoten 1 das Beste ist, und das Ergebnis falsch wird.</p></details><button class=\"smallLink\" data-do=\"same:3:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Kriterium</th><th>Gewicht</th><th>A: Punkte</th><th>A: gewichtet</th><th>B: Punkte</th><th>B: gewichtet</th></tr></thead><tbody><tr><td>Preis</td><td>40 %</td><td>9</td><td>3,6</td><td>7</td><td>2,8</td></tr><tr><td>Qualität</td><td>30 %</td><td>7</td><td>2,1</td><td>8</td><td>2,4</td></tr><tr><td>Lieferzuverlässigkeit</td><td>20 %</td><td>5</td><td>1,0</td><td>9</td><td>1,8</td></tr><tr><td>Nachhaltigkeit</td><td>10 %</td><td>4</td><td>0,4</td><td>8</td><td>0,8</td></tr><tr><td>Summe</td><td>100 %</td><td></td><td>7,1</td><td></td><td>7,8</td></tr><tr><td colspan=\"6\">Punkte von 1 bis 10, höher ist besser. B liegt trotz höheren Preises vorn — vor allem wegen der Lieferzuverlässigkeit.</td></tr></tbody></table></div>"
+      ],
+      [
+       "achtung",
+       "<p>Nie Skalen mischen: Werden bei einem Kriterium Schulnoten vergeben (1 = sehr gut), kehrt sich die Wertung dort um und das Ergebnis ist falsch.</p>"
+      ],
+      [
+       "merke",
+       3
+      ],
+      [
+       "check",
+       0
+      ]
+     ],
+     "short": "<p>Die <button class=\"term\" data-info=\"Verfahren für den qualitativen Angebotsvergleich. Kriterien wie Qualität, Liefertreue oder Service werden gewichtet, jedes Angebot bekommt Punkte, und Punkte mal Gewichtung ergibt den Nutzwert.\">Nutzwertanalyse</button> bewertet mehr als den Preis — auch ökologische und soziale Kriterien.</p>"
+    }
+   ],
+   "intro": "Bezugspreise auf eine gemeinsame Grundlage bringen, fremde Währungen umrechnen und mit einer Nutzwertanalyse mehr als nur den Preis bewerten.",
+   "quiz": [
+    {
+     "bericht": "",
+     "beruf": "ik",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "Angebote nachvollziehbar vergleichen",
+     "zu": "ik2024-lf04.html#k04",
+     "id": "plus4",
+     "art": "check",
+     "frage": "Auf welchen Betrag bezieht sich das Lieferantenskonto im üblichen Schema der Bezugskalkulation?",
+     "optionen": [
+      {
+       "text": "Zieleinkaufspreis",
+       "richtig": true,
+       "echo": "Der Rabatt ist schon abgezogen. Skonto mindert den Zieleinkaufspreis."
+      },
+      {
+       "text": "Listeneinkaufspreis",
+       "richtig": false,
+       "echo": "Der Rabatt ist schon abgezogen. Skonto mindert den Zieleinkaufspreis."
+      },
+      {
+       "text": "Bezugspreis",
+       "richtig": false,
+       "echo": "Der Rabatt ist schon abgezogen. Skonto mindert den Zieleinkaufspreis."
+      }
+     ]
+    }
+   ],
+   "cards": [
+    {
+     "id": "ik2024-lf04-k04-a1-m1",
+     "frage": "Welche Voraussetzungen müssen erfüllt sein, damit Lieferantenangebote vergleichbar sind?",
+     "antwort": "Angebote werden über den Bezugspreis verglichen — gleiche Menge, gleiche Qualität, netto, mit allen Abzügen und Bezugskosten.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K4 · Angebote nachvollziehbar vergleichen",
+     "zu": "ik2024-lf04.html#k04",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf04-k04-a2-m1",
+     "frage": "Wie lautet das Schema der Bezugskalkulation, und worauf wird der Skonto berechnet?",
+     "antwort": "Listenpreis − Rabatt = Zielpreis − Skonto = Barpreis + Bezugskosten = Bezugspreis; Skonto bezieht sich auf den rabattierten Betrag.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K4 · Angebote nachvollziehbar vergleichen",
+     "zu": "ik2024-lf04.html#k04",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf04-k04-a3-m1",
+     "frage": "Wie rechnet man einen Dollarbetrag bei Mengennotierung in Euro um, und was ist das Wechselkursrisiko?",
+     "antwort": "Bei Mengennotierung (1 € = x Fremdwährung) wird ein Fremdwährungsbetrag durch den Kurs geteilt; Kursänderungen bis zur Zahlung sind ein Risiko.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K4 · Angebote nachvollziehbar vergleichen",
+     "zu": "ik2024-lf04.html#k04",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf04-k04-a4-m1",
+     "frage": "Wie läuft eine Nutzwertanalyse ab, und welche Fehler machen sie wertlos?",
+     "antwort": "Die Nutzwertanalyse bewertet mehrere Kriterien mit Gewichten (Summe 100 %) und einheitlicher Punktskala; sie macht die Entscheidung nachvollziehbar, nicht objektiv.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K4 · Angebote nachvollziehbar vergleichen",
+     "zu": "ik2024-lf04.html#k04",
+     "beruf": "ik"
+    }
+   ],
+   "tests": [
+    {
+     "id": "ik2024-lf04-k04-t1",
+     "frage": "Netto, ohne Umsatzsteuer: A bietet 1.000 € Listenpreis, 10 % Rabatt, 2 % Skonto auf den rabattierten Warenwert und 40 € nicht skontierbare Bezugskosten. B bietet 930 € einschließlich Bezugskosten ohne Abzüge. Welches Angebot ist preislich günstiger?",
+     "typ": "Rechnung",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K4 · Angebote nachvollziehbar vergleichen",
+     "zu": "ik2024-lf04.html#k04",
+     "beruf": "ik",
+     "antwort": "A: 1.000 × 0,90 = 900; × 0,98 = 882; + 40 = 922 €. B: 930 €. A ist rein preislich 8 € günstiger — vorausgesetzt, die Skontofrist wird genutzt. Eine vollständige Lieferantenentscheidung folgt daraus noch nicht."
+    },
+    {
+     "id": "ik2024-lf04-k04-t2",
+     "frage": "Ein Angebot lautet auf 1.100 USD. Vorgegebener Kurs: 1 € = 1,10 USD. Rechne in Euro um und nenne ein Kriterium für eine Nutzwertanalyse, das über den Preis hinausgeht.",
+     "typ": "Rechnung",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K4 · Angebote nachvollziehbar vergleichen",
+     "zu": "ik2024-lf04.html#k04",
+     "beruf": "ik",
+     "antwort": "1.100 ÷ 1,10 = 1.000 €. Bei Mengennotierung wird durch den Kurs geteilt. Weitere Kriterien sind zum Beispiel Lieferzuverlässigkeit, Qualität, Nachhaltigkeit des Materials oder Arbeitsbedingungen beim Hersteller."
+    },
+    {
+     "id": "ik2024-lf04-k04-t3",
+     "frage": "In einer Nutzwertanalyse ergeben die Gewichte zusammen 120 %. Was ist zu tun?",
+     "typ": "Fall",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K4 · Angebote nachvollziehbar vergleichen",
+     "zu": "ik2024-lf04.html#k04",
+     "beruf": "ik",
+     "antwort": "Die Gewichte müssen auf 100 % angepasst werden, zum Beispiel proportional gekürzt oder neu festgelegt. Sonst sind die gewichteten Summen nicht vergleichbar mit der vorgesehenen Skala und die Gewichtung ist nicht nachvollziehbar."
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "nummer": 5,
+   "titel": "Bestellung bis Rechnungsprüfung",
+   "minuten": 25,
+   "key": "ik2024-lf04.html#k05",
+   "summary": "<ul><li>Die Bestellung übernimmt alle Angebotsangaben und braucht eine Freigabe.</li><li>Wareneingang: äußere Prüfung sofort mit Fahrer, inhaltliche Prüfung unverzüglich.</li><li>Beim Handelskauf müssen Mängel unverzüglich gerügt werden (§ 377 HGB).</li><li>Rechnungsprüfung: sachlich, preislich, rechnerisch.</li><li>Menge mit Wareneingang, Preis mit Bestellung, Summe durch Nachrechnen.</li><li>Abweichungen klären und dokumentieren, dann freigeben; Skontofrist beachten.</li></ul>",
+   "tip": "Belegabgleich ist ein Klassiker: Bestellung, Lieferschein beziehungsweise Wareneingang und Rechnung nebeneinanderlegen und jede Abweichung benennen. Die Lösung bringt Punkte, wenn sie Ursache klärt und das Vorgehen begründet.",
+   "parts": [
+    {
+     "title": "Bestellung eindeutig auslösen",
+     "body": "<p><b>Ziel</b> · Du löst eine Bestellung vollständig aus, indem du alle Angebotsangaben übernimmst, prüfst, ob die Bestellung dem Angebot entspricht, und holst die passende Freigabe nach Wertgrenzen ein.</p><p>Das Angebot von Lieferant B ist das beste. Jetzt wird bestellt, und diese Bestellung ist später der Maßstab für alles Weitere.</p><h4>Was die Bestellung festlegt</h4><p>Die <button class=\"term\" data-info=\"Die Willenserklärung des Kunden. Auf ein bindendes Angebot hin ist sie die Annahme, ohne vorheriges Angebot der Antrag.\">Bestellung</button> übernimmt alle Angaben aus dem Angebot: Artikel mit Spezifikation, Menge, Preis, Liefertermin, Liefer- und Zahlungsbedingungen. Stimmt sie mit einem bindenden Angebot überein, ist der Kaufvertrag geschlossen. Was hier steht, ist später Maßstab für Lieferung und Rechnung. Die Bestellung wird im System angelegt, damit Lager und Buchhaltung sie sehen und Wareneingang und Rechnung damit abgleichen können. Je nach Bestellwert braucht sie eine Freigabe durch eine berechtigte Person.</p><h4>Freigaberegeln bei MAKEL Studio</h4><div class=\"scroll\"><table><thead><tr><th>Bestellwert netto</th><th>Freigabe durch</th><th>Beispiel</th></tr></thead><tbody><tr><td>bis 500 €</td><td>Sachbearbeitung Einkauf</td><td>Etiketten, Verpackungsmaterial</td></tr><tr><td>bis 5.000 €</td><td>Deniz Aydın, Leitung Einkauf und Produktion</td><td>100 Hoodie-Rohlinge für 800 €</td></tr><tr><td>bis 50.000 €</td><td>Tobias Renner, kaufmännische Geschäftsführung</td><td>Rohlinge für die Wintersaison</td></tr><tr><td>über 50.000 €</td><td>Geschäftsführung gemeinsam</td><td>Laserstation</td></tr></tbody></table></div><p>Die Bestellung B-2026-118 über 800 € fällt in die Grenze von Deniz Aydın. Ohne seine Freigabe würde sie nicht ausgelöst.</p><p>Freigaberegeln schützen das Unternehmen. Sie verhindern, dass große Beträge ohne Kontrolle ausgegeben werden, und legen fest, wer für welche Entscheidung verantwortlich ist. Gleichzeitig sorgen sie dafür, dass kleine Bestellungen nicht unnötig lange warten. Wer eine Bestellung über seiner Grenze auslöst, handelt im Innenverhältnis ohne Befugnis, auch wenn der Vertrag nach außen oft trotzdem wirksam ist.</p><details><summary>Sonderfall verstehen: Bestellung ohne Angebot</summary><p>Bestellt MAKEL Studio ohne vorheriges bindendes Angebot, etwa nach einer Preisliste, ist die Bestellung selbst der Antrag. Der Vertrag kommt erst zustande, wenn der Lieferant annimmt, zum Beispiel mit einer Auftragsbestätigung oder durch Lieferung. Weicht die Auftragsbestätigung ab, muss MAKEL reagieren.</p></details><h4>Zum Weiterdenken</h4><p>Warum wird die Bestellung im System angelegt?</p><details><summary>Antwort anzeigen</summary><p>Damit Lager und Buchhaltung Lieferung und Rechnung damit abgleichen können.</p></details><p>Wer muss bei MAKEL Studio eine Bestellung über 800 € freigeben?</p><details><summary>Antwort anzeigen</summary><p>Deniz Aydın als Leiter Einkauf und Produktion, weil sie in seine Grenze bis 5.000 € fällt.</p></details><button class=\"smallLink\" data-do=\"same:0:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Angabe</th><th>Bestellung B-2026-118</th></tr></thead><tbody><tr><td>Bezug</td><td>Angebot vom 3. März</td></tr><tr><td>Artikel</td><td>Hoodie-Rohling schwarz, 380 g/m²</td></tr><tr><td>Menge und Preis</td><td>100 Stück zu 8,00 € netto</td></tr><tr><td>Termin und Lieferung</td><td>20. März, frei Haus</td></tr><tr><td>Zahlung</td><td>10 Tage 2 % Skonto, 30 Tage netto</td></tr><tr><td>Freigabe</td><td>Deniz Aydın (bis 5.000 €)</td></tr></tbody></table></div>"
+      ],
+      [
+       "merke",
+       0
+      ]
+     ],
+     "short": "<p>Die <button class=\"term\" data-info=\"Die Willenserklärung des Kunden. Auf ein bindendes Angebot hin ist sie die Annahme, ohne vorheriges Angebot der Antrag.\">Bestellung</button> übernimmt alle Angebotsangaben. <mark>Was hier steht, ist später Maßstab für Lieferung und Rechnung.</mark></p>"
+    },
+    {
+     "title": "Wareneingang und Prüfprotokoll",
+     "body": "<p><b>Ziel</b> · Du prüfst den Wareneingang in zwei Stufen, gleichst Lieferung, Lieferschein und Bestellung ab, dokumentierst Abweichungen im Wareneingangsprotokoll und beachtest die Rügepflicht beim Handelskauf.</p><p>Ein Lkw bringt die Rohlinge. Jonas Weidner nimmt die Lieferung an.</p><h4>Zwei Stufen der Prüfung</h4><p>Der Wareneingang wird in zwei Stufen geprüft. Die <strong>äußere Prüfung</strong> erfolgt sofort im Beisein des Fahrers: Stimmt die Anschrift, stimmt die Zahl der Packstücke mit dem Frachtbrief überein, gibt es äußere Schäden? Schäden werden auf dem Frachtbrief vermerkt und vom Fahrer bestätigt. Die <strong>inhaltliche Prüfung</strong> folgt unverzüglich im Lager: Art, Menge und Qualität werden mit Lieferschein und Bestellung verglichen, die Qualität stichprobenartig. Beim Handelskauf macht die <button class=\"term\" data-info=\"Beim Handelskauf zwischen Kaufleuten muss der Käufer die Ware unverzüglich prüfen und Mängel sofort anzeigen. Wer schweigt, verliert seine Mängelrechte — die Ware gilt als genehmigt.\">Rügepflicht</button> die zügige Prüfung zur Rechtssicherung.</p><h4>Das Wareneingangsprotokoll</h4><div class=\"scroll\"><table><thead><tr><th>Prüfpunkt</th><th>Bestellung</th><th>Lieferschein</th><th>festgestellt</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Packstücke</td><td>—</td><td>5 Kartons</td><td>5 Kartons, unbeschädigt</td><td>in Ordnung</td></tr><tr><td>Artikel</td><td>Hoodie-Rohling schwarz, 380 g/m²</td><td>wie bestellt</td><td>wie bestellt</td><td>in Ordnung</td></tr><tr><td>Menge</td><td>100 Stück</td><td>100 Stück</td><td>90 Stück, ein Karton nur halb gefüllt</td><td>Abweichung − 10</td></tr><tr><td>Qualität, Stichprobe 10 Stück</td><td>—</td><td>—</td><td>Gewicht und Farbe in Ordnung</td><td>in Ordnung</td></tr><tr><td>Datum, Prüfer</td><td></td><td></td><td>20. März, Jonas Weidner</td><td></td></tr></tbody></table></div><p>Die Lieferung ist äußerlich in Ordnung, aber es fehlen 10 Rohlinge. Jonas informiert sofort Einkauf und Buchhaltung.</p><p>Das Protokoll ist die Grundlage für alles Weitere. Ohne dokumentierte Abweichung kann die Buchhaltung die Rechnung nicht richtig prüfen, und MAKEL Studio kann eine Mindermenge später kaum belegen. Weil der Kauf für beide Seiten ein Handelsgeschäft ist, muss MAKEL die fehlende Menge unverzüglich beim Lieferanten anzeigen. Der Einkauf meldet sich noch am selben Tag und fragt, ob eine Teillieferung vorliegt oder ein Packfehler.</p><details><summary>Grundlagen nachlesen: Lieferschein und Frachtbrief</summary><p>Der Frachtbrief gehört zum Transport und dokumentiert, was der Spediteur übernommen und abgeliefert hat. Der Lieferschein kommt vom Lieferanten und nennt den Inhalt der Sendung. Beide werden mit der Bestellung verglichen, aber für unterschiedliche Fragen.</p></details><h4>Zum Weiterdenken</h4><p>Was wird bei der äußeren Prüfung im Beisein des Fahrers kontrolliert?</p><details><summary>Antwort anzeigen</summary><p>Anschrift, Zahl der Packstücke laut Frachtbrief und äußere Schäden.</p></details><p>Warum muss eine fehlende Menge beim Handelskauf unverzüglich angezeigt werden?</p><details><summary>Antwort anzeigen</summary><p>Wegen der Rügepflicht nach § 377 HGB. Sonst gilt die Lieferung als genehmigt.</p></details><button class=\"smallLink\" data-do=\"same:1:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Stufe</th><th>Wann</th><th>Was</th><th>Mit welchem Beleg</th></tr></thead><tbody><tr><td>Äußere Prüfung</td><td>sofort, im Beisein des Fahrers</td><td>Anschrift, Zahl der Packstücke, äußere Schäden</td><td>Frachtbrief</td></tr><tr><td>Inhaltliche Prüfung</td><td>unverzüglich im Lager</td><td>Art, Menge, Qualität (Stichprobe)</td><td>Lieferschein und Bestellung</td></tr><tr><td colspan=\"4\">Ergebnis: Wareneingangsprotokoll. Bei Abweichungen sofort Einkauf und Buchhaltung informieren.</td></tr></tbody></table></div>"
+      ],
+      [
+       "merke",
+       1
+      ]
+     ],
+     "short": "<p>Geprüft wird in zwei Stufen. Die <button class=\"term\" data-info=\"Beim Handelskauf zwischen Kaufleuten muss der Käufer die Ware unverzüglich prüfen und Mängel sofort anzeigen. Wer schweigt, verliert seine Mängelrechte — die Ware gilt als genehmigt.\">Rügepflicht</button> beim Handelskauf macht die zügige Prüfung zur Rechtssicherung.</p>"
+    },
+    {
+     "title": "Bestellung, Lieferung und Rechnung vergleichen",
+     "body": "<p><b>Ziel</b> · Du prüfst eine Eingangsrechnung sachlich, preislich und rechnerisch anhand von Bestellung und Wareneingangsprotokoll, kontrollierst die Pflichtangaben für den Vorsteuerabzug und erkennst, dass rechnerisch richtig nicht sachlich richtig bedeutet.</p><p>Die Rechnung des Lieferanten trifft ein. Bevor sie bezahlt wird, prüft die Buchhaltung, ob sie stimmt.</p><h4>Drei Prüfungen, drei Belege</h4><p>Die Rechnungsprüfung gleicht drei Belege ab: Bestellung, Wareneingangsprotokoll und <button class=\"term\" data-info=\"Die Aufforderung zur Zahlung mit gesetzlich vorgeschriebenen Pflichtangaben. Ohne diese Angaben kann der Empfänger keine Vorsteuer abziehen.\">Rechnung</button>. Die <strong>sachliche Prüfung</strong> fragt, ob die berechnete Ware in Art und Menge tatsächlich angenommen wurde; Maßstab ist das Wareneingangsprotokoll. Die <strong>preisliche Prüfung</strong> fragt, ob Preis, Rabatte und Zahlungsbedingungen der Bestellung entsprechen. Die <strong>rechnerische Prüfung</strong> rechnet Beträge, Umsatzsteuer und Summe nach. Außerdem muss die Rechnung die gesetzlichen Pflichtangaben enthalten, damit MAKEL Studio die Vorsteuer abziehen kann.</p><h4>Prüfung der Rechnung R-4471</h4><div class=\"scroll\"><table><thead><tr><th>Prüfung</th><th>Rechnung</th><th>Maßstab</th><th>Ergebnis</th></tr></thead><tbody><tr><td>sachlich: Menge</td><td>100 Stück</td><td>Wareneingang: 90 Stück</td><td>Abweichung − 10 Stück</td></tr><tr><td>preislich: Stückpreis</td><td>8,00 € netto</td><td>Bestellung: 8,00 €</td><td>in Ordnung</td></tr><tr><td>preislich: Zahlung</td><td>30 Tage netto</td><td>Bestellung: 10 Tage 2 % Skonto, 30 Tage netto</td><td>Skonto fehlt auf der Rechnung, gilt aber laut Vertrag</td></tr><tr><td>rechnerisch</td><td>800,00 € + 152,00 € = 952,00 €</td><td>nachgerechnet</td><td>in Ordnung</td></tr><tr><td>Pflichtangaben</td><td>Name, Anschrift, Steuernummer, Rechnungsnummer, Datum, Leistung, Steuersatz und -betrag</td><td>§ 14 UStG</td><td>vollständig</td></tr></tbody></table></div><p>Die Rechnung ist rechnerisch richtig, aber sachlich um 10 Stück zu hoch. Der vereinbarte Skonto gilt, auch wenn er auf der Rechnung fehlt.</p><p>Die drei Prüfungen ergänzen sich. Eine Rechnung kann sauber gerechnet sein und trotzdem Ware enthalten, die nie angekommen ist. Sie kann die richtige Menge zeigen, aber einen höheren Preis als vereinbart. Erst wenn alle drei Prüfungen stimmen, wird die Rechnung zur Zahlung freigegeben. Fehlen Pflichtangaben, fordert die Buchhaltung eine berichtigte Rechnung an, weil sonst der Vorsteuerabzug gefährdet ist.</p><details><summary>Sonderfall verstehen: E-Rechnung</summary><p>Seit 2025 müssen Unternehmen in Deutschland elektronische Rechnungen in einem strukturierten Format empfangen können. Für den Versand gelten Übergangsfristen; ein Unternehmen der Größe von MAKEL Studio muss ab 2027 selbst E-Rechnungen ausstellen. Die Prüfung bleibt dieselbe, nur die Daten kommen maschinenlesbar.</p></details><h4>Zum Weiterdenken</h4><p>Mit welchem Beleg wird die berechnete Menge geprüft?</p><details><summary>Antwort anzeigen</summary><p>Mit dem Wareneingangsprotokoll, das die tatsächlich angenommene Menge zeigt.</p></details><p>Warum reicht die rechnerische Prüfung allein nicht?</p><details><summary>Antwort anzeigen</summary><p>Weil eine richtig gerechnete Rechnung trotzdem nicht gelieferte Ware oder falsche Preise enthalten kann.</p></details>",
+     "blocks": [
+      [
+       "zuordnen",
+       0
+      ],
+      [
+       "achtung",
+       "<p>100 × 8,00 € = 800,00 € ist rechnerisch richtig — aber sachlich falsch, wenn nur 90 Stück angenommen wurden.</p>"
+      ],
+      [
+       "merke",
+       2
+      ]
+     ],
+     "short": "<p>Die Rechnungsprüfung gleicht drei Belege ab: Bestellung, Wareneingangsprotokoll und <button class=\"term\" data-info=\"Die Aufforderung zur Zahlung mit gesetzlich vorgeschriebenen Pflichtangaben. Ohne diese Angaben kann der Empfänger keine Vorsteuer abziehen.\">Rechnung</button>.</p>"
+    },
+    {
+     "title": "Abweichung klären und Zahlung freigeben",
+     "body": "<p><b>Ziel</b> · Du klärst Abweichungen zwischen Bestellung, Wareneingang und Rechnung mit dem Lieferanten, dokumentierst das Ergebnis, gibst die Zahlung frei und wahrst dabei die Skontofrist.</p><p>Die Rechnung ist um 10 Stück zu hoch, die Skontofrist läuft. Jetzt muss schnell und sauber geklärt werden.</p><h4>Klären, dokumentieren, freigeben</h4><p>Abweichungen werden geklärt, bevor gezahlt wird. Die Buchhaltung oder der Einkauf fragt beim Lieferanten nach, ob eine Teillieferung vorliegt, bei der der Rest folgt, oder ein Fehler in Lieferung oder Rechnung. Das Ergebnis wird dokumentiert: mit Datum, Ansprechperson und Vereinbarung. Erst dann wird die Zahlung freigegeben. Die <button class=\"term\" data-info=\"Ein Preisnachlass für schnelle Zahlung, typisch zwei Prozent innerhalb von zehn Tagen. Er entsteht erst im Moment der Zahlung und wird separat gebucht.\">Skontofrist</button> läuft dabei weiter; die Klärung muss deshalb zügig erfolgen.</p><h4>Klärung und Zahlung</h4><div class=\"scroll\"><table><thead><tr><th>Schritt</th><th>Datum</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Rechnung eingegangen</td><td>21. März</td><td>Skontofrist bis 31. März</td></tr><tr><td>Abweichung gemeldet</td><td>21. März</td><td>Mail an Lieferant mit Wareneingangsprotokoll</td></tr><tr><td>Antwort des Lieferanten</td><td>23. März</td><td>Packfehler; 10 Stück werden am 27. März nachgeliefert</td></tr><tr><td>Restlieferung geprüft</td><td>27. März</td><td>10 Stück in Ordnung, Protokoll ergänzt</td></tr><tr><td>Zahlung freigegeben</td><td>28. März</td><td>952,00 € − 2 % Skonto = 932,96 €</td></tr></tbody></table></div><p>Nach der Restlieferung stimmen Bestellung, Wareneingang und Rechnung überein. MAKEL Studio zahlt innerhalb der Skontofrist und spart 19,04 €.</p><p>Hätte der Lieferant nicht nachgeliefert, wäre eine korrigierte Rechnung über 90 Stück nötig gewesen: 720 € netto, 856,80 € brutto. Eigenmächtig nur 720 € plus Steuer zu überweisen, ohne den Lieferanten zu informieren, führt zu offenen Posten und Rückfragen auf beiden Seiten. Und dauert die Klärung zu lange, kann MAKEL den unstreitigen Teil fristgerecht mit Skonto zahlen und den Rest nach Klärung, wenn der Lieferant zustimmt.</p><details><summary>Zusammenhang entdecken: Drei-Wege-Abgleich im System</summary><p>Viele Warenwirtschaftssysteme gleichen Bestellung, Wareneingang und Rechnung automatisch ab und sperren eine Rechnung, wenn sie nicht übereinstimmen. Die Klärung bleibt Aufgabe der Menschen, aber das System verhindert, dass eine fehlerhafte Rechnung versehentlich bezahlt wird.</p></details><h4>Zum Weiterdenken</h4><p>Bestellt 100, angenommen 90, berechnet 100. Wie gehst du vor?</p><details><summary>Antwort anzeigen</summary><p>Abweichung dokumentieren, beim Lieferanten klären, ob eine Teillieferung oder ein Fehler vorliegt, und erst nach Klärung freigeben.</p></details><p>Rechnungsbetrag 952 €, 2 % Skonto. Wie viel wird bei Zahlung in der Skontofrist überwiesen?</p><details><summary>Antwort anzeigen</summary><p>952 € − 19,04 € = 932,96 €.</p></details>",
+     "blocks": [
+      [
+       "check",
+       1
+      ],
+      [
+       "merke",
+       3
+      ]
+     ],
+     "short": "<p>Abweichungen werden geklärt, bevor gezahlt wird. Die Entscheidung wird dokumentiert, die <button class=\"term\" data-info=\"Ein Preisnachlass für schnelle Zahlung, typisch zwei Prozent innerhalb von zehn Tagen. Er entsteht erst im Moment der Zahlung und wird separat gebucht.\">Skontofrist</button> im Blick behalten.</p>"
+    }
+   ],
+   "intro": "Eindeutig bestellen, Wareneingang sauber prüfen, Bestellung, Lieferung und Rechnung abgleichen — und erst dann zahlen.",
+   "quiz": [
+    {
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K5 · Bestellung bis Rechnungsprüfung",
+     "zu": "ik2024-lf04.html#k05",
+     "art": "zuordnen",
+     "id": "ik2024-lf04-k05-a3-z1",
+     "frage": "Womit prüfst du …",
+     "kategorien": [
+      "Bestellung",
+      "Wareneingangsprotokoll",
+      "Nachrechnen"
+     ],
+     "aufgaben": [
+      {
+       "text": "… den vereinbarten Stückpreis?",
+       "loesung": "Bestellung"
+      },
+      {
+       "text": "… die tatsächlich angenommene Menge?",
+       "loesung": "Wareneingangsprotokoll"
+      },
+      {
+       "text": "… die Umsatzsteuer und den Bruttobetrag?",
+       "loesung": "Nachrechnen"
+      },
+      {
+       "text": "… die vereinbarte Zahlungsbedingung?",
+       "loesung": "Bestellung"
+      }
+     ],
+     "beruf": "ik"
+    },
+    {
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K5 · Bestellung bis Rechnungsprüfung",
+     "zu": "ik2024-lf04.html#k05",
+     "art": "check",
+     "id": "ik2024-lf04-k05-a4-c1",
+     "frage": "Bestellt 100, angenommen 90, berechnet 100 Rohlinge zu 8,00 €. Was ist das sachgerechte Vorgehen?",
+     "optionen": [
+      {
+       "id": "ik2024-lf04-k05-a4-c1-oc6e5dba6930a",
+       "text": "Die Rechnung voll bezahlen, weil sie rechnerisch stimmt",
+       "richtig": false,
+       "echo": "Rechnerisch richtig, sachlich offen: 10 Stück wurden nicht angenommen."
+      },
+      {
+       "id": "ik2024-lf04-k05-a4-c1-o3ae76a80c8c8",
+       "text": "Ohne Rückfrage nur 720 € überweisen",
+       "richtig": false,
+       "echo": "Ohne Klärung ist unklar, ob eine Teillieferung, Fehllieferung oder ein Rechnungsfehler vorliegt. Eigenmächtiges Kürzen führt zu Folgefragen."
+      },
+      {
+       "id": "ik2024-lf04-k05-a4-c1-ob0ec8cf8a5db",
+       "text": "Abweichung dokumentieren, beim Lieferanten klären (Teillieferung oder Rechnungsfehler) und erst nach Klärung freigeben",
+       "richtig": true,
+       "echo": "Richtig. Ursache klären, Ergebnis dokumentieren, dann freigeben — und die Skontofrist im Blick behalten."
+      }
+     ],
+     "beruf": "ik"
+    }
+   ],
+   "cards": [
+    {
+     "id": "ik2024-lf04-k05-a1-m1",
+     "frage": "Was gehört in eine Bestellung, und warum wird sie im System angelegt?",
+     "antwort": "Die Bestellung übernimmt alle Angebotsangaben, wird im System angelegt und braucht eine passende Freigabe.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K5 · Bestellung bis Rechnungsprüfung",
+     "zu": "ik2024-lf04.html#k05",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf04-k05-a2-m1",
+     "frage": "In welchen zwei Stufen wird der Wareneingang geprüft?",
+     "antwort": "Wareneingang: sofort äußerlich mit dem Fahrer, dann unverzüglich inhaltlich mit Lieferschein und Bestellung — Ergebnis im Protokoll.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K5 · Bestellung bis Rechnungsprüfung",
+     "zu": "ik2024-lf04.html#k05",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf04-k05-a3-m1",
+     "frage": "Welche drei Prüfungen umfasst die Rechnungsprüfung, und mit welchen Belegen?",
+     "antwort": "Rechnungen werden sachlich (Menge, Artikel), preislich (Konditionen) und rechnerisch geprüft; rechnerisch richtig heißt nicht sachlich richtig.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K5 · Bestellung bis Rechnungsprüfung",
+     "zu": "ik2024-lf04.html#k05",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf04-k05-a4-m1",
+     "frage": "Wie geht man vor, wenn Bestellung, Wareneingang und Rechnung nicht übereinstimmen?",
+     "antwort": "Abweichungen werden geklärt und dokumentiert; gezahlt wird erst nach Freigabe — mit Blick auf die Skontofrist.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K5 · Bestellung bis Rechnungsprüfung",
+     "zu": "ik2024-lf04.html#k05",
+     "beruf": "ik"
+    }
+   ],
+   "tests": [
+    {
+     "id": "ik2024-lf04-k05-t1",
+     "frage": "Bestellt sind 100 Stück zu netto 8 €; geliefert und angenommen wurden zunächst 90 Stück; berechnet werden 100. Wie gehst du vor?",
+     "typ": "Fall",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K5 · Bestellung bis Rechnungsprüfung",
+     "zu": "ik2024-lf04.html#k05",
+     "beruf": "ik",
+     "antwort": "Die Abweichung 100/90/100 dokumentieren und die Netto-Warenwerte unterscheiden: 800 € berechnet, 720 € angenommen. Dann beim Lieferanten klären, ob eine Teillieferung (Rest folgt) oder ein Rechnungsfehler vorliegt. Je nach Ergebnis Restlieferung abwarten oder korrigierte Rechnung anfordern; erst danach freigeben. Ohne weitere Vertragsangaben ist ‚nur 720 € zahlen‘ keine vollständig begründete Lösung."
+    },
+    {
+     "id": "ik2024-lf04-k05-t2",
+     "frage": "Mit welchen Unterlagen prüfst du Menge, vereinbarten Preis und Rechnungssumme?",
+     "typ": "Wissen",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K5 · Bestellung bis Rechnungsprüfung",
+     "zu": "ik2024-lf04.html#k05",
+     "beruf": "ik",
+     "antwort": "Menge: mit der Bestellung und dem Wareneingangsprotokoll (tatsächlich angenommene Menge). Preis: mit den in der Bestellung vereinbarten Konditionen. Summe: durch Nachrechnen der Rechnung einschließlich Umsatzsteuer."
+    },
+    {
+     "id": "ik2024-lf04-k05-t3",
+     "frage": "Was prüft Jonas Weidner bei der Anlieferung im Beisein des Fahrers?",
+     "typ": "Wissen",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K5 · Bestellung bis Rechnungsprüfung",
+     "zu": "ik2024-lf04.html#k05",
+     "beruf": "ik",
+     "antwort": "Ob die Anschrift stimmt, ob die Zahl der Packstücke mit dem Frachtbrief übereinstimmt und ob äußere Beschädigungen vorliegen. Schäden werden auf dem Frachtbrief vermerkt und vom Fahrer bestätigt."
+    }
+   ]
+  },
+  {
+   "id": "k06",
+   "nummer": 6,
+   "titel": "Lieferprobleme lösen und Einkauf verbessern",
+   "minuten": 25,
+   "key": "ik2024-lf04.html#k06",
+   "summary": "<ul><li>Lieferungsverzug: zu spät trotz Fälligkeit und Mahnung oder Kalendertermin, bei Vertretenmüssen.</li><li>Schlechtleistung: Lieferung weicht von der Vereinbarung ab.</li><li>Sachverhalt mit Belegen dokumentieren; offene Mängel beim Handelskauf unverzüglich rügen.</li><li>Verzug: Lieferung + Verzögerungsschaden; nach Nachfrist Rücktritt oder Schadensersatz statt der Leistung.</li><li>Fixgeschäft: Rücktritt ohne Nachfrist.</li><li>Mangel: zuerst Nacherfüllung.</li><li>Lieferantenbewertung mit Kennzahlen; Abweichungen in Prozentpunkten.</li></ul>",
+   "tip": "Bei Lieferstörungen erst die Art der Störung bestimmen, dann die Voraussetzungen prüfen, dann die Rechte in der richtigen Reihenfolge nennen. Bei Lieferantenkennzahlen auf Prozent und Prozentpunkte achten.",
+   "parts": [
+    {
+     "title": "Lieferverzug und Schlechtleistung auseinanderhalten",
+     "body": "<p><b>Ziel</b> · Du unterscheidest Lieferungsverzug und Schlechtleistung anhand von Belegen, erkennst, wenn beide Störungen zusammentreffen, und beschreibst die Störung sachlich.</p><p>Die Rohlinge kommen eine Woche zu spät, und ein Teil hat die falsche Farbe. Das sind zwei verschiedene Probleme.</p><h4>Zu spät oder nicht wie vereinbart</h4><p><button class=\"term\" data-info=\"Der Lieferer liefert nicht rechtzeitig, obwohl die Leistung fällig und möglich ist und er es zu vertreten hat. In der Regel braucht es dafür eine Mahnung — außer der Termin stand kalendermäßig fest.\">Lieferungsverzug</button> heißt: Der Lieferant liefert trotz Fälligkeit nicht rechtzeitig. Voraussetzung sind Fälligkeit, eine Mahnung oder ein kalendermäßig bestimmter Termin und dass der Lieferant die Verspätung zu vertreten hat. <strong>Schlechtleistung</strong> heißt: Die Lieferung weicht von der Vereinbarung ab, es liegt ein <button class=\"term\" data-info=\"Die Ware weicht bei Gefahrübergang von dem ab, was vereinbart war, was üblich ist oder was der Käufer erwarten durfte. Auch eine falsche Montageanleitung oder eine Zuweniglieferung ist ein Sachmangel.\">Sachmangel</button> vor. Eine Lieferung kann beides zugleich sein. Dann werden beide Störungen getrennt geprüft, weil für sie unterschiedliche Rechte gelten.</p><h4>Störungen richtig einordnen</h4><div class=\"scroll\"><table><thead><tr><th>Sachverhalt</th><th>Lieferungsverzug?</th><th>Schlechtleistung?</th></tr></thead><tbody><tr><td>Lieferung am 27. statt am vereinbarten 20. März</td><td>ja, Kalendertermin überschritten</td><td>nein</td></tr><tr><td>40 von 200 Rohlingen dunkelgrau statt schwarz</td><td>nein</td><td>ja, Abweichung von der vereinbarten Farbe</td></tr><tr><td>180 statt 200 Stück geliefert, Rest folgt</td><td>ja für die fehlenden 20 Stück</td><td>nein, wenn Teillieferung vereinbart war</td></tr><tr><td>Lieferant meldet höhere Gewalt durch Hafenstreik</td><td>kein Verzug, wenn er die Verspätung nicht zu vertreten hat</td><td>nein</td></tr></tbody></table></div><p>Bei der Lieferung vom 27. März liegen beide Störungen vor. Ob aus der Verspätung Rechte folgen, hängt zusätzlich davon ab, ob der Lieferant sie zu vertreten hat.</p><p>Die Trennung ist wichtig, weil sie zu unterschiedlichen Schritten führt. Für die falsche Farbe braucht MAKEL Studio Ersatzware; für die Verspätung möglicherweise Ersatz zusätzlicher Kosten, etwa einer Expresslieferung an den eigenen Kunden. Wer beides vermischt, übersieht leicht ein Recht oder fordert etwas, das gar nicht zusteht.</p><details><summary>Grundlagen nachlesen: Vertretenmüssen</summary><p>Der Lieferant hat eine Verspätung zu vertreten, wenn er vorsätzlich oder fahrlässig gehandelt hat, etwa weil er zu spät beim Vorlieferanten bestellt hat. Bei höherer Gewalt, etwa einem Streik oder einer Naturkatastrophe, fehlt es daran. Die Pflicht zur Lieferung bleibt, aber Schadensersatz wegen Verzugs entfällt.</p></details><h4>Zum Weiterdenken</h4><p>Wodurch unterscheidet sich Lieferungsverzug von Schlechtleistung?</p><details><summary>Antwort anzeigen</summary><p>Verzug heißt zu spät trotz Fälligkeit; Schlechtleistung heißt, die Ware weicht von der Vereinbarung ab.</p></details><p>Kann eine Lieferung zugleich verspätet und mangelhaft sein?</p><details><summary>Antwort anzeigen</summary><p>Ja. Dann werden beide Störungen getrennt geprüft.</p></details><button class=\"smallLink\" data-do=\"same:0:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th></th><th>Lieferungsverzug</th><th>Schlechtleistung</th></tr></thead><tbody><tr><td>Was ist passiert?</td><td>Lieferung trotz Fälligkeit nicht rechtzeitig</td><td>Lieferung weicht von der Vereinbarung ab</td></tr><tr><td>Voraussetzung</td><td>Fälligkeit, Mahnung oder Kalendertermin, Vertretenmüssen</td><td>Mangel bei Gefahrübergang, rechtzeitige Rüge beim Handelskauf</td></tr><tr><td>Fall MAKEL</td><td>Lieferung am 27. statt 20. März</td><td>40 von 200 Rohlingen dunkelgrau statt schwarz</td></tr></tbody></table></div>"
+      ],
+      [
+       "merke",
+       0
+      ]
+     ],
+     "short": "<p><button class=\"term\" data-info=\"Der Lieferer liefert nicht rechtzeitig, obwohl die Leistung fällig und möglich ist und er es zu vertreten hat. In der Regel braucht es dafür eine Mahnung — außer der Termin stand kalendermäßig fest.\">Lieferungsverzug</button> heißt: zu spät. Schlechtleistung heißt: nicht wie vereinbart, also ein <button class=\"term\" data-info=\"Die Ware weicht bei Gefahrübergang von dem ab, was vereinbart war, was üblich ist oder was der Käufer erwarten durfte. Auch eine falsche Montageanleitung oder eine Zuweniglieferung ist ein Sachmangel.\">Sachmangel</button>. <mark>Eine Lieferung kann beides zugleich sein.</mark></p>"
+    },
+    {
+     "title": "Prüfen und dokumentieren",
+     "body": "<p><b>Ziel</b> · Du stellst die rechtlich relevanten Angaben einer Lieferstörung mit Belegen zusammen, rügst einen offenen Mangel unverzüglich und formulierst eine sachliche Mängelmitteilung.</p><p>Ob MAKEL Studio später Rechte geltend machen kann, hängt davon ab, was heute dokumentiert wird.</p><h4>Fakten mit Belegen</h4><p>Für die weitere Bearbeitung zählen Fakten und Belege: Bestellung mit vereinbartem Termin, tatsächlicher Liefertag laut Lieferschein, vereinbarte und gelieferte Ausführung, betroffene Menge, Zeitpunkt der Entdeckung und Nachweise wie Fotos. Beim Handelskauf werden offene Mängel unverzüglich gerügt (<button class=\"term\" data-info=\"Beim beiderseitigen Handelskauf muss der Käufer die Ware unverzüglich nach der Ablieferung untersuchen und einen Mangel unverzüglich anzeigen. Unterlässt er die Anzeige, gilt die Ware als genehmigt — die Mängelrechte sind verloren. Zeigt sich ein versteckter Mangel erst später, muss er unverzüglich nach der Entdeckung gerügt werden.\">§ 377 HGB</button>). Die Rüge muss den Mangel so genau beschreiben, dass der Lieferant erkennt, was beanstandet wird.</p><h4>Die Mängelmitteilung an den Lieferanten</h4><div class=\"scroll\"><table><thead><tr><th>Baustein</th><th>Formulierung</th></tr></thead><tbody><tr><td>Bezug</td><td>Bestellung B-2026-130, Lieferung vom 27. März 2026</td></tr><tr><td>Vereinbarung</td><td>Hoodie-Rohlinge schwarz, 380 g/m², 200 Stück</td></tr><tr><td>Mangel</td><td>40 Stück sind dunkelgrau statt schwarz; Fotos von fünf Teilen anbei</td></tr><tr><td>Entdeckung</td><td>bei der Wareneingangsprüfung am 27. März</td></tr><tr><td>Forderung</td><td>Bitte liefern Sie 40 schwarze Rohlinge bis spätestens 31. März nach.</td></tr><tr><td>Verspätung</td><td>Die Lieferung war für den 20. März vereinbart. Wir behalten uns vor, Mehrkosten aus der Verspätung geltend zu machen.</td></tr></tbody></table></div><p>Die Mitteilung ist sachlich, vollständig und noch am Tag der Lieferung abgeschickt. Damit ist die Rüge rechtzeitig und die Forderung klar.</p><p>Der Vorbehalt zur Verspätung ist wichtig. Nimmt MAKEL Studio die verspätete Lieferung kommentarlos an, könnte der Lieferant annehmen, die Verspätung sei in Ordnung. Mit dem Hinweis bleibt offen, ob MAKEL Mehrkosten verlangt, etwa für eine Expresslieferung an den eigenen Kunden. Die falsch eingefärbten Rohlinge werden getrennt gelagert und nicht verarbeitet, bis geklärt ist, ob der Lieferant sie zurückhaben will.</p><details><summary>Sonderfall verstehen: Versteckte Mängel</summary><p>Stellt sich ein Mangel erst beim Druck heraus, etwa weil der Stoff die Farbe nicht annimmt, muss er unverzüglich nach der Entdeckung gerügt werden. Auch dann gilt: sofort dokumentieren, Fotos machen, dem Lieferanten schreiben.</p></details><h4>Zum Weiterdenken</h4><p>Welche Angaben gehören in eine Mängelmitteilung?</p><details><summary>Antwort anzeigen</summary><p>Bezug auf Bestellung und Lieferung, vereinbarte Ausführung, festgestellter Mangel mit Menge, Entdeckungszeitpunkt, Nachweise und die Forderung mit Frist.</p></details><p>Warum behält sich MAKEL Studio in der Mitteilung Ansprüche aus der Verspätung vor?</p><details><summary>Antwort anzeigen</summary><p>Damit die kommentarlose Annahme nicht als Einverständnis mit der Verspätung verstanden wird.</p></details><button class=\"smallLink\" data-do=\"same:1:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Angabe</th><th>Fall MAKEL</th><th>Beleg</th></tr></thead><tbody><tr><td>Bestellung und Termin</td><td>B-2026-130, Lieferung am 20. März</td><td>Bestellung</td></tr><tr><td>Tatsächlicher Liefertag</td><td>27. März</td><td>Lieferschein</td></tr><tr><td>Vereinbart und geliefert</td><td>schwarz · 40 Stück dunkelgrau</td><td>Bestellung, Wareneingangsprotokoll</td></tr><tr><td>Entdeckung und Rüge</td><td>27. März · Rüge am 27. März</td><td>Protokoll, E-Mail</td></tr><tr><td>Nachweise</td><td>Fotos von fünf Teilen</td><td>Anhang</td></tr></tbody></table></div>"
+      ],
+      [
+       "merke",
+       1
+      ]
+     ],
+     "short": "<p>Für die weitere Bearbeitung zählen Fakten und Belege. Offene Mängel werden nach <button class=\"term\" data-info=\"Beim beiderseitigen Handelskauf muss der Käufer die Ware unverzüglich nach der Ablieferung untersuchen und einen Mangel unverzüglich anzeigen. Unterlässt er die Anzeige, gilt die Ware als genehmigt — die Mängelrechte sind verloren. Zeigt sich ein versteckter Mangel erst später, muss er unverzüglich nach der Entdeckung gerügt werden.\">§ 377 HGB</button> unverzüglich gerügt.</p>"
+    },
+    {
+     "title": "Sachlich kommunizieren, passend reagieren",
+     "body": "<p><b>Ziel</b> · Du wählst bei Lieferungsverzug und Schlechtleistung die rechtlich möglichen und kaufmännisch sinnvollen Schritte, berechnest einen Verzögerungsschaden und erkennst, wann ein Rücktritt ohne Nachfrist möglich ist.</p><p>Welche Rechte MAKEL Studio hat, ist das eine. Welche davon helfen, die Veredelung am Laufen zu halten, ist das andere.</p><h4>Rechte und Bedarf zusammendenken</h4><p>Bei <strong>Lieferungsverzug</strong> kann MAKEL Studio weiterhin die Lieferung verlangen und den Verzögerungsschaden ersetzt bekommen, wenn der Lieferant die Verspätung zu vertreten hat. Nach einer erfolglosen angemessenen Nachfrist kann MAKEL zurücktreten oder Schadensersatz statt der Leistung verlangen, etwa die Mehrkosten eines Deckungskaufs. Beim <strong>Fixgeschäft</strong>, bei dem der Termin ausdrücklich als fix vereinbart ist, ist der Rücktritt ohne Nachfrist möglich. Bei <strong>Schlechtleistung</strong> hat die Nacherfüllung Vorrang. Welche Rechte sinnvoll sind, entscheidet der eigene Bedarf.</p><h4>Der Verzögerungsschaden</h4><div class=\"scroll\"><table><thead><tr><th>Posten</th><th>Betrag</th></tr></thead><tbody><tr><td>Expressversand an den eigenen Kunden, weil MAKEL eine Woche verloren hat</td><td>180,00 €</td></tr><tr><td>Überstunden in der Veredelung, um den Rückstand aufzuholen</td><td>240,00 €</td></tr><tr><td>= Verzögerungsschaden</td><td>420,00 €</td></tr><tr><td>Voraussetzung</td><td>Verzug, Lieferant hat die Verspätung zu vertreten</td></tr><tr><td>Nachweis</td><td>Rechnung des Paketdienstes, Zeiterfassung</td></tr></tbody></table></div><p>Hat der Lieferant die Verspätung verschuldet, kann MAKEL Studio die 420 € Mehrkosten von ihm verlangen. Ohne Nachweis über die Kosten wird das schwierig.</p><p>Kaufmännisch ist der Rücktritt oft die schlechteste Wahl, auch wenn er rechtlich möglich wäre. Ohne Rohlinge kann die Veredelung nicht drucken, und ein neuer Lieferant braucht Zeit. Deshalb verlangt MAKEL Studio für die 40 falschen Rohlinge eine schnelle Ersatzlieferung und verarbeitet die 160 richtigen sofort. Über den Verzögerungsschaden wird gesprochen, wenn die Versorgung gesichert ist. Ob MAKEL ihn tatsächlich fordert, hängt auch davon ab, wie wichtig der Lieferant künftig ist.</p><details><summary>Fälle vergleichen: Deckungskauf</summary><p>Wartet MAKEL Studio nicht auf den Lieferanten, sondern kauft nach erfolgloser Nachfrist bei einem anderen ein, entstehen oft Mehrkosten. Kostet der Ersatz 1,50 € je Stück mehr, kann MAKEL diese Differenz als Schadensersatz statt der Leistung verlangen, wenn der ursprüngliche Lieferant den Verzug zu vertreten hat.</p></details><h4>Zum Weiterdenken</h4><p>Wann kann MAKEL Studio bei Lieferungsverzug ohne Nachfrist zurücktreten?</p><details><summary>Antwort anzeigen</summary><p>Beim Fixgeschäft, wenn der Liefertermin ausdrücklich als fix vereinbart war.</p></details><p>Welches Recht hat bei Schlechtleistung Vorrang?</p><details><summary>Antwort anzeigen</summary><p>Die Nacherfüllung, also Ersatzlieferung oder Nachbesserung.</p></details><button class=\"smallLink\" data-do=\"same:2:0\">Tabelle zum Abschnitt ansehen</button>",
+     "blocks": [
+      [
+       "tabelle",
+       "<div class=\"scroll\"><table><thead><tr><th>Situation</th><th>Mögliche Rechte</th><th>Voraussetzung</th></tr></thead><tbody><tr><td>Lieferungsverzug</td><td>Lieferung verlangen und Verzögerungsschaden</td><td>Verzug und Vertretenmüssen</td></tr><tr><td>Lieferungsverzug, Nachfrist erfolglos</td><td>Rücktritt; Schadensersatz statt der Leistung, z. B. Mehrkosten eines Deckungskaufs</td><td>Angemessene Nachfrist; für Schadensersatz Vertretenmüssen</td></tr><tr><td colspan=\"3\">Beim Fixgeschäft (Termin ausdrücklich als fix vereinbart) ist der Rücktritt ohne Nachfrist möglich.</td></tr><tr><td>Schlechtleistung</td><td>Zuerst Nacherfüllung; danach Rücktritt oder Minderung, Schadensersatz bei Vertretenmüssen</td><td>Rechtzeitige Rüge beim Handelskauf</td></tr></tbody></table></div>"
+      ],
+      [
+       "check",
+       0
+      ],
+      [
+       "merke",
+       2
+      ]
+     ],
+     "short": "<p>Welche Rechte MAKEL hat, hängt von der Störung ab. Welche davon sinnvoll sind, entscheidet der eigene Bedarf.</p>"
+    },
+    {
+     "title": "Lieferanten bewerten und verbessern",
+     "body": "<p><b>Ziel</b> · Du bewertest Lieferanten mit Kennzahlen wie Termintreue und Qualitätsquote, gibst Abweichungen vom Ziel in Prozentpunkten an und leitest aus der Ursache eine passende Maßnahme ab.</p><p>Die Störung ist gelöst. Damit sie sich nicht wiederholt, wertet der Einkauf die Erfahrungen mit dem Lieferanten aus.</p><h4>Erfahrungen vergleichbar machen</h4><p>Die <button class=\"term\" data-info=\"Die laufende Beurteilung bestehender Lieferer nach Preis, Qualität, Liefertreue und Service. Sie liefert die Grundlage dafür, wen man beim nächsten Bedarf überhaupt anfragt.\">Lieferantenbewertung</button> macht Erfahrungen vergleichbar. Typische Kennzahlen sind die <strong>Termintreue</strong>, also der Anteil termingerechter Lieferungen, und die <strong>Qualitätsquote</strong>, also der Anteil mangelfreier Lieferungen. Sie werden mit einem Zielwert verglichen. Abweichungen zwischen Prozentwerten gibt man in <strong>Prozentpunkten</strong> an: Von 90 % auf 70 % sind es 20 Prozentpunkte, nicht 20 Prozent. Aus der Ursache der Abweichung wird die Maßnahme abgeleitet.</p><h4>Zwei Lieferanten im Halbjahresvergleich</h4><div class=\"scroll\"><table><thead><tr><th>Kennzahl</th><th>Ziel</th><th>Lieferant A</th><th>Lieferant B</th></tr></thead><tbody><tr><td>Lieferungen</td><td></td><td>10</td><td>8</td></tr><tr><td>termingerecht</td><td></td><td>7</td><td>8</td></tr><tr><td>Termintreue</td><td>mindestens 90 %</td><td>70 % (− 20 Prozentpunkte)</td><td>100 %</td></tr><tr><td>mangelfreie Lieferungen</td><td></td><td>8</td><td>7</td></tr><tr><td>Qualitätsquote</td><td>mindestens 95 %</td><td>80 % (− 15 Prozentpunkte)</td><td>87,5 % (− 7,5 Prozentpunkte)</td></tr><tr><td>Hauptursache</td><td></td><td>Engpässe beim Vorlieferanten</td><td>Farbabweichungen bei Saisonfarben</td></tr></tbody></table></div><p>Lieferant A ist vor allem unpünktlich, B liefert pünktlich, aber nicht immer in der vereinbarten Qualität. Beide brauchen unterschiedliche Maßnahmen.</p><p>Die Maßnahme folgt der Ursache. Bei A liegen die Verspätungen an Engpässen beim Vorlieferanten; hier hilft ein zweiter Lieferant für einen Teil des Bedarfs. Bei B treten Farbabweichungen auf; hier hilft eine Qualitätsvereinbarung mit Farbreferenz und Freigabe eines Musters vor jeder Saisonlieferung. Die Bewertung wird mit den Lieferanten besprochen. Wer seine Zahlen kennt, kann sich verbessern, und eine faire Bewertung stärkt die Zusammenarbeit.</p><details><summary>Grundlagen nachlesen: Kleine Zahlen vorsichtig deuten</summary><p>Bei nur acht oder zehn Lieferungen verändert eine einzige verspätete Lieferung die Quote um mehr als zehn Prozentpunkte. Deshalb werden solche Kennzahlen über längere Zeiträume beobachtet, bevor ein Lieferant aussortiert wird.</p></details><h4>Zum Weiterdenken</h4><p>Von zehn Lieferungen waren sieben termingerecht, Ziel 90 %. Wie groß ist die Abweichung?</p><details><summary>Antwort anzeigen</summary><p>Istwert 70 %, Abweichung 20 Prozentpunkte.</p></details><p>Welche Maßnahme passt, wenn ein Lieferant immer wieder Farbabweichungen liefert?</p><details><summary>Antwort anzeigen</summary><p>Eine Qualitätsvereinbarung, etwa mit Farbreferenz und Musterfreigabe vor jeder Lieferung.</p></details>",
+     "blocks": [
+      [
+       "zuordnen",
+       1
+      ],
+      [
+       "merke",
+       3
+      ]
+     ],
+     "short": "<p>Die <button class=\"term\" data-info=\"Die laufende Beurteilung bestehender Lieferer nach Preis, Qualität, Liefertreue und Service. Sie liefert die Grundlage dafür, wen man beim nächsten Bedarf überhaupt anfragt.\">Lieferantenbewertung</button> macht Erfahrungen vergleichbar.</p>"
+    }
+   ],
+   "intro": "Zu spät oder fehlerhaft: Störungen unterscheiden, sauber dokumentieren, passend reagieren — und Lieferanten so bewerten, dass es beim nächsten Mal besser läuft.",
+   "quiz": [
+    {
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K6 · Lieferprobleme lösen und Einkauf verbessern",
+     "zu": "ik2024-lf04.html#k06",
+     "art": "check",
+     "id": "ik2024-lf04-k06-a3-c1",
+     "frage": "Die Veredelung braucht die Rohlinge in einer Woche für einen Kundenauftrag. 40 von 200 sind falsch eingefärbt. Was ist kaufmännisch die beste erste Reaktion?",
+     "optionen": [
+      {
+       "id": "ik2024-lf04-k06-a3-c1-ob86e9263ece7",
+       "text": "Sofort vom ganzen Vertrag zurücktreten",
+       "richtig": false,
+       "echo": "Rechtlich hat die Nacherfüllung Vorrang, und kaufmännisch fehlten MAKEL dann alle 200 Rohlinge."
+      },
+      {
+       "id": "ik2024-lf04-k06-a3-c1-o9ac1876dda43",
+       "text": "Rügen und Ersatzlieferung der 40 Teile mit kurzer Frist verlangen, die 160 korrekten Teile behalten",
+       "richtig": true,
+       "echo": "Richtig. Die Rüge sichert die Rechte, die Ersatzlieferung deckt den Bedarf, die korrekten Teile können schon verarbeitet werden."
+      },
+      {
+       "id": "ik2024-lf04-k06-a3-c1-o26f01ae96380",
+       "text": "Die falschen Teile trotzdem bedrucken und nichts sagen",
+       "richtig": false,
+       "echo": "Dann gilt die Ware beim Handelskauf als genehmigt, und der Kunde bekommt eine falsche Farbe."
+      }
+     ],
+     "beruf": "ik"
+    },
+    {
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K6 · Lieferprobleme lösen und Einkauf verbessern",
+     "zu": "ik2024-lf04.html#k06",
+     "art": "zuordnen",
+     "id": "ik2024-lf04-k06-a4-z1",
+     "frage": "Welche Maßnahme passt zur Ursache?",
+     "kategorien": [
+      "Realistische Terminabsprache",
+      "Zweite Bezugsquelle",
+      "Qualitätsvereinbarung"
+     ],
+     "aufgaben": [
+      {
+       "text": "Lieferant hat regelmäßig Engpässe bei seinem Vorlieferanten",
+       "loesung": "Zweite Bezugsquelle"
+      },
+      {
+       "text": "Lieferant sagt zu kurze Termine zu, die er nie hält",
+       "loesung": "Realistische Terminabsprache"
+      },
+      {
+       "text": "Farbabweichungen treten immer wieder auf",
+       "loesung": "Qualitätsvereinbarung"
+      }
+     ],
+     "beruf": "ik"
+    }
+   ],
+   "cards": [
+    {
+     "id": "ik2024-lf04-k06-a1-m1",
+     "frage": "Worin unterscheiden sich Lieferungsverzug und Schlechtleistung?",
+     "antwort": "Lieferungsverzug heißt zu spät trotz Fälligkeit und Mahnung oder Kalendertermin; Schlechtleistung heißt nicht wie vereinbart — beides wird getrennt geprüft.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K6 · Lieferprobleme lösen und Einkauf verbessern",
+     "zu": "ik2024-lf04.html#k06",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf04-k06-a2-m1",
+     "frage": "Welche Angaben werden bei einer Lieferstörung dokumentiert, und warum ist die schnelle Rüge wichtig?",
+     "antwort": "Bei Lieferstörungen werden Termin, Liefertag, Ausführung, Menge, Entdeckungszeitpunkt und Nachweise dokumentiert; offene Mängel werden unverzüglich gerügt.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K6 · Lieferprobleme lösen und Einkauf verbessern",
+     "zu": "ik2024-lf04.html#k06",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf04-k06-a3-m1",
+     "frage": "Welche Rechte hat ein Käufer bei Lieferungsverzug, und wann darf er zurücktreten?",
+     "antwort": "Bei Lieferungsverzug zuerst Lieferung und Verzögerungsschaden, nach erfolgloser Nachfrist Rücktritt oder Schadensersatz statt der Leistung; bei Mängeln zuerst Nacherfüllung.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K6 · Lieferprobleme lösen und Einkauf verbessern",
+     "zu": "ik2024-lf04.html#k06",
+     "beruf": "ik"
+    },
+    {
+     "id": "ik2024-lf04-k06-a4-m1",
+     "frage": "Wie bewertet man die Termintreue eines Lieferanten, und wie gibt man die Abweichung vom Ziel an?",
+     "antwort": "Lieferanten werden mit Kennzahlen wie der Termintreue bewertet; Abweichungen zwischen Prozentwerten gibt man in Prozentpunkten an und leitet begründete Maßnahmen ab.",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K6 · Lieferprobleme lösen und Einkauf verbessern",
+     "zu": "ik2024-lf04.html#k06",
+     "beruf": "ik"
+    }
+   ],
+   "tests": [
+    {
+     "id": "ik2024-lf04-k06-t1",
+     "frage": "Formuliere die Kernpunkte einer Mängelmitteilung: Bestellung B-2026-130, geliefert am 27. März, 40 von 200 Rohlingen dunkelgrau statt schwarz, entdeckt am 27. März.",
+     "typ": "Anwendung",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K6 · Lieferprobleme lösen und Einkauf verbessern",
+     "zu": "ik2024-lf04.html#k06",
+     "beruf": "ik",
+     "antwort": "Bezug auf Bestellung B-2026-130 und Lieferung vom 27. März; vereinbart: Hoodie-Rohlinge schwarz; geliefert: 40 Stück dunkelgrau; Entdeckung bei der Wareneingangsprüfung am 27. März; Fotos im Anhang; Aufforderung zur Ersatzlieferung von 40 schwarzen Rohlingen bis zu einem konkreten Datum. Sachlich formuliert, ohne pauschale Drohungen."
+    },
+    {
+     "id": "ik2024-lf04-k06-t2",
+     "frage": "Von zehn bewerteten Lieferungen waren sieben termingerecht. Ziel: mindestens 90 %. Berechne Istwert und Abweichung und nenne eine begründete Maßnahme.",
+     "typ": "Rechnung",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K6 · Lieferprobleme lösen und Einkauf verbessern",
+     "zu": "ik2024-lf04.html#k06",
+     "beruf": "ik",
+     "antwort": "Istwert: 7 ÷ 10 × 100 = 70 %. Abweichung: 20 Prozentpunkte. Maßnahme zum Beispiel: Ursachen im Gespräch klären und realistischere Termine mit Puffer vereinbaren; bei strukturellen Engpässen eine ergänzende Bezugsquelle aufbauen — unter Beachtung möglicher Mehrkosten."
+    },
+    {
+     "id": "ik2024-lf04-k06-t3",
+     "frage": "Die Lieferung war für den 20. März vereinbart und kommt am 27. März. Musste MAKEL vorher mahnen, damit Verzug eintritt?",
+     "typ": "Fall",
+     "lernfeld": "ik2024-lf04",
+     "kapitel": "K6 · Lieferprobleme lösen und Einkauf verbessern",
+     "zu": "ik2024-lf04.html#k06",
+     "beruf": "ik",
+     "antwort": "Nein. Der Liefertermin war kalendermäßig bestimmt; dann ist eine Mahnung entbehrlich. Verzug setzt außerdem voraus, dass der Lieferant die Verspätung zu vertreten hat."
+    }
+   ]
+  }
+ ]
+}
