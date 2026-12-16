@@ -85,6 +85,16 @@ Danach öffnet `http://localhost:4502/` direkt das Home-Menü „Heute“.
 `app.html` bleibt als bestehender App-Einstieg erhalten; die optionale
 Projektvorstellung ist unter `landing.html` erreichbar.
 
+## Edition II (zweite Variante)
+
+Neue Oberfläche mit eigenem Lernstand unter `edition-2/`, neben der bisherigen App.
+Quellen in `quellen/edition-ii/`, Ausgabe in `docs/edition-2/`:
+
+```bash
+python quellen/edition-ii/build_edition.py
+AXE_PFAD=…/axe.min.js python quellen/edition-ii/test_edition.py   # Community simuliert, ohne Zugangsdaten
+```
+
 ## Rechtliches und Datenschutz
 
 - Lernen und Üben ohne Konto: Der Lernfortschritt bleibt lokal im Browser

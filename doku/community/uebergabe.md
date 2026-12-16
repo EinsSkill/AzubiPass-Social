@@ -23,6 +23,22 @@ Ablauf pro Bildschirm: `IDEE → SPEC (ChatGPT) → FREIGEGEBEN (Lukes) → UMSE
 - Nur eine KI schreibt zurzeit. Vor jedem Schreiben Branchstand prüfen und fremde Änderungen erhalten. Für reine Übergaben bleiben Anwendungscode, Datenbank und `main` unberührt.
 - GitHub übergibt die Dateien. Es startet keine andere KI automatisch; Lukes stößt die nächste Phase mit dem Link an.
 
+## 2026-12-16 · Claude → Lukes / ChatGPT (Edition II als zweite Variante)
+
+**Vorgänger:** ChatGPT, Edition II: Daten (PR #3, `2dbfd27`), App-Vorschau auf chatgpt.site, Lernzettel-Vorschau als HTML-Datei. **Rolle:** Umsetzung. **Branch:** `edition-ii-lernzettel-2026-12-16` von `main` @ `2dbfd27`.
+
+**Entscheidungen Lukes (16.12.2026):** Gruppen über Supabase; Edition II läuft zunächst als zweite Variante und soll später die Haupt-App werden.
+
+- **Aufbau:** Quellen in `quellen/edition-ii/` (`app/`, `lernzettel/`, `data/`, `schriften/`), Build `build_edition.py` nach `docs/edition-2/`. Die bisherige App und ihre Dateien in `docs/` sind unverändert.
+- **App:** aus dem angezeigten Quelltext der Vorschau übertragen, optisch abgeglichen. Das Titelbild ist aus Aufnahmen der Vorschau zusammengesetzt (`route.webp` statt SVG).
+- **Lernzettel:** der neue Leser ersetzt die einfache Kapitelansicht. Ein Lernstand je Beruf (`azubipass2-kfb`, `azubipass2-ik`) für App und Leser, auch in Sicherung und Zurücksetzen. Aus dem Kapitel führen Wege zu Wissenscheck, Einplanen, Karte und Gruppe.
+- **Gruppen:** Oberfläche der Vorschau auf `docs/mittel/community.js`, keine Migration. Lernkarten sind Tipps mit der Überschrift „Lernkarte · …“. IK-Beiträge tragen nur das Lernfeld, weil die Datenbank dort kein Kapitel erlaubt. Wird ein Beitrag mit Kapitel geteilt, übernimmt das Community-Profil den Beruf aus der App. Konto anlegen, Passwort vergessen, Profil und Moderation bleiben in der bisherigen App. Nicht übernommen: „Code erneuern“ und „Gruppe löschen“ (keine Funktion in der Datenschicht).
+- **Korrigiert gegenüber den Vorschauen:** Stufen-Grafiken am Handy, Dezimalkomma, `1.200,50` als Eingabe, Kontraste und Schriftgrößen, gleichzeitige Tabs im Leser. Deutsche Vokabel-Synonyme vom 08.12. übernommen. Erster Start fragt nach Name, Beruf und Lehrjahr.
+- **Test:** `quellen/edition-ii/test_edition.py` ohne Fehler: 161 Kapitel und 11 Ansichten auf Desktop und Handy samt axe, Training, Klausur, Plan, Sicherung, zwei Tabs, Offline, Gruppen gegen einen simulierten Server.
+- **Grenzen:** Gruppen nicht mit echtem Konto gegen Supabase getestet. Die Paketsperre gilt unverändert. Der Lernstand der Edition liegt nur im Browser, nicht am Konto. Fachinhalte nicht neu geprüft.
+- **Offen:** `intensivtest-korrekturen-2026-12-07` (bisherige App) ist weiterhin nicht auf `main`.
+- **Nächster Schritt:** Lukes entscheidet über den Merge. Kein Merge, nichts live.
+
 ## 2026-11-03 · Claude → Lukes / ChatGPT (Merge Erweiterter Modus, live)
 
 **Freigabe Lukes (03.11.2026):** „Jo dann merge das“. Die Punkte 2–4 aus der Mergevorlage bleiben wie vorgeschlagen (neue Grafiken und KfB LF9 K7 bleiben, Kurzformel Kommanditistenhaftung und Schreibweise Voss/Voß unverändert).
