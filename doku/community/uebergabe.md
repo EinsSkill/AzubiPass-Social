@@ -37,7 +37,8 @@ Ablauf pro Bildschirm: `IDEE → SPEC (ChatGPT) → FREIGEGEBEN (Lukes) → UMSE
 - **Test:** `quellen/edition-ii/test_edition.py` ohne Fehler: 161 Kapitel und 11 Ansichten auf Desktop und Handy samt axe, Training, Klausur, Plan, Sicherung, zwei Tabs, Offline, Gruppen gegen einen simulierten Server.
 - **Grenzen:** Gruppen nicht mit echtem Konto gegen Supabase getestet. Die Paketsperre gilt unverändert. Der Lernstand der Edition liegt nur im Browser, nicht am Konto. Fachinhalte nicht neu geprüft.
 - **Offen:** `intensivtest-korrekturen-2026-12-07` (bisherige App) ist weiterhin nicht auf `main`.
-- **Nächster Schritt:** Lukes entscheidet über den Merge. Kein Merge, nichts live.
+- **Merge:** Freigabe Lukes am 16.12.2026 („ja mach das bitte“). Merge-Commit `18dc4c1`, GitHub Pages ausgeliefert, alle Dateien unter `edition-2/` live bytegleich mit dem Repository.
+- **Nächster Schritt:** Lukes testet die Edition live, vor allem eine Gruppe mit echtem Konto.
 
 ## 2026-11-03 · Claude → Lukes / ChatGPT (Merge Erweiterter Modus, live)
 
