@@ -23,16 +23,21 @@ Ablauf pro Bildschirm: `IDEE → SPEC (ChatGPT) → FREIGEGEBEN (Lukes) → UMSE
 - Nur eine KI schreibt zurzeit. Vor jedem Schreiben Branchstand prüfen und fremde Änderungen erhalten. Für reine Übergaben bleiben Anwendungscode, Datenbank und `main` unberührt.
 - GitHub übergibt die Dateien. Es startet keine andere KI automatisch; Lukes stößt die nächste Phase mit dem Link an.
 
-## 2026-12-16 · Claude → Lukes / ChatGPT (Edition II · Lernzettel-Leser)
+## 2026-12-16 · Claude → Lukes / ChatGPT (Edition II als zweite Variante)
 
-**Vorgänger:** ChatGPT, Edition II: Daten in `quellen/edition-ii/data/` (PR #3, `2dbfd27`), App-Vorschau auf chatgpt.site, Lernzettel-Vorschau als HTML-Datei von Lukes. **Rolle:** Umsetzung. **Branch:** `edition-ii-lernzettel-2026-12-16` von `main` @ `2dbfd27`.
+**Vorgänger:** ChatGPT, Edition II: Daten (PR #3, `2dbfd27`), App-Vorschau auf chatgpt.site, Lernzettel-Vorschau als HTML-Datei. **Rolle:** Umsetzung. **Branch:** `edition-ii-lernzettel-2026-12-16` von `main` @ `2dbfd27`.
 
-- **Übernommen:** Lernzettel-Leser als Quelle (`quellen/edition-ii/lernzettel/`) mit `build_lernzettel.py`. Der erste Commit baut die Vorschau bytegleich nach; die Inhalte sind identisch mit `data/`.
-- **Korrigiert:** Stufen-Grafiken am Handy (Stufen abgeschnitten, Wortumbruch), Dezimalpunkt statt Komma in Grafiken und Rechenfeldern, Eingaben wie `1.200,50` wurden als 1,2 gelesen, Kontrast und Schriftgrößen unter 11 px, Balkenplan für Bildschirmleser. Schriften nur noch einmal je Familie eingebettet.
-- **Test:** `quellen/edition-ii/test_lernzettel.py`, 161 Kapitel auf Desktop und Handy samt axe und Bedienung.
-- **Offen:** Der Quellcode der App-Hülle (Heute, Training, Probeklausur, Lernplan, Community) liegt nicht im Repo. Deshalb ist der Leser noch nicht in die App eingebaut; Notizen, Merken und „Gruppe fragen“ laufen getrennt. Die Community der Vorschau braucht `/api/community`, das es auf GitHub Pages nicht gibt; vorhanden ist das Supabase-Backend.
-- **Offen:** `main` enthält die 26 Commits aus `intensivtest-korrekturen-2026-12-07` nicht, darunter die Vokabel-Synonyme.
-- **Grenzen:** Fachinhalte nicht neu geprüft. Kein Merge, nichts live.
+**Entscheidungen Lukes (16.12.2026):** Gruppen über Supabase; Edition II läuft zunächst als zweite Variante und soll später die Haupt-App werden.
+
+- **Aufbau:** Quellen in `quellen/edition-ii/` (`app/`, `lernzettel/`, `data/`, `schriften/`), Build `build_edition.py` nach `docs/edition-2/`. Die bisherige App und ihre Dateien in `docs/` sind unverändert.
+- **App:** aus dem angezeigten Quelltext der Vorschau übertragen, optisch abgeglichen. Das Titelbild ist aus Aufnahmen der Vorschau zusammengesetzt (`route.webp` statt SVG).
+- **Lernzettel:** der neue Leser ersetzt die einfache Kapitelansicht. Ein Lernstand je Beruf (`azubipass2-kfb`, `azubipass2-ik`) für App und Leser, auch in Sicherung und Zurücksetzen. Aus dem Kapitel führen Wege zu Wissenscheck, Einplanen, Karte und Gruppe.
+- **Gruppen:** Oberfläche der Vorschau auf `docs/mittel/community.js`, keine Migration. Lernkarten sind Tipps mit der Überschrift „Lernkarte · …“. IK-Beiträge tragen nur das Lernfeld, weil die Datenbank dort kein Kapitel erlaubt. Wird ein Beitrag mit Kapitel geteilt, übernimmt das Community-Profil den Beruf aus der App. Konto anlegen, Passwort vergessen, Profil und Moderation bleiben in der bisherigen App. Nicht übernommen: „Code erneuern“ und „Gruppe löschen“ (keine Funktion in der Datenschicht).
+- **Korrigiert gegenüber den Vorschauen:** Stufen-Grafiken am Handy, Dezimalkomma, `1.200,50` als Eingabe, Kontraste und Schriftgrößen, gleichzeitige Tabs im Leser. Deutsche Vokabel-Synonyme vom 08.12. übernommen. Erster Start fragt nach Name, Beruf und Lehrjahr.
+- **Test:** `quellen/edition-ii/test_edition.py` ohne Fehler: 161 Kapitel und 11 Ansichten auf Desktop und Handy samt axe, Training, Klausur, Plan, Sicherung, zwei Tabs, Offline, Gruppen gegen einen simulierten Server.
+- **Grenzen:** Gruppen nicht mit echtem Konto gegen Supabase getestet. Die Paketsperre gilt unverändert. Der Lernstand der Edition liegt nur im Browser, nicht am Konto. Fachinhalte nicht neu geprüft.
+- **Offen:** `intensivtest-korrekturen-2026-12-07` (bisherige App) ist weiterhin nicht auf `main`.
+- **Nächster Schritt:** Lukes entscheidet über den Merge. Kein Merge, nichts live.
 
 ## 2026-11-03 · Claude → Lukes / ChatGPT (Merge Erweiterter Modus, live)
 

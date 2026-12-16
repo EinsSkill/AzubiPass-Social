@@ -1,36 +1,3 @@
-const shapes={
- sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5 M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
- home:'M3 10l9-7 9 7v10H15v-7H9v7H3z',
- book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
- practice:'M13 2 4 14h7l-1 8 10-13h-8z',
- exam:'M8 5H5v16h14V5h-3M9 3h6v4H9zM8 11h8m-8 4h5',
- cal:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1',
- save:'M6 3H18V21L12 17 6 21Z',
- chart:'M4 20v-6m5 6V7m5 13V11m5 9V3',
- settings:'M9 4l1-2h4l1 2 2 1 2-.3 2 3.5-1.5 2v3.5l1.5 2-2 3.5-2-.3-2 1-1 2h-4l-1-2-2-1-2 .3-2-3.5 1.5-2v-3.5L3 8l2-3.5 2 .5z M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
- search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5',
- bell:'M4 18h16l-2-4V9a6 6 0 0 0-12 0v5zM10 21h4',
- right:'M9 6l6 6-6 6',left:'M15 6l-6 6 6 6',down:'M6 9l6 6 6-6',plus:'M5 12h14M12 5v14',close:'M5 5l14 14m0-14L5 19',
- check:'M4 12l5 5L20 6',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
- edit:'M4 16L17 3l4 4-13 13-5 1zM14 6l4 4',
- layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
- target:'M21 10a9 9 0 1 1-7-7m3 8a5 5 0 1 1-4-4M12 12l6-6m0 0V3l3-2v3h3l-3 2z',
- compass:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 8l-2.5 5.5L8 16l2.5-5.5z',
- flame:'M12 22c-9 0-10-10-4-15l1 5C13 8 13 4 12 2c10 6 12 20 0 20zM12 21c-4-1-2-5 0-7 3 4 3 6 0 7',
- flag:'M5 22V3q4-2 8 0t8 0v10q-4 2-8 0t-8 0',
- play:'M6 3l14 9-14 9z',more:'M4 12h1m6.5 0h1M19 12h1',
- bag:'M3 7h18v13H3zM8 7V4h8v3M3 11q9 5 18 0M12 12v3',
- calc:'M5 3h14v18H5zM8 7h8m-8 4h1m3 0h1m3 0h.1M8 15h1m3 0h1m3 0v3M8 18h1m3 0h1',
- cart:'M2 3h3l3 13h11l3-9H6M10 20h.5m7 0h.5',
- chat:'M21 11a9 8 0 0 1-12 7.5L3 21l1.5-6A9 8 0 1 1 21 11Z M8 10h8m-8 4h4',
- globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2Q3 12 12 22Q21 12 12 2',
- pen:'M4 20h16M4 16l2-5 10-9 4 4-10 9zM13 5l4 4',
- repeat:'M20 10a8 8 0 0 0-14-4L3 9m0-5v5h5m-4 5a8 8 0 0 0 14 4l3-3m0 5v-5h-5',
- print:'M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6z',
- menu:'M3 6h18M3 12h18M3 18h18',
- medal:'M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0M8 15l-1 7 5-3 5 3-1-7'
-}
-function I(n,s=20){return '<svg aria-hidden="true" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="'+(n=='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+shapes[n]+'"/></svg>'}
 const drawGraph=(()=>{
   function el(tag, klasse, text) {
     var e = document.createElement(tag);
@@ -2167,14 +2134,38 @@ const AP={zahl,kommafeld};
 
 return baueGrafik;})();
 
-const crest='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#164433"/><path d="M10 19q13 0 20 7v25q-8-7-20-7zM54 19q-13 0-20 7v25q8-7 20-7z" fill="#fffdf3"/><path d="M32 6Q33.5 15 42 16Q34 17 32 24Q30 17 22 16Q30 15 32 6" fill="#f3c96e"/></svg>';
-const shortNames={kfb:['Ausbildung & Betrieb','Büroorganisation','Auftragsbearbeitung','Beschaffung','Marketing','Buchführung','Kommunikation','Personalwirtschaft','Finanzierung','Kostenrechnung','Geschäftsprozesse','Veranstaltungen & Reisen','Projektmanagement'],ik:['Unternehmen & Rolle','Projektmanagement','Kundenaufträge','Beschaffung','Buchführung','Produktion','Logistik','Kostenrechnung','Marketing','Jahresabschluss','Gesamtwirtschaft','Personal','Problemlösung']}
-const D=JSON.parse(document.getElementById('data').textContent), $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)], dialog=$('#dlg')
-const storageName='ap-lernzettel-edition2-preview-r2', books={kfb:'Büromanagement',ik:'Industriekaufleute'}, all={}, sections={}, catalog=[]
-const S={book:'kfb',marks:{},done:{},memo:{},answer:{},rating:{},later:{},last:{},draft:{}}
+/* Leser: eigene Seite, gemeinsamer Lernstand mit der App (localStorage azubipass2-<beruf>) */
+;(async()=>{
+'use strict'
+const job=localStorage.ap2job==='ik'?'ik':'kfb', key='azubipass2-'+job
+const D={[job]:(await loadJob(job)).lernfelder}, $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)], dialog=$('#dlg')
+const books={kfb:'Büromanagement',ik:'Industriekaufleute'}, all={}, sections={}, catalog=[]
+const kinds=['done','memo','answer','rating','draft','last'], S={book:job,marks:{},done:{},memo:{},answer:{},rating:{},last:{},draft:{}}
+let base={}
 let onlineStorage=true
-try{Object.assign(S,JSON.parse(localStorage.getItem(storageName)||'{}'))}catch{onlineStorage=false}
-function save(){try{localStorage.setItem(storageName,JSON.stringify(S))}catch{onlineStorage=false}if(!onlineStorage)$('#storage')?.removeAttribute('hidden')}
+const stored=()=>{let st=JSON.parse(localStorage.getItem(key)||'null')||fresh();st.leser??={};for(const n of kinds)st.leser[n]??={};return st}
+function take(st){
+ for(const n of kinds)S[n]={...st.leser[n]}
+ S.marks={};for(const k of catalog)if(st.saved.includes(k.key))S.marks[k.id]=true
+ base=structuredClone(S)
+}
+// Schreibt nur, was sich hier geändert hat: Andere Tabs und die App behalten ihren Stand
+function save(){
+ try{
+  const st=stored(),touched=new Set()
+  for(const n of kinds)for(const id of new Set([...Object.keys(S[n]),...Object.keys(base[n]||{})]))if(S[n][id]!==base[n]?.[id]){
+   if(S[n][id])st.leser[n][id]=S[n][id];else delete st.leser[n][id]
+   if(n==='memo')touched.add(id.split('.')[0])
+  }
+  for(const k of catalog){
+   if(!!S.marks[k.id]!==!!base.marks?.[k.id])st.saved=S.marks[k.id]?[...new Set([...st.saved,k.key])]:st.saved.filter(x=>x!==k.key)
+   if(touched.has(k.id)){const t=k.parts.map((p,i)=>st.leser.memo[k.id+'.'+i]).filter(Boolean).join('\n\n');if(t)st.notes[k.key]=t;else delete st.notes[k.key]}
+  }
+  st.rev++
+  localStorage.setItem(key,JSON.stringify(st));take(st);onlineStorage=true
+ }catch{onlineStorage=false}
+ if(!onlineStorage)$('#storage')?.removeAttribute('hidden')
+}
 function normalize(t){return t.toLowerCase().replaceAll('\u00ad','').replaceAll('ß','ss').normalize('NFD').replace(/\p{M}/gu,'')}
 function plain(t){return t.replace(/<[^>]+>/g,' ').replace(/&nbsp;/gi,' ').replace(/\s+/g,' ')}
 for(const [b,ls] of Object.entries(D))for(const l of ls)for(const k of l.kapitel){
@@ -2183,6 +2174,7 @@ for(const [b,ls] of Object.entries(D))for(const l of ls)for(const k of l.kapitel
  k.terms=normalize([k.titel,k.short,'LF '+k.field,'LF'+k.field,l.titel].join(' '))
  sections[k.id]=k.parts.map(p=>normalize(plain(p.title+' '+p.short+' '+p.body+' '+p.blocks.filter(([t])=>['tabelle','praxistipp','achtung','vertiefung'].includes(t)).map(x=>x[1]).join(' '))))
 }
+try{take(stored())}catch{onlineStorage=false}
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const fmt=s=>esc(s).replace(/\{\{(?:begriff|par):[\w-]+\|(.+?)\}\}/g,'$1').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/==(.+?)==/g,'<mark>$1</mark>').replace(/\*(.+?)\*/g,'<em>$1</em>')
 const num=i=>String(i).padStart(2,'0'), btn=(act,txt,cls='',label='')=>`<button type="button" class="${cls}" data-do="${esc(act)}" ${label?'aria-label="'+esc(label)+'" title="'+esc(label)+'"':''}>${txt}</button>`
@@ -2201,7 +2193,7 @@ function pop(title,s,wide=false){
 }
 dialog.onclick=e=>{if(e.target===dialog&&!(e.clientX>=dialog.getBoundingClientRect().left&&e.clientX<=dialog.getBoundingClientRect().right&&e.clientY>=dialog.getBoundingClientRect().top&&e.clientY<=dialog.getBoundingClientRect().bottom))dialog.close()}
 function header(){
- $('#head').innerHTML=`<div class="top">${btn('browse',crest+'AzubiPass','logo','AzubiPass – Lernzettelübersicht')}<span class="division"></span>${btn('profession',books[book]+I('down',15),'job')}<div class="space"></div>${btn('search',I('search')+'<span>Suchen</span>','search','Lernzettel suchen')}${btn('browse',I('book')+'<span>Alle Lernzettel</span><span class="small">Lernzettel</span>','shelf','Alle Lernzettel')}</div>`
+ $('#head').innerHTML=`<div class="top">${btn('app:home',crest+'AzubiPass','logo','AzubiPass – Startseite')}<span class="division"></span>${btn('profession',books[book]+I('down',15),'job')}<div class="space"></div>${btn('app:home',I('sun')+'<span>Heute</span>','search home')}${btn('search',I('search')+'<span>Suchen</span>','search','Lernzettel suchen')}${btn('browse',I('book')+'<span>Alle Lernzettel</span><span class="small">Lernzettel</span>','shelf','Alle Lernzettel')}</div>`
 }
 function themeArt(k){
  let a=k.short
@@ -2269,8 +2261,13 @@ function toc(){
  return `<nav aria-label="In diesem Kapitel" class="toc">${anchors().map(([a,t],i)=>btn('jump:'+a,`<span>${a[0]=='p'?(S.done[K.id+a]?I('check',16):num(i+1)):I(a==='summary'?'page':'exam',17)}</span><span>${esc(t)}</span>`,area===a?'active':'')).join('')}</nav>`
 }
 function aside(){
- return `${btn('lf',I('folder',18)+'LF '+K.field+' · '+esc(K.short)+I('down',15),'field')}<div class="mini">In diesem Kapitel</div><div id="contents">${toc()}</div><div class="tools">${btn('notes',I('pen',18)+'Meine Notizen<span class="count">'+Object.keys(S.memo).filter(x=>x.startsWith(K.id+'.')&&S.memo[x]).length+'</span>') }${btn('ask',I('chat',18)+'Gruppe fragen')}${btn('print',I('print',18)+'Drucken / PDF')}</div><p class="footnote">Edition II · Lokale Vorschau</p>`
+ return `${btn('lf',I('folder',18)+'LF '+K.field+' · '+esc(K.short)+I('down',15),'field')}<div class="mini">In diesem Kapitel</div><div id="contents">${toc()}</div><div class="tools">${btn('notes',I('pen',18)+'Meine Notizen<span class="count">'+Object.keys(S.memo).filter(x=>x.startsWith(K.id+'.')&&S.memo[x]).length+'</span>') }${chapterTools()}${btn('print',I('print',18)+'Drucken / PDF')}</div>`
 }
+function chapterTools(){
+ return `${K.quiz.length?btn('app:check',I('target',18)+'Wissenscheck<span class="count">'+K.quiz.length+'</span>'):''}${btn('ask',I('chat',18)+'Gruppe fragen')}${btn('app:einplanen',I('cal',18)+'Einplanen')}${btn('app:karte',I('plus',18)+'Karte erstellen')}`
+}
+// Wege in die App; das Kapitel geht als Adresse mit
+function toApp(to,withChapter=true){location.href='index.html#'+to+(withChapter?'/'+encodeURIComponent(K.key):'')}
 function toggleMark(){return btn('bookmark',I('save',19)+`<span>${S.marks[K.id]?'Gemerkt':'Merken'}</span>`,'bookmarker '+(S.marks[K.id]?'on':''),S.marks[K.id]?'Lesezeichen entfernen':'Kapitel merken')}
 function caseBox(){return `<div class="case"><div class="casehead"><div><div class="mini">Praxisfall · Einkauf</div><h3>Wo bestellt MAKEL?</h3></div><div role="group" aria-label="Zahlungstag" class="twoway"><button data-do="day:10" aria-pressed="true">Tag 10</button><button data-do="day:11" aria-pressed="false">Tag 11</button></div></div>
 <p>100 gleiche Rohlinge, alle Preise netto. A gibt 10 % Rabatt und bis Tag 10 zusätzlich 2 % Skonto. Bei B ist die Fracht schon inklusive.</p>
@@ -2379,8 +2376,8 @@ function chapter(k){
  <p id="storage" ${onlineStorage?'hidden':''}>Dein Browser erlaubt hier nur vorübergehende Notizen und Lernstände.</p>
  ${k.parts.map(part).join('')}
  <section id="summary" class="part" tabindex="-1"><div class="mini">Vor der Prüfung</div><h2>Auf einen Blick</h2>${summary}<aside class="callout"><strong>Prüfungstipp</strong><p>${esc(k.tip)}</p></aside></section>
- <section id="test" class="part" tabindex="-1"><h2>Selbsttest</h2><p>Formuliere deine Antwort und vergleiche sie mit der Musterlösung.</p>${k.tests.map((x,i)=>self(i)).join('')}</section>
- <footer>${next&&next.book===book?btn('go:'+next.id,'<span class="mini">Nächstes Kapitel</span>'+esc(next.titel)):btn('browse','Alle Lernzettel') }<div>AzubiPass · Edition II · Lokale Vorschau</div></footer></article></div>`
+ <section id="test" class="part" tabindex="-1"><h2>Selbsttest</h2><p>Formuliere deine Antwort und vergleiche sie mit der Musterlösung.</p>${k.tests.map((x,i)=>self(i)).join('')}${k.quiz.length?`<div class="case next"><div class="mini">Kapitel abschließen</div><h3>Sitzt es?</h3><p>Löse ${k.quiz.length===1?'die Quizaufgabe':'alle '+k.quiz.length+' Quizaufgaben'} richtig, dann zählt das Kapitel als bestanden.</p>${btn('app:check',I('target',18)+'Wissenscheck starten','primary')}</div>`:''}</section>
+ <footer>${next&&next.book===book?btn('go:'+next.id,'<span class="mini">Nächstes Kapitel</span>'+esc(next.titel)):btn('browse','Alle Lernzettel') }<div>AzubiPass · Edition II</div></footer></article></div>`
 }
 function show(k,id='intro'){
  if(dialog.open)dialog.close()
@@ -2425,13 +2422,24 @@ window.addEventListener('scroll',()=>{if(!scrolling){scrolling=true;requestAnima
 
 
 
+function switchJob(to,hash){
+ if(to===job){visit(hash);return}
+ try{
+  const now=stored(),k='azubipass2-'+to
+  if(!localStorage.getItem(k))localStorage.setItem(k,JSON.stringify({...fresh(),name:now.name,year:now.year,goal:now.goal}))
+  localStorage.ap2job=to
+ }catch{message('Der Browserspeicher ist voll oder gesperrt.');return}
+ history.replaceState(null,'','#'+hash);location.reload()
+}
 function visit(id){
  if(location.hash.slice(1)===id){route();return}
  location.hash=id
 }
 function route(){
  let [id,p]=location.hash.slice(1).split('~')
- if(id==='library'){book=D[p]?p:book;library();return}
+ const other=(id==='library'?p:id.split('-')[0])
+ if(other!==job&&Object.hasOwn(books,other)){switchJob(other,location.hash.slice(1));return}
+ if(id==='library'){library();return}
  let k=all[id]||all[S.last[book]]||all['kfb-4-3']
  show(k,(/^(p[0-5]|test|summary)$/.test(p)&&(!p.startsWith('p')||k.parts[+p[1]]))?p:'intro')
 }
@@ -2475,7 +2483,7 @@ function library(search=false){
  <label class="find">${I('search',21)}<input type="search" id="query" placeholder="Kapitel, Begriffe oder Notizen suchen" aria-label="Alle Lernzettel dieses Berufs durchsuchen" autocomplete="off"></label>
  <div class="filters">${[['all','Alle'],['marks','Gemerkt'],['notes','Notizen'],['repeat','Wiederholen']].map(([a,t])=>btn('filter:'+a,t,a===filter?'current':'')).join('')}
  <label class="year"><select id="year" aria-label="Lehrjahr">${[0,1,2,3].map(y=>`<option value="${y}" ${year===y?'selected':''}>${y?y+'. Lehrjahr':'Alle Lehrjahre'}</option>`).join('')}</select>${I('down',16)}</label></div>
- ${k?`<div id="recent"><span class="mini">Zuletzt geöffnet</span>${listRow(k)}</div>`:''}<div id="result"></div><footer>Lokale Vorschau · Dein Fortschritt bleibt in diesem Browser.</footer></div>`
+ ${k?`<div id="recent"><span class="mini">Zuletzt geöffnet</span>${listRow(k)}</div>`:''}<div id="result"></div><footer>Dein Fortschritt bleibt in diesem Browser.</footer></div>`
  window.scrollTo(0,0)
  $('#query').oninput=e=>updateList()
  $('#year').onchange=e=>{year=Number(e.target.value);updateList()}
@@ -2489,7 +2497,7 @@ function notes(i){
 }
 function ask(i){
  let x=K.id+'.'+i
- pop('Gruppe fragen',`<p class="context">LF ${K.field} · ${esc(K.titel)}<br>${esc(K.parts[i].title)}</p><label class="entry">Deine Frage<textarea data-draft="${x}" rows="5" maxlength="1600" placeholder="Was ist dir noch unklar?">${esc(S.draft[x])}</textarea></label><p class="hint">Diese Vorschau ist offline. Du kannst die Frage mit dem Abschnitt kopieren und in deiner Gruppe teilen.</p>${btn('copy:'+i,I('copy',17)+'Frage kopieren','primary')}<div role="status" id="copyhint"></div>`)
+ pop('Gruppe fragen',`<p class="context">LF ${K.field} · ${esc(K.titel)}<br>${esc(K.parts[i].title)}</p><label class="entry">Deine Frage<textarea data-draft="${x}" rows="5" maxlength="1600" placeholder="Was ist dir noch unklar?">${esc(S.draft[x])}</textarea></label><p class="hint">Deine Frage geht mit dem Kapitel in deine Lerngruppe. Du kannst sie dort vor dem Senden noch ändern.</p><div class="options">${btn('app:fragen',I('chat',17)+'Weiter zur Gruppe','ok')}${btn('copy:'+i,I('copy',17)+'Frage kopieren')}</div><div role="status" id="copyhint"></div>`)
  $('textarea',dialog).focus()
 }
 document.addEventListener('input',e=>{
@@ -2526,12 +2534,16 @@ document.addEventListener('click',async e=>{
   else {window.addEventListener('hashchange',()=>$('#query')?.focus(),{once:true});visit('library~'+book)}
   break
  case 'profession':pop('Ausbildungsberuf',bookButtons());break
- case 'book':book=j;S.book=book;save();filter='all';year=0;visit('library~'+book);break
+ case 'book':switchJob(j,'library~'+j);break
+ case 'app':
+  if(j==='home')return toApp('home',false)
+  if(j==='fragen'){try{sessionStorage.setItem('ap2-frage',$('textarea',dialog).value.trim())}catch{}}
+  return toApp(j)
  case 'filter':filter=j;$$('.filters button').forEach(x=>x.classList.toggle('current',x===b));updateList();break
  case 'jump':jump(j);break
  case 'review':review(i,z==='flip');break
  case 'full':{let expand=!!$('.deep:not([open])');$$('.deep').forEach(x=>x.open=expand);b.innerHTML=I('book',18)+(expand?'Erklärungen schließen':'Alle Erklärungen öffnen');break}
- case 'toc':pop('In diesem Kapitel',toc()+(K.cards.length?btn('review:0',I('layers',18)+'Karteikarten üben','primary'):'')+btn('lf',I('book',17)+'Andere Kapitel','primary'));break
+ case 'toc':pop('In diesem Kapitel',toc()+(K.cards.length?btn('review:0',I('layers',18)+'Karteikarten üben','primary'):'')+'<div class="tools">'+chapterTools()+'</div>'+btn('lf',I('book',17)+'Andere Kapitel','primary'));break
  case 'lf':pop('LF '+num(K.field)+' · '+K.short,D[book][K.field-1].kapitel.map(x=>listRow(x)).join(''));break
  case 'close':dialog.close();break
  case 'table':showTable(b.nextElementSibling.outerHTML);break
@@ -2562,4 +2574,9 @@ document.addEventListener('click',async e=>{
  }
 })
 route()
-
+// Zurück aus der App: Lernstand kann neuer sein
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+window.addEventListener('storage',e=>{if(e.key===key)try{take(stored())}catch{}})
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
+window.Leser={all,catalog,show,visit,get kapitel(){return K}}
+})().catch(err=>{console.error(err);document.getElementById('main').innerHTML='<div class="library"><h1>Lernzettel konnten nicht geladen werden</h1><p>Prüfe deine Verbindung und lade die Seite neu.</p></div>'})
