@@ -63,7 +63,11 @@ const drawGraph=(()=>{
      und niemand sieht, warum. Deshalb stehen die Rechenfelder auf type=text mit
      inputmode=decimal — Zahlentastatur, aber wir lesen selbst. */
   function zahl(feld, ersatz) {
-    var roh = String(feld && feld.value != null ? feld.value : "").trim().replace(",", ".");
+    /* Deutsche Schreibweise: Punkt trennt Tausender, Komma die Nachkommastellen.
+       Ein einzelner Punkt wie in 4.5 gilt weiter als Dezimalzeichen. */
+    var roh = String(feld && feld.value != null ? feld.value : "").trim();
+    if (roh.indexOf(",") >= 0 || /^-?\d{1,3}(\.\d{3})+$/.test(roh)) roh = roh.replace(/\./g, "");
+    roh = roh.replace(",", ".");
     var n = parseFloat(roh);
     return isNaN(n) ? (ersatz === undefined ? 0 : ersatz) : n;
   }
@@ -131,6 +135,9 @@ const AP={zahl,kommafeld};
     }[daten.variante];
     if (bauer) bauer(buehne, daten);
     else buehne.appendChild(mkEl("p", "echo", "Bauteil „" + daten.variante + "“ ist noch nicht gebaut."));
+    buehne.querySelectorAll("input[inputmode='decimal']").forEach(function (i) {
+      i.value = i.value.replace(".", ",");   /* Startwerte kommen als JS-Zahl */
+    });
   }
 
   function wahlLeiste(buehne, texte, beim) {
@@ -294,8 +301,8 @@ const AP={zahl,kommafeld};
 
   /* Aktiva in Grüntönen, Passiva in Goldtönen — die Seite ist an der Farbe erkennbar */
   var TON = {
-    aktiva:  ["#2A5A44", "#356B52", "#417C60", "#4D8D6E"],
-    passiva: ["#CFA829", "#B8931F", "#A18019", "#8A6D14"]
+    aktiva:  ["#2A5A44", "#356B52", "#3B7358", "#4D8D6E"],
+    passiva: ["#CFA829", "#B8931F", "#B08D22", "#8A6D14"]
   };
 
   function saeuleZeichnen(saeule, rest, posten, gesamt, seite, bewegt) {
@@ -1204,18 +1211,18 @@ const AP={zahl,kommafeld};
         var teil = el("div", "dl-teil " + a.art);
         teil.style.width = anteil + "%";
         if (anteil >= 8) teil.appendChild(el("span", null, Math.round(anteil) + " %"));
-        teil.title = a.name + ": " + werte[i] + " " + d.einheit;
+        teil.title = a.name + ": " + eur.format(werte[i]) + " " + d.einheit;
         balken.appendChild(teil);
 
         var l = el("div", "dl-eintrag");
         l.appendChild(el("span", "dl-punkt " + a.art));
         l.appendChild(el("span", "dl-name", a.name));
-        l.appendChild(el("span", "dl-wert", werte[i] + " " + d.einheit));
+        l.appendChild(el("span", "dl-wert", eur.format(werte[i]) + " " + d.einheit));
         legende.appendChild(l);
       });
       balken.setAttribute("aria-label",
-        "Durchlaufzeit " + gesamt + " " + d.einheit + ", davon " +
-        werte[0] + " " + d.einheit + " Bearbeitung.");
+        "Durchlaufzeit " + eur.format(gesamt) + " " + d.einheit + ", davon " +
+        eur.format(werte[0]) + " " + d.einheit + " Bearbeitung.");
 
       var wert = werte.reduce(function (s, w, i) {
         return s + (d.abschnitte[i].art === "wert" ? w : 0);
@@ -1224,9 +1231,9 @@ const AP={zahl,kommafeld};
 
       ergebnis.innerHTML = "";
       var zeile = el("div", "dl-rechnung");
-      zeile.innerHTML = "Durchlaufzeit " + Math.round(gesamt * 10) / 10 + " " + d.einheit +
-        " · davon wertschöpfend " + Math.round(wert * 10) / 10 + " " + d.einheit +
-        " · Flussgrad <b>" + Math.round(flussgrad * 10) / 10 + " %</b>";
+      zeile.innerHTML = "Durchlaufzeit " + eur.format(Math.round(gesamt * 10) / 10) + " " + d.einheit +
+        " · davon wertschöpfend " + eur.format(Math.round(wert * 10) / 10) + " " + d.einheit +
+        " · Flussgrad <b>" + eur.format(Math.round(flussgrad * 10) / 10) + " %</b>";
       ergebnis.appendChild(zeile);
 
       ergebnis.appendChild(mkEl("p", "dl-hinweis", flussgrad < 25
@@ -1622,7 +1629,7 @@ const AP={zahl,kommafeld};
         " Vorgängen, Projektende nach " + gesamt + " " + d.einheit + ".");
     }
 
-    gitter.setAttribute("role", "img");
+    gitter.setAttribute("role", "group");   /* enthält bedienbare Vorgänge */
     zeichne();
   }
 

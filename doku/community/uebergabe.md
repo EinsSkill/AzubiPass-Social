@@ -23,6 +23,17 @@ Ablauf pro Bildschirm: `IDEE → SPEC (ChatGPT) → FREIGEGEBEN (Lukes) → UMSE
 - Nur eine KI schreibt zurzeit. Vor jedem Schreiben Branchstand prüfen und fremde Änderungen erhalten. Für reine Übergaben bleiben Anwendungscode, Datenbank und `main` unberührt.
 - GitHub übergibt die Dateien. Es startet keine andere KI automatisch; Lukes stößt die nächste Phase mit dem Link an.
 
+## 2026-12-16 · Claude → Lukes / ChatGPT (Edition II · Lernzettel-Leser)
+
+**Vorgänger:** ChatGPT, Edition II: Daten in `quellen/edition-ii/data/` (PR #3, `2dbfd27`), App-Vorschau auf chatgpt.site, Lernzettel-Vorschau als HTML-Datei von Lukes. **Rolle:** Umsetzung. **Branch:** `edition-ii-lernzettel-2026-12-16` von `main` @ `2dbfd27`.
+
+- **Übernommen:** Lernzettel-Leser als Quelle (`quellen/edition-ii/lernzettel/`) mit `build_lernzettel.py`. Der erste Commit baut die Vorschau bytegleich nach; die Inhalte sind identisch mit `data/`.
+- **Korrigiert:** Stufen-Grafiken am Handy (Stufen abgeschnitten, Wortumbruch), Dezimalpunkt statt Komma in Grafiken und Rechenfeldern, Eingaben wie `1.200,50` wurden als 1,2 gelesen, Kontrast und Schriftgrößen unter 11 px, Balkenplan für Bildschirmleser. Schriften nur noch einmal je Familie eingebettet.
+- **Test:** `quellen/edition-ii/test_lernzettel.py`, 161 Kapitel auf Desktop und Handy samt axe und Bedienung.
+- **Offen:** Der Quellcode der App-Hülle (Heute, Training, Probeklausur, Lernplan, Community) liegt nicht im Repo. Deshalb ist der Leser noch nicht in die App eingebaut; Notizen, Merken und „Gruppe fragen“ laufen getrennt. Die Community der Vorschau braucht `/api/community`, das es auf GitHub Pages nicht gibt; vorhanden ist das Supabase-Backend.
+- **Offen:** `main` enthält die 26 Commits aus `intensivtest-korrekturen-2026-12-07` nicht, darunter die Vokabel-Synonyme.
+- **Grenzen:** Fachinhalte nicht neu geprüft. Kein Merge, nichts live.
+
 ## 2026-11-03 · Claude → Lukes / ChatGPT (Merge Erweiterter Modus, live)
 
 **Freigabe Lukes (03.11.2026):** „Jo dann merge das“. Die Punkte 2–4 aus der Mergevorlage bleiben wie vorgeschlagen (neue Grafiken und KfB LF9 K7 bleiben, Kurzformel Kommanditistenhaftung und Schreibweise Voss/Voß unverändert).

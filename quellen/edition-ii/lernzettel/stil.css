@@ -1,8 +1,5 @@
-@font-face{font-family:'Source Serif 4';font-weight:600;font-display:swap;src:url(schriften/source-serif-4-600.woff2) format('woff2')}
-@font-face{font-family:'IBM Plex Sans';font-weight:500;font-display:swap;src:url(schriften/ibm-plex-sans-500.woff2) format('woff2')}
-@font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url(schriften/ibm-plex-sans-400.woff2) format('woff2')}
-@font-face{font-family:'IBM Plex Sans';font-weight:600;font-display:swap;src:url(schriften/ibm-plex-sans-600.woff2) format('woff2')}
-@font-face{font-family:'Source Serif 4';font-weight:700;font-display:swap;src:url(schriften/source-serif-4-700.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-weight:600 700;font-display:swap;src:url(schriften/source-serif-4.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400 600;font-display:swap;src:url(schriften/ibm-plex-sans.woff2) format('woff2')}
 /* Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -1053,3 +1050,26 @@ summary:after{display:none}
 @media print{.extra details::details-content{content-visibility:visible}.extra details summary{display:none!important}.extra details>div{padding-top:10px;max-width:100%}}
 
 .termhint{padding:10px 12px;color:#234a3b;background:#eef3eb;font-size:1rem;margin-bottom:12px}
+
+/* Lesbarkeit: mindestens 4,5:1 Kontrast und 11 px in Text und Fachgrafiken */
+.toc button>span:first-child{color:#667067}
+.sig{--leise:#b4c5b9}
+.sig :is(.tk-kopf,.tk-seite,.st-ab,.st-termin,.dl-wert,.dl-kopf,.bp-kopf,.mx-kopf,.lz-spalten,.lz-einheit,.kreis-legende,.bm-annahmen-kopf,.epk-hinweis,.epk-konvention,.feld label){color:var(--leise)}
+.sig .staffel-stufe.an .st-ab{color:var(--gold)}
+.sig .staffel-stufe.an .st-termin{color:#d5e0d6}
+.sig .tk-pos.neu{color:var(--gold)}
+.sig .wahl button.zurueck{color:#d5e0d6}
+.sig .stufe-btn b{font-size:11px;opacity:1;color:var(--leise)}
+.sig .stufe-btn.an b{color:var(--gold)}
+.sig :is(.tk-kopf,.lz.lz-spalten,.mx-achse-x,.mx-achse-y,.blk-eng){font-size:11px}
+.sig :is(.mx-achse-x,.mx-achse-y){color:var(--gold);opacity:1}
+.sig .blk-wert{opacity:1}
+.sig .wahl button{hyphens:auto}
+.sig .f2{background:#33644d}.sig .f3{background:#c9a43c}.sig .f5{background:#3f7056}
+@media(max-width:700px){
+.section-title>span{color:#866a1a}
+/* Alle Stufen sichtbar, lange Namen brechen mit Trennstrich um */
+.sig .stufen{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+.sig .stufe-btn{min-width:0;padding-right:0;font-size:.82rem;letter-spacing:.02em;hyphens:auto;overflow-wrap:break-word;border-bottom-color:rgba(245,245,240,.2)}
+.sig .stufe-btn.an{border-bottom-color:var(--gold)}
+}
