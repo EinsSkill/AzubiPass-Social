@@ -122,13 +122,13 @@ function configure(mode,lf=''){
  <button class="primary">Training starten</button></form>`)
 }
 function exam(){
- return resume(S.exam)+`<section class="panel examstart"><span class="eyebrow">${I('clock',18)} Prüfungstraining</span><h2>Teste dich unter Zeitdruck</h2><p>Du kannst Aufgaben markieren und Antworten bis zur Abgabe ändern. Die Zeit läuft auch beim Schließen weiter. Unbeantwortete Aufgaben zählen als falsch.</p>
+ return resume(S.exam)+Pruefung.start()+`<details class="panel kurztest"><summary>Alternativ · Quiz mit Zeitlimit</summary><section class="examstart"><span class="eyebrow">${I('clock',18)} Prüfungstraining</span><h2>Teste dich unter Zeitdruck</h2><p>Du kannst Aufgaben markieren und Antworten bis zur Abgabe ändern. Die Zeit läuft auch beim Schließen weiter. Unbeantwortete Aufgaben zählen als falsch.</p>
  <form id="examform"><label>Schwerpunkt<select name="field">${fieldOptions()}</select></label><label>Prüfungsumfang<select name="count">${[[5,10],[10,20],[20,40],[30,60]].map(([n,t])=>opt(n,n+' Aufgaben · '+t+' Minuten',10)).join('')}</select></label>
- <small id="estimate"></small><button class="primary" ${S.exam?'disabled':''}>Probeklausur starten</button></form><hr><small>Eigenes Übungsformat mit Auswahl- und Zuordnungsaufgaben. Keine offizielle IHK-Prüfung. Jede vollständig richtige Aufgabe zählt einen Punkt.</small></section>`+historyRows(true)
+ <small id="estimate"></small><button class="primary" ${S.exam?'disabled':''}>Zeitquiz starten</button></form><hr><small>Eigenes Übungsformat mit Auswahl- und Zuordnungsaufgaben. Keine offizielle IHK-Prüfung. Jede vollständig richtige Aufgabe zählt einen Punkt.</small></section></details>`+historyRows(true)
 }
 function historyRows(only=false){
  let rows=S.history.map((r,i)=>({...r,index:i})).filter(r=>!only||r.end)
- return heading('Letzte Ergebnisse')+(rows.length?'<div class="panel rows">'+rows.slice(0,12).map(r=>btn('result:'+r.index,`<span class="grow"><b>${esc(r.title)}</b><small>${fmt(r.date,{day:'numeric',month:'short',year:'numeric'})} · ${r.end?'Probeklausur':'Training'}</small></span><b>${r.points} / ${r.ids.length}</b>${I('right',16)}`,'listrow')).join('')+'</div>':blank('Deine abgeschlossenen Runden erscheinen hier.'))
+ return heading('Letzte Ergebnisse')+(rows.length?'<div class="panel rows">'+rows.slice(0,12).map(r=>btn('result:'+r.index,`<span class="grow"><b>${esc(r.title)}</b><small>${fmt(r.date,{day:'numeric',month:'short',year:'numeric'})} · ${r.end?'Probeklausur':'Training'}</small></span><b>${r.format?Pruefung.scoreLabel(r):r.points+' / '+r.ids.length}</b>${I('right',16)}`,'listrow')).join('')+'</div>':blank('Deine abgeschlossenen Runden erscheinen hier.'))
 }
 function launch(title,qs,minutes=0,reverse=false){
  if(!qs.length)return toast('Keine passenden Aufgaben verfügbar.')
@@ -153,6 +153,7 @@ function solution(q,a,r){
 }
 function promptText(q,r){return q.kind=='vocab'&&r.reverse?q.antwort:q.frage}
 function task(){
+ if(current()?.format)return Pruefung.task(S.exam)
  let r=current(),i=r.i,q=question(r,i),a=r.answers[i],checked=r.checked.includes(i),test=r.end>0,ok=score(q,a),flip=isCard(q)&&a?.flip,marked=r.marks.includes(i),k=M.byKey[q.zu]
  let disabled=checked?'disabled':'',input=''
  if(q.kind=='mc')input=r.order[i].map((j,x)=>`<button class="choice ${a===j?'chosen':''} ${checked?(q.optionen[j].richtig?'rightanswer':a===j?'wrong':''):''}" data-a="choose:${j}" aria-pressed="${a===j}" ${disabled}><span>${String.fromCharCode(65+x)}</span>${esc(q.optionen[j].text)}</button>`).join('')
@@ -169,6 +170,7 @@ function task(){
 function finish(slot){
  let r=S[slot]
  if(!r)return
+ if(r.format)return Pruefung.finish(r)
  r.points=0;r.date=day()
  r.ids.forEach((id,i)=>{let q=question(r,i),ok=score(q,r.answers[i]);if(ok)r.points++;if(!r.checked.includes(i))record(S,q,ok)})
  S.history.unshift(r);S.history.length=Math.min(40,S.history.length);S[slot]=null
@@ -182,6 +184,7 @@ function tick(){
  if($('#timer'))$('#timer').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')
 }
 function results(){
+ if(S.history[arg]?.format)return Pruefung.results(S.history[arg])
  let r=S.history[arg],fail=r.ids.filter((id,i)=>M.byId[id]&&!score(question(r,i),r.answers[i]))
  let link=question(r,Math.max(0,r.ids.indexOf(fail[0])))?.zu
  let topic=M.byKey[link]
@@ -269,7 +272,7 @@ function render(scroll=true){
  if(!Object.hasOwn(views,page)||page=='field'&&!M.fields[arg-1]||page=='result'&&!S.history[arg]?.ids||page=='run'&&!S.run||page=='timed'&&!S.exam)page='home'
  main.innerHTML=shell()+views[page]()
  if(scroll){window.scrollTo(0,0);main.focus({preventScroll:true})}
- if(page=='exam')estimate()
+ if(page=='exam'){estimate();if(!S.exam)Pruefung.preview()}
  if(page=='community')openSocial()
  if(page=='timed')tick()
  after?.()
@@ -296,6 +299,7 @@ function answerCheck(ok){
 function toggle(a,x){if(a.includes(x))a.splice(a.indexOf(x),1);else a.push(x)}
 function action(code){
  let [a,x,y]=code.split(':'),r=current(),i=r?.i
+ if(a.startsWith('paper-'))return Pruefung.action(a,x,y)
  if(a.startsWith('soc-'))return socialAction(a,x,y)
  if(menu.some(m=>m[0]==a)||['idea','chapter','field','run','timed','result'].includes(a))return go(a,x)
  switch(a){
@@ -328,7 +332,7 @@ function action(code){
   r.i=Math.max(0,Math.min(r.ids.length-1,a=='jump'?+x:i+(a=='next'?1:-1)))
   if(save())render()
   return
- case 'submit':{let left=r.ids.filter((id,j)=>!answered(question(r,j),r.answers[j])).length;return ask('Klausur abgeben?',left+' offene und '+r.marks.length+' markierte Aufgaben. Danach kannst du nichts mehr ändern.','Jetzt abgeben',()=>finish('exam'))}
+ case 'submit':{if(r.format)return Pruefung.submit(r);let left=r.ids.filter((id,j)=>!answered(question(r,j),r.answers[j])).length;return ask('Klausur abgeben?',left+' offene und '+r.marks.length+' markierte Aufgaben. Danach kannst du nichts mehr ändern.','Jetzt abgeben',()=>finish('exam'))}
  case 'month':{let d=new Date(month+'T12:00');d.setMonth(d.getMonth()+Number(x));month=day(d);return repaint()}
  case 'event':return editEvent(x)
  case 'suggest':return editEvent('',day(),x)
@@ -357,6 +361,7 @@ document.addEventListener('input',e=>{
  let el=e.target,r=current()
  if(page=='timed'&&r?.end<=Date.now()){tick();return}
  if(!r||!['run','timed'].includes(page)||r.checked.includes(r.i))return
+ if(r.format)return Pruefung.input(r,el)
  if(el.id=='amount')r.answers[r.i]=el.value
  else if(el.id=='response')r.answers[r.i]={text:el.value}
  else if(el.dataset.map!==undefined)(r.answers[r.i]??={})[el.dataset.map]=el.value
@@ -365,6 +370,7 @@ document.addEventListener('input',e=>{
  if(page=='timed')all('.gridnums button')[r.i].classList.toggle('tint',answered(question(r,r.i),r.answers[r.i]))
 })
 document.addEventListener('change',async e=>{
+ if(e.target.closest('#paperform'))Pruefung.preview(e.target.name)
  if(e.target.closest('#examform'))estimate()
  if(e.target.id=='file'&&e.target.files[0]){
   try{
@@ -410,7 +416,8 @@ document.addEventListener('submit',e=>{
   let qs=M.items.filter(q=>(v.mode=='quiz'?['mc','map'].includes(q.kind):q.kind==v.mode)&&(!v.block||q.block==v.block)&&(!v.field||M.byKey[q.zu]?.field==v.field)&&(!v.chapter||q.zu==v.chapter))
   return launch(modes[v.mode],mix(qs).sort((a,b)=>priority(S,a)-priority(S,b)).slice(0,+v.count),0,!!v.reverse)
  }
- if(f.getAttribute('id')=='examform'){let qs=mix(quizpool(v.field)).slice(0,+v.count);return launch('Probeklausur',qs,qs.length*2)}
+ if(f.id==='paperform')return Pruefung.startRun()
+ if(f.getAttribute('id')=='examform'){let qs=mix(quizpool(v.field)).slice(0,+v.count);return launch('Zeitquiz',qs,qs.length*2)}
 })
 document.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k'&&!modal.open){e.preventDefault();search()}
@@ -435,7 +442,7 @@ function idea(){
  <h3>Wie du Wissen anwendest</h3>
  <p>Ein Beispiel aus dem Praxisbüro führt vom Listenpreis zum günstigeren Angebot. Jede Teilrechnung bekommt einen eigenen Lösungsweg. Wenn dir die Grundlage fehlt, kannst du direkt aus der Auswertung den passenden Lernzettel aufrufen. Lies die Übersicht oder arbeite dich durch die ausführlichen Beispiele. Mit dem Drucksymbol kannst du die Ansicht als PDF sichern.</p>
  <h3>Wie du deinen Fortschritt prüfst</h3>
- <p>Ein Lerntag beginnt mit einer bewerteten Antwort. Ein Kapitel ist erst bestanden, wenn du jede zugehörige Quizaufgabe zuletzt richtig gelöst hast. Bei Freitext, Karten und Englisch vergleichst du selbst mit der Lösung. Die Probeklausur wertet nur eindeutig prüfbare Antworten aus.</p>
+ <p>Ein Lerntag beginnt mit einer bewerteten Antwort. Ein Kapitel ist erst bestanden, wenn du jede zugehörige Quizaufgabe zuletzt richtig gelöst hast. Bei Freitext, Karten und Englisch vergleichst du selbst mit der Lösung. In der Probeklausur erhältst du Teilpunkte. Für freie Antworten vergleichst du deinen Text nach der Abgabe mit der Musterlösung und bewertest ihn anhand der Kriterien.</p>
  <h3>Wann Aufgaben wiederkommen</h3>
  <p>Offene Fehler und im Selbsttest vorgemerkte Fragen sind sofort wieder fällig. Eine Vormerkung zählt nicht als Fehler. Bei richtigen Antworten wächst der Abstand auf 1, 3, 7, 14, 30 und schließlich 60 Tage. Eine falsche Antwort setzt die Reihe für diese Aufgabe zurück. Die Trefferquote zeigt deine bisherigen Antworten, aus ihr lässt sich keine Prüfungsnote vorhersagen.</p>
  <h3>Gemeinsam lernen</h3><p>Mit „Gruppe fragen“ stellst du deine Frage direkt zum Kapitel. Dafür brauchst du ein Community-Konto und eine Lerngruppe. Wer die Frage stellt, kann eine beste Antwort wählen. Mit „Aktualisieren“ siehst du neue Beiträge. Ein Quizduell am selben Gerät könnt ihr auch ohne Konto spielen.</p><h3>Wie du die Woche planst</h3>

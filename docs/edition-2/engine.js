@@ -104,8 +104,10 @@ function valid(s,data,b){
   if(!s.saved.every(x=>m.byKey[x])||s.last&&!m.byKey[s.last]||!s.events.every(e=>date(e.date)&&typeof e.title=='string'&&(!e.key||m.byKey[e.key])&&/^[\w-]+$/.test(e.id)))return false
   if(!Object.values(s.stats).every(t=>date(t.due)&&Number.isFinite(t.total)&&Number.isFinite(t.hits)&&Number.isInteger(t.level)&&t.level>=0&&t.level<=6))return false
   if(!Object.entries(s.days).every(([d,t])=>date(d)&&t.total>=0&&t.hits>=0))return false
-  for(let r of [s.run,s.exam,...s.history])if(r&&(!r.ids.length||!r.ids.every((id,i)=>(Object.hasOwn(m.byId,id)||r.own?.[id]?.kind=='card'&&/^own-[\w-]+$/.test(id))&&Array.isArray(r.order[i])&&r.order[i].every(o=>typeof o=='string'||Number.isInteger(o)))||!r.answers||!Array.isArray(r.checked)||!Array.isArray(r.marks)||!Number.isInteger(r.i)||r.i<0||r.i>=r.ids.length||!Number.isFinite(r.end)))return false
-  for(let r of [s.run,s.exam,...s.history].filter(Boolean)){
+  const runs=[s.run,s.exam,...s.history].filter(Boolean)
+  if(s.run?.format||runs.some(r=>r.format&&!Klausur.valid(data.pruefung,r,r===s.exam)))return false
+  for(let r of runs.filter(r=>!r.format))if((!r.ids.length||!r.ids.every((id,i)=>(Object.hasOwn(m.byId,id)||r.own?.[id]?.kind=='card'&&/^own-[\w-]+$/.test(id))&&Array.isArray(r.order[i])&&r.order[i].every(o=>typeof o=='string'||Number.isInteger(o)))||!r.answers||!Array.isArray(r.checked)||!Array.isArray(r.marks)||!Number.isInteger(r.i)||r.i<0||r.i>=r.ids.length||!Number.isFinite(r.end)))return false
+  for(let r of runs.filter(r=>!r.format)){
    if(r.own&&!Object.values(r.own).every(c=>c.kind=='card'&&typeof c.frage=='string'&&typeof c.antwort=='string'))return false
    if(r.numbers&&!Object.entries(r.numbers).every(([id,q])=>q.kind=='number'&&q.id===id&&m.byId[id]?.kind=='number'&&typeof q.value=='number'))return false
    if(!r.ids.every((id,i)=>{
@@ -113,7 +115,7 @@ function valid(s,data,b){
     return q.kind!='mc'||r.order[i].length==q.optionen.length&&r.order[i].every(o=>Number.isInteger(o)&&q.optionen[o])
    }))return false
   }
-  return s.history.every(r=>r&&Number.isInteger(r.points))
+  return s.history.every(r=>r&&(r.format||Number.isInteger(r.points)))
  }catch{return false}
 }
 const caseNames=['Angebote vergleichen','Rechnung prüfen','Nachschub planen','Gewinnschwelle ermitteln','Liquidität sichern']

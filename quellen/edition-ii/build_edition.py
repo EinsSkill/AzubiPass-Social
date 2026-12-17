@@ -17,7 +17,7 @@ APP, LZ, SCHRIFTEN = HIER / "app", HIER / "lernzettel", HIER / "schriften"
 
 KOPIEN = {
     **{n: APP / n for n in ("index.html", "style.css", "fonts.css", "icons.js", "engine.js", "app.js",
-                            "social.js", "logo.svg", "route.webp", "manifest.webmanifest")},
+                            "klausur.js", "pruefung.js", "pruefung.css", "social.js", "logo.svg", "route.webp", "manifest.webmanifest")},
     "lernzettel.html": LZ / "vorlage.html", "lernzettel.css": LZ / "stil.css", "lernzettel.js": LZ / "leser.js",
     **{p.name: p for p in sorted(SCHRIFTEN.iterdir())},
     "icon192.png": DOCS / "mittel" / "symbol-v1-192.png", "icon512.png": DOCS / "mittel" / "symbol-v1-512.png",
@@ -41,7 +41,30 @@ def inhalt(beruf):
                 raise ValueError(f"{key} hat zu wenige Quizaufgaben")
     if faelle:
         raise ValueError(f"Unbekannte Kapitel: {list(faelle)}")
+    daten["pruefung"] = pruefungsbestand(beruf, daten["lernfelder"])
     return daten
+
+
+def pruefungsbestand(beruf, felder):
+    """Gemeinsamer Bestand aus build_app.py. Keine zweite Pflege der 532 Aufgaben."""
+    quelle = DOCS / "mittel" / "aufgaben.json"
+    pool = json.loads(quelle.read_text(encoding="utf-8"))
+    kapitel = {k["schluessel"]: k["zu"] for k in pool["kapitel"] if k["beruf"] == beruf}
+    ziele = {k["key"] for lf in felder for k in lf["kapitel"]}
+    aufgaben = [q for q in pool["bausteine"] if q["beruf"] == beruf]
+    for q in aufgaben:
+        q["zu"] = kapitel[q["lernfeld"] + ":" + q["kapitel"]]
+        # Dieselben Fallannahmen wie im korrigierten Lernzettel zu LF 4.
+        if q["id"] == "lf4-k5-01":
+            q["anzeige"][0]["inhalt"] += " Der Termin wurde vertraglich vereinbart. Der Lieferer hat die Verzögerung zu vertreten."
+        elif q["id"] == "lf4-k5-02":
+            q["anzeige"][0]["inhalt"] += " Gehen Sie davon aus, dass keine Ausnahme von der Fristsetzung vorliegt."
+            q["erklaerung"] = "Die fällige Lieferung folgt aus dem Vertrag. Ersatzfähige Verzögerungsschäden setzen Verzug voraus. Für den Rücktritt ist hier eine erfolglos verstrichene angemessene Nachfrist nötig."
+        elif q["id"] == "lf4-k5-03":
+            q["erklaerung"] = "Prüfe, ob eine Nachfrist nötig ist. Im Regelfall muss eine angemessene Frist erfolglos verstreichen, bevor MAKEL den Rücktritt erklären kann."
+    if {q["zu"] for q in aufgaben} != ziele or len({q["id"] for q in aufgaben}) != len(aufgaben):
+        raise ValueError(f"{beruf}: Klausurabdeckung oder Aufgaben-IDs prüfen")
+    return {"aufgaben": aufgaben, "kontenplan": pool["kontenplan"], "belege": pool["belege"]}
 
 
 def zusatzfrage(key, fall, kapitel, lf):

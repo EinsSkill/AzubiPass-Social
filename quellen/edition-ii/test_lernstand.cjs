@@ -80,16 +80,16 @@ for(const [job, count, additions, selfCount] of [['kfb',76,12,231], ['ik',85,44,
 // Prüft Ereignisbehandlung und erzeugtes Markup, keine Browserdarstellung.
 async function screen(storage,hash,reader=false){
  const listeners={},nodes={}
- const node=id=>nodes[id]??={innerHTML:'',value:'',classList:{toggle(){}},focus(){},scrollIntoView(){},close(){},querySelector:node,querySelectorAll:()=>[]}
+ const node=id=>nodes[id]??={innerHTML:'',value:'',setAttribute(){},showModal(){},classList:{toggle(){}},focus(){},scrollIntoView(){},close(){},querySelector:node,querySelectorAll:()=>[]}
  const ctx=vm.createContext({
   console,fetch:fixture,structuredClone,history:{},navigator:{},location:{hash},
-  document:{querySelector:node,querySelectorAll:()=>[],getElementById:node,addEventListener:(type,f)=>{listeners[type]=f}},
+  document:{querySelector:node,querySelectorAll:id=>id==='.gridnums button'?Array(40).fill(node('number')):[],getElementById:node,addEventListener:(type,f)=>{listeners[type]=f}},
   localStorage:storage,sessionStorage:{getItem:()=>true},setInterval(){},clearTimeout(){},setTimeout(){},
   scrollTo(){},addEventListener(){},scrollY:0
  })
  ctx.window=ctx
  const run=source=>vm.runInContext(source,ctx)
- for(const file of ['icons.js','engine.js',...(reader?['lernzettel.js']:['social.js','app.js'])])run(read(file))
+ for(const file of ['icons.js','engine.js',...(reader?['lernzettel.js']:['social.js','klausur.js','pruefung.js','app.js'])])run(read(file))
  await new Promise(resolve=>setImmediate(resolve))
  const click=async code=>{
   const button={dataset:{do:code},matches:()=>false,closest:()=>node('wrapper'),parentNode:node('options')}
@@ -147,4 +147,108 @@ test('Leser · HTML aller 161 Kapitel mit den neuen Daten erzeugen',async()=>{
    assert.ok(page.html().includes('Wissenscheck starten'))
   }
  }
+})
+
+// Integrierte Abläufe auf den echten gebauten Funktionen mit lokalem Speicher.
+for(const job of ['kfb','ik'])test(job+' · alle Klausuransichten und Ergebnisblätter',async()=>{
+ const app=await screen(memory(job),'#home')
+ assert.match(app.run('exam()'),/Klausur starten/)
+ const ids=app.run('D.pruefung.aufgaben.map(q=>q.id)')
+ for(const id of ids){
+  app.ctx.taskId=id
+  const views=app.run(`(()=>{
+   const q=Klausur.index(D.pruefung).get(taskId)
+   const r=Klausur.start({seed:'probe',total:q.punkte,ids:[q.id],minutes:45},'Fall')
+   return [Pruefung.task(r),Pruefung.results(r)]
+  })()`)
+  assert.match(views[0],/data-paper=/,id)
+  assert.doesNotMatch(views[0],/paperrate|papersolution|paperexplain/,id)
+  for(const view of views){
+   assert.doesNotMatch(view,/\{[a-zA-Z_][\w.]*\}|\{\{|\[object Object\]|undefined|NaN/,id+' '+view.match(/.{0,30}(?:\{[a-zA-Z_][\w.]*\}|\{\{|\[object Object\]|undefined|NaN).{0,30}/)?.[0])
+  }
+ }
+})
+test('Eingaben, Markierung und Frist überstehen einen Neustart, Ablauf wird genau einmal gewertet',async()=>{
+ const store=memory('kfb'),app=await screen(store,'#home')
+ app.run(`
+  const essay=D.pruefung.aufgaben.find(q=>q.bewertung.raster)
+  const numeric=D.pruefung.aufgaben.find(q=>q.eingabe[0].block==='zahl')
+  S.exam=Klausur.start({seed:'x',total:essay.punkte+numeric.punkte,ids:[essay.id,numeric.id],minutes:15},'Belege')
+  save();go('timed');render()
+  Pruefung.input(S.exam,{dataset:{paper:'0'},value:'Mein <Text>'})
+  action('markq');action('next')
+  Pruefung.input(S.exam,{dataset:{paper:'0'},value:'21,60'})
+ `)
+ const state=store.state()
+ assert.equal(state.exam.i,1)
+ assert.equal(state.exam.answers[0][0],'Mein <Text>')
+ assert.equal(state.exam.answers[1][0],'21,60')
+ assert.deepEqual(state.exam.marks,[0])
+ const again=await screen(store,'#timed')
+ assert.equal(again.run('S.exam.end'),state.exam.end)
+ assert.match(again.html(),/21,60/)
+ assert.ok(again.run('valid(S,D,b)'))
+ again.run('S.exam.end=Date.now()-1;tick();tick();render()')
+ assert.equal(store.state().exam,null)
+ assert.equal(store.state().history.length,1)
+ assert.match(again.html(),/Zeit abgelaufen/)
+ assert.match(again.html(),/Mein &lt;Text&gt;/)
+ assert.match(again.html(),/vorläufig/)
+ again.run("action('paper-rate:0:0')")
+ assert.equal(store.state().history[0].rubric[0][0],0)
+ assert.ok(again.run('valid(S,D,b)'))
+ again.run("action('paper-zero:0');render()")
+ assert.doesNotMatch(again.html(),/vorläufig/)
+ again.run("action('paper-retry')")
+ assert.equal(store.state().exam.seed,'x')
+ assert.deepEqual(store.state().exam.answers,{})
+ assert.ok(again.run('valid(S,D,b)'))
+})
+test('Klausurvorschau, Start, kein Überschreiben und bewusste Abgabe',async()=>{
+ const store=memory('ik'),app=await screen(store,'#home')
+ app.node('#paperform').elements={scope:{value:''},chapter:{value:''},minutes:{value:'45'}}
+ app.node('#examform').field={value:''}
+ app.node('#examform').count={value:'10'}
+ app.run("go('exam');render()")
+ const preview=app.node('#paperpreview').innerHTML
+ app.run('Pruefung.startRun();render()')
+ const initial=store.state().exam
+ assert.ok(preview.includes(initial.total+' Punkte'))
+ assert.ok(preview.includes(initial.ids.length+' Aufgaben'))
+ app.run('Pruefung.startRun()')
+ assert.equal(store.state().exam.seed,initial.seed)
+ app.run("action('submit')")
+ assert.ok(store.state().exam)
+ app.node('[data-a="confirm"]').onclick()
+ assert.equal(store.state().exam,null)
+ assert.equal(store.state().history.length,1)
+ assert.ok(app.run('valid(S,D,b)'))
+})
+test('Fehlerklausur übernimmt nur unvollständige Aufgaben, die Ursprungsklausur bleibt erhalten',async()=>{
+ const store=memory('kfb'),app=await screen(store,'#home')
+ app.run(`
+  const pool=D.pruefung
+  const rows=pool.aufgaben.filter(q=>q.eingabe[0].block==='auswahl'&&!q.eingabe[0].mehrfach).slice(0,2)
+  const ids=rows.map(q=>q.id)
+  S.exam=Klausur.start({seed:'fehler',ids,total:rows[0].punkte+rows[1].punkte,minutes:30},'Test')
+  S.exam.answers[0]={0:rows[0].eingabe[0].optionen.findIndex(o=>o.richtig)}
+  save();go('timed');render();Pruefung.finish(S.exam);render()
+ `)
+ assert.match(app.html(),/Ergebnis nach Lernfeld/)
+ const original=store.state().history[0]
+ app.run("action('paper-missed')")
+ const s=store.state()
+ assert.deepEqual(s.history[0],original)
+ assert.deepEqual(s.exam.ids,[original.ids[1]])
+ assert.ok(app.run('valid(S,D,b)'))
+})
+test('Zeitquiz aus früherer Edition bleibt fortsetzbar',async()=>{
+ const store=memory('ik'),app=await screen(store,'#home')
+ app.run("launch('Probeklausur',quizpool().slice(0,5),10)")
+ const loaded=await screen(store,'#timed')
+ assert.ok(loaded.run('valid(S,D,b)'))
+ assert.match(loaded.html(),/Aufgabe 1 von 5/)
+ loaded.run('finish("exam");render()')
+ assert.match(loaded.html(),/0 von 5 richtig/)
+ assert.ok(loaded.run('valid(S,D,b)'))
 })
