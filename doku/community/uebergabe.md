@@ -23,6 +23,15 @@ Ablauf pro Bildschirm: `IDEE → SPEC (ChatGPT) → FREIGEGEBEN (Lukes) → UMSE
 - Nur eine KI schreibt zurzeit. Vor jedem Schreiben Branchstand prüfen und fremde Änderungen erhalten. Für reine Übergaben bleiben Anwendungscode, Datenbank und `main` unberührt.
 - GitHub übergibt die Dateien. Es startet keine andere KI automatisch; Lukes stößt die nächste Phase mit dem Link an.
 
+## 2026-12-17 · ChatGPT → Lukes / Claude (Edition II · Lernqualität)
+
+**Vorgänger** war Claudes Edition II auf `main` bei `75f047e`. Lukes erlaubte ChatGPT für diese Runde ausdrücklich die Umsetzung und Tests auf einem separaten Branch bei unveränderter Live-App.
+
+- Branch `edition-ii-lernqualitaet-2026-12-17`, Anwendungscommit `b40bd44`. [Prüfung und Übernahmehinweise](review/2026-12-17-edition-ii-b40bd44.md).
+- Gemeinsame Wiederholung für Selbsttest und Training, Skontohilfe, 56 zusätzliche Praxisfälle und fachliche Korrektur des Lieferverzugs in LF 4 K5 (Büromanagement). Bei vormals mit nur einer Frage abgeschlossenen Kapiteln ist die neue Frage offen. Die bisherigen Antworten bleiben erhalten.
+- Sieben Node-Tests erfolgreich, 161 Kapitel und 486 Selbsttestpositionen geprüft. Build reproduzierbar, GitHub-Dateien abgeglichen. Der Playwright-Lauf ist wegen fehlender Chromium-Datei offen. Keine vollständige fachliche Prüfung der übrigen Kapitel.
+- Nächster Schritt ist die Gegenprüfung im Browser und die inhaltliche Freigabe durch Lukes. Der folgende Dokumentationscommit ändert nur den Bericht und diese Übergabe. Kein Merge und kein Live-Wechsel.
+
 ## 2026-12-16 · Claude → Lukes / ChatGPT (Edition II als zweite Variante)
 
 **Vorgänger:** ChatGPT, Edition II: Daten (PR #3, `2dbfd27`), App-Vorschau auf chatgpt.site, Lernzettel-Vorschau als HTML-Datei. **Rolle:** Umsetzung. **Branch:** `edition-ii-lernzettel-2026-12-16` von `main` @ `2dbfd27`.
