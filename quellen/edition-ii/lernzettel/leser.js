@@ -2141,16 +2141,17 @@ const job=localStorage.ap2job==='ik'?'ik':'kfb', key='azubipass2-'+job
 const D={[job]:(await loadJob(job)).lernfelder}, $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)], dialog=$('#dlg')
 const books={kfb:'Büromanagement',ik:'Industriekaufleute'}, all={}, sections={}, catalog=[]
 const kinds=['done','memo','answer','rating','draft','last'], S={book:job,marks:{},done:{},memo:{},answer:{},rating:{},last:{},draft:{}}
-let base={}
+let base={},shared=fresh()
 let onlineStorage=true
 const stored=()=>{let st=JSON.parse(localStorage.getItem(key)||'null')||fresh();st.leser??={};for(const n of kinds)st.leser[n]??={};return st}
 function take(st){
+ shared=st
  for(const n of kinds)S[n]={...st.leser[n]}
  S.marks={};for(const k of catalog)if(st.saved.includes(k.key))S.marks[k.id]=true
  base=structuredClone(S)
 }
 // Schreibt nur, was sich hier geändert hat: Andere Tabs und die App behalten ihren Stand
-function save(){
+function save(rate){
  try{
   const st=stored(),touched=new Set()
   for(const n of kinds)for(const id of new Set([...Object.keys(S[n]),...Object.keys(base[n]||{})]))if(S[n][id]!==base[n]?.[id]){
@@ -2161,6 +2162,7 @@ function save(){
    if(!!S.marks[k.id]!==!!base.marks?.[k.id])st.saved=S.marks[k.id]?[...new Set([...st.saved,k.key])]:st.saved.filter(x=>x!==k.key)
    if(touched.has(k.id)){const t=k.parts.map((p,i)=>st.leser.memo[k.id+'.'+i]).filter(Boolean).join('\n\n');if(t)st.notes[k.key]=t;else delete st.notes[k.key]}
   }
+  if(rate)rateSelf(st,rate.question,rate.value)
   st.rev++
   localStorage.setItem(key,JSON.stringify(st));take(st);onlineStorage=true
  }catch{onlineStorage=false}
@@ -2343,13 +2345,17 @@ function part(p,i){
  ${tasks}
  <div class="part-actions">${doneBtn(i)}${btn('ask:'+i,I('chat',17)+'Gruppe fragen','ask')}</div></section>`
 }
+function selfStatus(t){
+ if(isDue(shared,t))return 'Jetzt im Training unter „Wiederholen“'
+ return S.rating[t.readerKey]==='ok'?'Als gewusst markiert':''
+}
 function self(i){
- let t=K.tests[i],x=K.id+'.'+i,rate=S.rating[x]
+ let t=K.tests[i],x=t.readerKey,rate=isDue(shared,t)?'again':S.rating[x]
  return `<div class="self"><div class="mini">${num(i+1)} / ${num(K.tests.length)} · ${esc(t.typ)}</div><h3 id="q${i}">${fmt(t.frage)}</h3>
  <textarea rows="3" maxlength="4000" aria-labelledby="q${i}" placeholder="Wie würdest du es erklären?" data-answer="${x}">${esc(S.answer[x])}</textarea>
  <details class="solution"><summary>Musterlösung vergleichen</summary><p>${fmt(t.antwort)}</p>
  <div class="options">${btn('rate:'+i+':ok',I('check',17)+'Gewusst',rate==='ok'?'ok':'')}${btn('rate:'+i+':again',I('repeat',17)+'Wiederholen',rate==='again'?'again':'')}</div></details>
- <div class="status">${rate==='ok'?'Als gewusst markiert':rate==='again'?'Für die Wiederholung vorgemerkt':''}</div></div>`
+ <div class="status" role="status">${selfStatus(t)}</div></div>`
 }
 function adaptPlan(g){ 
  if(g.dataset.grafik!=='balkenplan')return
@@ -2364,6 +2370,12 @@ function adaptPlan(g){
  labels()
  new MutationObserver(labels).observe(g,{childList:true,subtree:true})
 }
+function checkInfo(k){
+ const open=k.quiz.filter(q=>!shared.stats[q.id]?.ok)
+ if(!open.length)return 'Check bestanden. Du kannst alle Aufgaben noch einmal üben.'
+ const extra=open.some(q=>q.transfer)
+ return (k.quiz.length-open.length)+' von '+k.quiz.length+' richtig. '+(extra?'Im Check wartet ein zusätzlicher Praxisfall auf dich. ':'')+'Zum Bestehen löst du die offenen Aufgaben richtig.'
+}
 function chapter(k){
  K=k;book=k.book
  const next=catalog[catalog.indexOf(k)+1]
@@ -2376,7 +2388,7 @@ function chapter(k){
  <p id="storage" ${onlineStorage?'hidden':''}>Dein Browser erlaubt hier nur vorübergehende Notizen und Lernstände.</p>
  ${k.parts.map(part).join('')}
  <section id="summary" class="part" tabindex="-1"><div class="mini">Vor der Prüfung</div><h2>Auf einen Blick</h2>${summary}<aside class="callout"><strong>Prüfungstipp</strong><p>${esc(k.tip)}</p></aside></section>
- <section id="test" class="part" tabindex="-1"><h2>Selbsttest</h2><p>Formuliere deine Antwort und vergleiche sie mit der Musterlösung.</p>${k.tests.map((x,i)=>self(i)).join('')}${k.quiz.length?`<div class="case next"><div class="mini">Kapitel abschließen</div><h3>Sitzt es?</h3><p>Löse ${k.quiz.length===1?'die Quizaufgabe':'alle '+k.quiz.length+' Quizaufgaben'} richtig, dann zählt das Kapitel als bestanden.</p>${btn('app:check',I('target',18)+'Wissenscheck starten','primary')}</div>`:''}</section>
+ <section id="test" class="part" tabindex="-1"><h2>Selbsttest</h2><p>Vergleiche deine Antwort mit der Musterlösung. „Wiederholen“ merkt die Frage sofort im Training vor.</p>${k.tests.map((x,i)=>self(i)).join('')}${k.quiz.length?`<div class="case next"><div class="mini">Kapitel abschließen</div><h3>Sitzt es?</h3><p>${checkInfo(k)}</p>${btn('app:check',I('target',18)+'Wissenscheck starten','primary')}</div>`:''}</section>
  <footer>${next&&next.book===book?btn('go:'+next.id,'<span class="mini">Nächstes Kapitel</span>'+esc(next.titel)):btn('browse','Alle Lernzettel') }<div>AzubiPass · Edition II</div></footer></article></div>`
 }
 function show(k,id='intro'){
@@ -2457,7 +2469,7 @@ function list(q=''){
    if(filter==='marks'&&!S.marks[k.id])return ''
    let note=Object.keys(S.memo).find(x=>x.startsWith(k.id+'.')&&S.memo[x])
    if(filter==='notes'&&!note)return ''
-   if(filter==='repeat'&&!k.tests.some((_,i)=>S.rating[k.id+'.'+i]==='again'))return ''
+   if(filter==='repeat'&&!k.tests.some(t=>isDue(shared,t)))return ''
    let pos=-1,txt=''
    if(q.trim()&&!terms.every(x=>k.terms.includes(x))){
     pos=k.parts.findIndex(p=>terms.every(x=>normalize(p.title).includes(x)||k.terms.includes(x)))
@@ -2466,14 +2478,17 @@ function list(q=''){
    }else if(filter==='notes')pos=Number(note.split('.').pop())
    let dest=pos>=0?'p'+pos:''
    if(pos>=0)txt=filter==='notes'?S.memo[k.id+'.'+pos].slice(0,120):k.parts[pos].title
-   if(filter==='repeat'){dest='test';txt='Zur Wiederholung · Selbsttest'}
+   if(filter==='repeat'){
+    const count=k.tests.filter(t=>isDue(shared,t)).length
+    dest='test';txt=count+(count===1?' Selbsttestfrage fällig':' Selbsttestfragen fällig')
+   }
    n++
    return listRow(k,dest,txt)
   }).join('')
   if(!rows)return ''
   return `<details class="lf" ${q||filter!=='all'||year||expanded===l.nummer?'open':''}><summary><span class="lfnr">LF ${num(l.nummer)}</span><span><b>${esc(shortNames[book][l.nummer-1])}</b><small>${esc(l.titel)}</small></span>${I('down',18)}</summary>${rows}</details>`
  }).join('')
- $('#result').innerHTML=`<div class="mini">${n} Kapitel</div>`+(s||`<p>${q?'Kein Treffer. Probiere einen kürzeren Suchbegriff.':filter==='marks'?'Über „Merken“ sammelst du hier deine Kapitel.':filter==='repeat'?'Markiere nach einem Selbsttest Fragen mit „Wiederholen“.':'Deine Abschnittsnotizen erscheinen hier.'}</p>`)
+ $('#result').innerHTML=`<div class="mini">${n} Kapitel</div>`+(s||`<p>${q?'Kein Treffer. Probiere einen kürzeren Suchbegriff.':filter==='marks'?'Über „Merken“ sammelst du hier deine Kapitel.':filter==='repeat'?'Aktuell sind keine Selbsttestfragen fällig.':'Deine Abschnittsnotizen erscheinen hier.'}</p>`)
 }
 function library(search=false){
  dialog.close();pageType='library';document.title='Lernzettel · AzubiPass';header()
@@ -2502,7 +2517,7 @@ function ask(i){
 }
 document.addEventListener('input',e=>{
  let d=e.target.dataset,v=e.target.value
- if(d.answer){S.answer[d.answer]=v;delete S.rating[d.answer];let wrap=e.target.closest('.self');$('.status',wrap).textContent='';$$('.options button',wrap).forEach(b=>b.className='')}
+ if(d.answer){S.answer[d.answer]=v}
  else if(d.draft)S.draft[d.draft]=v
  else if(d.memo!==undefined){
   let j=d.memo; S.memo[K.id+'.'+j]=v
@@ -2561,7 +2576,14 @@ document.addEventListener('click',async e=>{
  let t=books[book]+' · LF '+K.field+' · '+K.titel+' · '+K.parts[i].title+'\n'+v
  try{await navigator.clipboard.writeText(t);r.textContent='Frage mit Abschnitt kopiert.'}catch{r.innerHTML='<textarea rows="4" readonly aria-label="Text zum Kopieren">'+esc(t)+'</textarea>'; $('textarea',r).select()}
  break}
- case 'rate':{let x=K.id+'.'+j; S.rating[x]=z;save();$$('button',b.parentNode).forEach(el=>el.className=el===b?z:'');$('.status',b.closest('.self')).textContent=z==='ok'?'Als gewusst markiert':'Für die Wiederholung vorgemerkt';break}
+ case 'rate':{
+  const question=K.tests[i]
+  save({question,value:z})
+  if(!onlineStorage){$('.status',b.closest('.self')).textContent='Bewertung nicht gespeichert.';break}
+  $$('button',b.parentNode).forEach(el=>el.className=el===b?z:'')
+  $('.status',b.closest('.self')).textContent=selfStatus(question)
+  break
+ }
  case 'mc':case 'match':{
  const q=K.quiz[i],option=q.optionen?.[+z]
  let ok=a==='mc'?option.richtig:q.kategorien[+y]===q.aufgaben[+z].loesung

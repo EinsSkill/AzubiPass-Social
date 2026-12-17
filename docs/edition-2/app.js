@@ -48,7 +48,7 @@ function shell(){
  document.title=title+' · AzubiPass'
  return `<header><div>${page=='home'?`<div class="date">${date}</div><h1>Hallo, ${name}<span class="gold">.</span></h1>`:`<div class="date">${job[b]} · ${S.year}. Lehrjahr</div><h1>${title}</h1>`}</div>${tools}</header>`
 }
-function dueItems(){return M.items.filter(q=>S.stats[q.id]?.due<=day())}
+function dueItems(){return dueTasks(S,M)}
 function weekly(){
  let start=add(-((new Date().getDay()+6)%7)),dates=Array.from({length:7},(_,i)=>add(i,start)),n=dates.filter(d=>S.days[d]).length
  return `<section class="panel weekly">${heading('Wochenziel',icon('profile','edit','Wochenziel bearbeiten'))}
@@ -88,8 +88,10 @@ function learn(){
 }
 const back=(a,t)=>btn(a,I('left',16)+t,'link back')
 function chapterRow(k){
+ let solved=k.quiz.filter(q=>S.stats[q.id]?.ok).length
+ let pending=k.quiz.some(q=>q.transfer&&!S.stats[q.id])
  let read=k.parts.filter((_,i)=>S.leser?.done?.[readerId({...k,beruf:b})+'p'+i]).length
- return btn('chapter:'+k.key,`<span class="badge ${ready(S,M,k.key)?'c0':''}">${ready(S,M,k.key)?I('check'):k.nummer}</span><span class="grow"><b>${esc(k.titel)}</b><small>LF ${k.lf} · ${k.minuten} Min. ${ready(S,M,k.key)?'· Check bestanden':read?'· '+read+'/'+k.parts.length+' verstanden':''}</small></span>${S.saved.includes(k.key)?I('save',16):''}${I('right',17)}`,'listrow')
+ return btn('chapter:'+k.key,`<span class="badge ${ready(S,M,k.key)?'c0':''}">${ready(S,M,k.key)?I('check'):k.nummer}</span><span class="grow"><b>${esc(k.titel)}</b><small>LF ${k.lf} · ${k.minuten} Min. ${ready(S,M,k.key)?'· Check bestanden':solved?'· '+solved+'/'+k.quiz.length+' richtig'+(pending?' · Zusatzfrage offen':''):read?'· '+read+'/'+k.parts.length+' verstanden':''}</small></span>${S.saved.includes(k.key)?I('save',16):''}${I('right',17)}`,'listrow')
 }
 function field(){
  let l=M.fields[arg-1]
@@ -103,7 +105,8 @@ function resume(r){
  return r?`<section class="panel resume"><b>${esc(r.title)} · Aufgabe ${r.i+1} von ${r.ids.length}</b><div class="actions">${btn(r.end?'timed':'run','Fortsetzen','primary')}${btn('discard:'+(r.end?'exam':'run'),'Verwerfen','link')}</div></section>`:''
 }
 function practice(){
- let data=[['quiz','target',D.quiz.length+' Aufgaben mit direktem Feedback'],['card','layers',D.karten.length+S.cards.length+' Karten zum Selbstabfragen'],['free','pen',D.tests.length+' Fragen mit Musterlösung'],['vocab','globe',D.vokabeln.length+' Vokabelblöcke in zwei Richtungen'],['number','calc','5 Rechenfälle mit wechselnden Werten'],['due','repeat',dueItems().length+' Aufgaben sind fällig'],['weak','flag',weak().length+' offene Fehler'],['exam','exam','Aufgabenmix unter Zeitdruck']]
+ const due=dueItems(),errors=weak().length,self=due.filter(q=>q.readerKey).length
+ let data=[['quiz','target',D.quiz.length+' Aufgaben mit direktem Feedback'],['card','layers',D.karten.length+S.cards.length+' Karten zum Selbstabfragen'],['free','pen',D.tests.length+' Fragen mit Musterlösung'],['vocab','globe',D.vokabeln.length+' Vokabelblöcke in zwei Richtungen'],['number','calc','5 Rechenfälle mit wechselnden Werten'],['due','repeat',(due.length===1?'1 Aufgabe ist fällig':due.length+' Aufgaben sind fällig')+(self?' · '+self+' aus Selbsttests':'')],['weak','flag',errors===1?'1 offener Fehler':errors+' offene Fehler'],['exam','exam','Aufgabenmix unter Zeitdruck']]
  return resume(S.run)+`<div class="tiles">${data.map(([m,i,t])=>btn('mode:'+m,I(i,26)+'<b>'+modes[m]+'</b><small>'+t+'</small>','panel tile')).join('')}</div>`+heading('Eigene Karten',btn('own',I('plus',17)+' Hinzufügen','link'))+(S.cards.length?btn('custom','Eigene Karten trainieren','line')+S.cards.map(c=>btn('editcard:'+c.id,'<span class="grow">'+esc(c.frage)+'</span>'+I('edit'),'listrow')).join(''):blank('Mach aus einer eigenen Frage eine Lernkarte.'))
 }
 function configure(mode,lf=''){
@@ -111,7 +114,7 @@ function configure(mode,lf=''){
  if(mode=='number')return show('Praxisbüro','<p>Bearbeite einen Auftrag in fünf Schritten. Die Beträge wechseln mit jeder Runde.</p>'+caseNames.map((title,i)=>btn('office:'+i,I(['cart','exam','layers','chart','calc'][i])+'<span class="grow">'+title+'</span>'+I('right',16),'listrow')).join(''))
  if(mode=='due'||mode=='weak'){
   let qs=mode=='due'?dueItems():weak()
-  return qs.length?launch(modes[mode],mix(qs).slice(0,20)):show(modes[mode],blank(mode=='due'?'Gerade ist nichts fällig. Richtige Antworten kommen nach 1, 3, 7, 14, 30 und 60 Tagen wieder.':'Du hast keine offenen Fehler. Starte ein Quiz.'))
+  return qs.length?launch(modes[mode],(mode=='due'?qs:mix(qs)).slice(0,20)):show(modes[mode],blank(mode=='due'?'Gerade ist nichts fällig. Richtige Antworten kommen nach 1, 3, 7, 14, 30 und 60 Tagen wieder.':'Du hast keine offenen Fehler. Starte ein Quiz.'))
  }
  show(modes[mode],`<form id="config"><input type="hidden" name="mode" value="${mode}">
  ${mode=='vocab'?`<label>Vokabelblock<select name="block">${D.vokabeln.map(v=>opt(v.id,v.titel)).join('')}</select></label><label>Richtung<select name="reverse">${opt('','Deutsch → Englisch')+opt('yes','Englisch → Deutsch')}</select></label>`:M.byKey[lf]?`<p>${esc(M.byKey[lf].titel)}</p><input type="hidden" name="chapter" value="${lf}">`:`<label>Bereich<select name="field">${fieldOptions(lf)}</select></label>`}
@@ -142,6 +145,8 @@ const isCard=q=>['card','free','vocab'].includes(q.kind)
 function solution(q,a,r){
  if(q.kind=='mc')return '<b>'+esc(q.optionen.find(o=>o.richtig).text)+'</b><p>'+esc(q.optionen[a]?.echo||q.optionen.find(o=>o.richtig).echo)+'</p>'
  if(q.kind=='map')return q.aufgaben.map(t=>'<p>'+esc(t.text)+' · <b>'+esc(t.loesung)+'</b></p>').join('')
+ if(q.id==='deal-1'&&a!=null&&Math.abs(num(a)-q.value/0.9)<0.005)
+  return 'Du hast 2 % vom Listenpreis gerechnet. Zieh zuerst den Rabatt ab. Die Basis für das Skonto ist der Zieleinkaufspreis.<br>'+esc(q.method)+' = <b>'+money(q.value)+'</b>'
  if(q.kind=='number')return esc(q.method)+(q.method.endsWith('.')?' Ergebnis · <b>':' = <b>')+(q.unit&&q.unit!='€'?q.value+' '+esc(q.unit):money(q.value))+'</b>'
  let also=q.kind=='vocab'?(r.reverse?q.auchDe:q.auchEn):[]
  return esc(q.kind=='vocab'&&r.reverse?q.frage:q.antwort)+(also?.length?'<p>Auch richtig · '+esc(also.join(', '))+'</p>':'')+(q.example?'<p>'+esc(q.example)+'</p>':'')
@@ -224,7 +229,7 @@ function own(id='',zu=''){
 function progress(){
  let done=M.chapters.filter(k=>ready(S,M,k.key)).length,tot=Object.values(S.days).reduce((a,d)=>a+d.total,0),hits=Object.values(S.days).reduce((a,d)=>a+d.hits,0)
  return `<div class="tiles">${[[done+' / '+M.chapters.length,'Kapitel bestanden'],[tot,'Antworten'],[tot?Math.round(hits*100/tot)+' %':'–','Trefferquote'],[Object.keys(S.days).length,'Lerntage']].map(([n,t])=>'<section class="panel"><h2>'+n+'</h2>'+t+'</section>').join('')}</div>
- <p>Ein Kapitel zählt, wenn alle zugehörigen Quizfragen zuletzt richtig beantwortet wurden. Bei Karteikarten und Freitext zählt deine Selbsteinschätzung.</p>
+ <p>Ein Kapitel zählt, wenn alle zugehörigen Quizfragen zuletzt richtig beantwortet wurden. Vorgemerkte Selbsttests findest du unter „Wiederholen“. Bereits richtige Antworten bleiben erhalten, wenn eine neue Zusatzfrage dazukommt.</p>
  <div class="actions">${btn('mode:weak','Fehlertraining · '+weak().length,'line')}${btn('mode:due','Wiederholen · '+dueItems().length,'line')}</div>
  ${historyRows()}${heading('Kapitel je Lernfeld')}<section class="panel rows">${M.fields.map(l=>fieldRow(l.nummer)).join('')}</section>`
 }
@@ -297,13 +302,17 @@ function action(code){
  case 'close':return modal.close()
  case 'more':return show('Weitere Bereiche',menu.slice(3,8).map(navitem).join(''))
  case 'profile':return profile()
- case 'alerts':return show('Erinnerungen',events().filter(e=>!e.done).map(eventRow).join('')+(dueItems().length?btn('mode:due',dueItems().length+' Aufgaben wiederholen','primary'):blank('Keine Wiederholungen fällig.'))+btn('event','Termin eintragen','line full'))
+ case 'alerts':return show('Erinnerungen',events().filter(e=>!e.done).map(eventRow).join('')+(dueItems().length?btn('mode:due',dueItems().length+(dueItems().length===1?' Aufgabe':' Aufgaben')+' wiederholen','primary'):blank('Keine Wiederholungen fällig.'))+btn('event','Termin eintragen','line full'))
  case 'search':case 'dictionary':return search(a=='dictionary')
  case 'filter':filter=x;return repaint()
  case 'mission':{let d=schedule(S,M);return launch(d.title,d.qs)}
  case 'office':return launch(caseNames[+x],office(b,+x,Math.floor(Math.random()*9)+1))
  case 'mode':return configure(x,y)
- case 'check':return launch('Wissenscheck',mix(quizpool().filter(q=>q.zu==x)))
+ case 'check':{
+  const questions=quizpool().filter(q=>q.zu===x)
+  const open=questions.filter(q=>!S.stats[q.id]?.ok)
+  return launch('Wissenscheck',mix(open.length?open:questions))
+ }
  case 'fieldquiz':return launch('Lernfeld-Quiz',mix(quizpool(x)))
  case 'custom':return launch('Eigene Karten',mix(S.cards))
  case 'retry':{let h=S.history[arg];return launch('Fehler wiederholen',h.ids.map((id,j)=>question(h,j)).filter((q,j)=>q&&M.byId[q.id]&&!score(q,h.answers[j])),0,h.reverse)}
@@ -428,7 +437,7 @@ function idea(){
  <h3>Wie du deinen Fortschritt prüfst</h3>
  <p>Ein Lerntag beginnt mit einer bewerteten Antwort. Ein Kapitel ist erst bestanden, wenn du jede zugehörige Quizaufgabe zuletzt richtig gelöst hast. Bei Freitext, Karten und Englisch vergleichst du selbst mit der Lösung. Die Probeklausur wertet nur eindeutig prüfbare Antworten aus.</p>
  <h3>Wann Aufgaben wiederkommen</h3>
- <p>Offene Fehler sind sofort wieder fällig. Bei richtigen Antworten wächst der Abstand auf 1, 3, 7, 14, 30 und schließlich 60 Tage. Eine falsche Antwort setzt die Reihe für diese Aufgabe zurück. Die Trefferquote zeigt deine bisherigen Antworten, aus ihr lässt sich keine Prüfungsnote vorhersagen.</p>
+ <p>Offene Fehler und im Selbsttest vorgemerkte Fragen sind sofort wieder fällig. Eine Vormerkung zählt nicht als Fehler. Bei richtigen Antworten wächst der Abstand auf 1, 3, 7, 14, 30 und schließlich 60 Tage. Eine falsche Antwort setzt die Reihe für diese Aufgabe zurück. Die Trefferquote zeigt deine bisherigen Antworten, aus ihr lässt sich keine Prüfungsnote vorhersagen.</p>
  <h3>Gemeinsam lernen</h3><p>Mit „Gruppe fragen“ stellst du deine Frage direkt zum Kapitel. Dafür brauchst du ein Community-Konto und eine Lerngruppe. Wer die Frage stellt, kann eine beste Antwort wählen. Mit „Aktualisieren“ siehst du neue Beiträge. Ein Quizduell am selben Gerät könnt ihr auch ohne Konto spielen.</p><h3>Wie du die Woche planst</h3>
  <p>Stell deinen Beruf, dein Lehrjahr und dein Wochenziel ein. Der Lernplan schlägt freie Tage und passende Kapitel für die kommenden sieben Tage vor. Du kannst den Vorschlag ändern, Termine mit Kapiteln verknüpfen und nach dem Lernen abhaken.</p>
  <div class="callout"><b>Dein Lernstand gehört dir.</b><p>Sichere deine Daten pro Beruf in den Einstellungen, wenn du das Gerät wechseln möchtest. Am neuen Gerät wählst du denselben Beruf und lädst deine Sicherung.</p></div>

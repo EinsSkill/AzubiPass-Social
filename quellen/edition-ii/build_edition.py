@@ -29,7 +29,38 @@ def inhalt(beruf):
     """Glossar und Vokabeln plus alle 13 Lernfelder in der Reihenfolge ihrer Nummer."""
     def lies(name):
         return json.loads((HIER / "data" / f"{name}.json").read_text(encoding="utf-8"))
-    return {**lies(beruf), "lernfelder": [lies(f"{beruf}-{n}") for n in range(1, 14)]}
+    daten = {**lies(beruf), "lernfelder": [lies(f"{beruf}-{n}") for n in range(1, 14)]}
+    # Neue Fälle nur im Check, Quiz und Duell. Im Lesetext bleibt die Lösung verborgen.
+    faelle = {k: v for k, v in lies("transfer").items() if k.startswith(beruf + "-")}
+    for lf in daten["lernfelder"]:
+        for kapitel in lf["kapitel"]:
+            key = f"{beruf}-{lf['nummer']}-{kapitel['nummer']}"
+            if key in faelle:
+                kapitel["quiz"].append(zusatzfrage(key, faelle.pop(key), kapitel, lf))
+            if len(kapitel["quiz"]) < 2:
+                raise ValueError(f"{key} hat zu wenige Quizaufgaben")
+    if faelle:
+        raise ValueError(f"Unbekannte Kapitel: {list(faelle)}")
+    return daten
+
+
+def zusatzfrage(key, fall, kapitel, lf):
+    """IDs und Reihenfolge für laufende Runden und gespeicherte Ergebnisse stabil halten."""
+    qid = f"transfer-{key}"
+    texte = [fall["richtig"], *fall["alternativen"]]
+    if len(texte) != 3 or len(set(texte)) != 3 or not all(texte):
+        raise ValueError(f"Antworten in {key} prüfen")
+    optionen = [
+        {"id": f"{qid}-{i}", "text": text, "richtig": i == 0, "echo": fall["erklaerung"]}
+        for i, text in enumerate(texte)
+    ]
+    # Auch im lokalen Duell soll die richtige Option nicht immer zuerst stehen.
+    optionen.sort(key=lambda o: hashlib.sha256(o["id"].encode()).digest())
+    return {
+        "id": qid, "art": "check", "transfer": True, "beruf": lf["beruf"],
+        "lernfeld": lf["id"], "kapitel": f"K{kapitel['nummer']} · {kapitel['titel']}",
+        "zu": kapitel["key"], "frage": fall["frage"], "optionen": optionen,
+    }
 
 
 def baue(ziel=ZIEL):

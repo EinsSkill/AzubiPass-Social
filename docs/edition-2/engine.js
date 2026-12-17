@@ -10,6 +10,9 @@ async function loadJob(b){
  const r=await fetch(b+'.json')
  if(!r.ok)throw Error('Inhalte nicht geladen')
  const d=await r.json(),ks=d.lernfelder.flatMap(l=>l.kapitel)
+ // Bestehende Sicherungen verwenden die Position im Selbsttest, das Training die Aufgaben-ID.
+ for(const l of d.lernfelder)for(const k of l.kapitel)
+  k.tests.forEach((q,i)=>{q.readerKey=b+'-'+l.nummer+'-'+k.nummer+'.'+i})
  d.quiz=ks.flatMap(k=>k.quiz);d.karten=ks.flatMap(k=>k.cards);d.tests=ks.flatMap(k=>k.tests)
  return d
 }
@@ -45,17 +48,37 @@ function answered(q,a){
  if(q.kind=='mc')return Number.isInteger(a)
  return typeof a?.ok=='boolean'
 }
+function isDue(s,q,t=day()){
+ return (q.readerKey && s.leser?.rating?.[q.readerKey]==='again') || s.stats[q.id]?.due<=t
+}
+function dueTasks(s,m,t=day()){
+ return m.items.filter(q=>isDue(s,q,t)).sort((a,b)=>priority(s,a)-priority(s,b))
+}
+// Eine Vormerkung ist kein Fehler. Mehrere Klicks am selben Tag verlängern das Intervall nicht.
+function rateSelf(s,q,rating,t=day()){
+ s.leser??={};s.leser.rating??={}
+ const old=s.stats[q.id]
+ if(rating==='ok'&&(!old||old.due<=t))record(s,q,true,t)
+ s.leser.rating[q.readerKey]=rating
+}
 function record(s,q,ok,t=day()){
+ if(q.readerKey){
+  s.leser??={};s.leser.rating??={}
+  s.leser.rating[q.readerKey]=ok?'ok':'again'
+ }
  let st=s.stats[q.id]||{hits:0,total:0,level:0}
  st.total++;st.hits+=Number(ok);st.ok=ok;st.level=ok?Math.min(st.level+1,6):0
  st.due=add([0,1,3,7,14,30,60][st.level],t);st.date=t;s.stats[q.id]=st
  let d=s.days[t]||{hits:0,total:0};d.total++;d.hits+=Number(ok);s.days[t]=d
  if(q.zu)s.last=q.zu
 }
-function ready(s,m,k){return m.items.filter(q=>q.zu==k&&['mc','map'].includes(q.kind)).every(q=>s.stats[q.id]?.ok)}
-function priority(s,q){let t=s.stats[q.id];return !t?1:!t.ok?-10000:Math.min(0,delta(t.due))+(t.due<=day()?0:2+t.level)}
+function ready(s,m,k){
+ const questions=m.byKey[k]?.quiz
+ return !!questions?.length&&questions.every(q=>s.stats[q.id]?.ok)
+}
+function priority(s,q){if(q.readerKey&&s.leser?.rating?.[q.readerKey]==='again')return -10001;let t=s.stats[q.id];return !t?1:!t.ok?-10000:Math.min(0,delta(t.due))+(t.due<=day()?0:2+t.level)}
 function schedule(s,m){
- const due=m.items.filter(q=>s.stats[q.id]?.due<=day()).sort((a,b)=>priority(s,a)-priority(s,b))
+ const due=dueTasks(s,m)
  let event=s.events.filter(e=>!e.done&&e.date>=day()&&e.date<=add(7)&&e.key&&!ready(s,m,e.key)).sort((a,b)=>a.date.localeCompare(b.date))[0]
  let first=m.byKey['lf4.html#k3']||m.byKey['ik2024-lf04.html#k04']
  let next=s.last&&!ready(s,m,s.last)?m.byKey[s.last]:!s.last&&!ready(s,m,first.key)?first:m.chapters.find(k=>k.year==s.year&&!ready(s,m,k.key))||m.chapters.find(k=>!ready(s,m,k.key))||first

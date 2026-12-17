@@ -200,6 +200,39 @@ with sync_playwright() as p:
         pruefe(f"Lernzettel → {weg} mit Kapitel", "lf4.html#k3" in [s.locator(x).input_value() for x in ("#eventform [name=key]", "#ownform [name=zu]") if s.locator(x).count()])
         s.click('dialog [data-a="close"]')
 
+    # Frisches Profil für den Wechsel zwischen Leser und Training.
+    for breite in (375, 1440):
+        w = neu(b=breite)
+        w.goto(URL + "lernzettel.html#kfb-4-5")
+        w.fill("#q0 ~ textarea", "Liefertermin prüfen")
+        w.locator(".self summary").first.click()
+        w.click('[data-do="rate:0:again"]')
+        w.fill("#q0 ~ textarea", "Liefertermin und Mahnung prüfen")
+        w.reload()
+        w.wait_for_selector("#q0")
+        pruefe(f"{breite}: Vormerkung bleibt beim Bearbeiten", "Jetzt im Training" in w.locator(".self").first.inner_text())
+        w.goto(URL + "#practice")
+        w.wait_for_selector('[data-a="mode:due"]')
+        pruefe(f"{breite}: genau eine Aufgabe, kein Fehler",
+               "1 Aufgabe ist fällig" in w.inner_text('[data-a="mode:due"]')
+               and "0 offene Fehler" in w.inner_text('[data-a="mode:weak"]'))
+        w.click('[data-a="mode:due"]')
+        w.wait_for_selector("#response")
+        pruefe(f"{breite}: richtige Frage", "Voraussetzungen des Lieferungsverzugs" in w.inner_text(".work"))
+        w.click('[data-a="flip"]')
+        w.click('[data-a="rate:1"]')
+        w.click('[data-a="next"]')
+        w.wait_for_selector('[data-a="chapter:lf4.html#k5"]')
+        w.goto(URL + "#practice")
+        w.wait_for_selector('[data-a="mode:due"]')
+        pruefe(f"{breite}: Wiederholung erledigt", "0 Aufgaben sind fällig" in w.inner_text('[data-a="mode:due"]'))
+        w.goto(URL + "lernzettel.html#kfb-4-5")
+        w.wait_for_selector("#q0")
+        pruefe(f"{breite}: Selbsttest aktualisiert, Entwurf erhalten",
+               "Als gewusst markiert" in w.locator(".self").first.inner_text()
+               and w.locator("#q0 ~ textarea").input_value() == "Liefertermin und Mahnung prüfen")
+        w.context.close()
+
     # 3 · Training, Klausur, Plan
     s.goto(URL + "#home")
     s.reload()
