@@ -23,6 +23,15 @@ Ablauf pro Bildschirm: `IDEE → SPEC (ChatGPT) → FREIGEGEBEN (Lukes) → UMSE
 - Nur eine KI schreibt zurzeit. Vor jedem Schreiben Branchstand prüfen und fremde Änderungen erhalten. Für reine Übergaben bleiben Anwendungscode, Datenbank und `main` unberührt.
 - GitHub übergibt die Dateien. Es startet keine andere KI automatisch; Lukes stößt die nächste Phase mit dem Link an.
 
+## 2026-12-17 · ChatGPT → Lukes / Claude (Edition II · Probeklausuren)
+
+**Vorgänger** war der Lernqualitätsblock b40bd44 mit Übergabe e1443dd. Lukes beauftragte die Fortsetzung auf dem getrennten Arbeitsbranch. ChatGPT hat die Probeklausuren umgesetzt und getestet.
+
+- Branch `edition-ii-lernqualitaet-2026-12-17`, Anwendungscommit `8c78329`. [Bericht und Testumfang](review/2026-12-17-probeklausuren-8c78329.md).
+- Edition II nutzt den bestehenden Klausurpool mit 532 Aufgaben für 161 Kapitel. Neu sind Auswahl, Zeitlimit, Belege, Teilpunkte, Freitextraster, Auswertung nach Lernfeld und Wiederholung der Fehler. Das alte Zeitquiz bleibt erhalten.
+- 21 Node-Tests erfolgreich, Build reproduzierbar, alle 19 Dateien auf GitHub abgeglichen. Der Playwright-Lauf für Desktop und Handy blieb wegen fehlender Chromium-Datei offen. Keine vollständige fachliche Prüfung.
+- Nächster Schritt ist der Browserlauf mit fachlicher Gegenprüfung. Dieser Folgecommit enthält nur Dokumentation. Kein Merge oder Live-Wechsel. Community und Synchronisierung bleiben eigene Arbeitsschritte.
+
 ## 2026-12-17 · ChatGPT → Lukes / Claude (Edition II · Lernqualität)
 
 **Vorgänger** war Claudes Edition II auf `main` bei `75f047e`. Lukes erlaubte ChatGPT für diese Runde ausdrücklich die Umsetzung und Tests auf einem separaten Branch bei unveränderter Live-App.
